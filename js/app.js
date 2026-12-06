@@ -92,6 +92,8 @@
   function setBase(map, old, kind) { if (old) map.removeLayer(old); return tiles(kind).addTo(map); }
 
   /* ---------- map section ---------- */
+  const isMobile = () => matchMedia('(max-width: 720px)').matches;
+
   function renderMapSection() {
     const cur = S.current && S.current.loc ? [{ ...S.current.loc, i: 0, p: { id: 'now', place: S.current.place }, end: null }] : [];
     // yeniden eskiye: önce bitiş (devam eden en üstte), sonra başlangıç; tarihsiz ziyaretler projenin tarihlerini alır
@@ -123,9 +125,17 @@
     groups.forEach((g) => {
       const l = g[0], m = g.reduce((a, x) => a + months(x), 0), r = m ? 4 + Math.sqrt(m) * 1.3 : 3.5;   // süreyle büyür: 4 ay ≈ 7 px, 2,5 yıl ≈ 11 px
       const left = bigMap.latLngToContainerPoint([l.lat, l.lon]).x > bigMap.getSize().x * 0.7;   // sağ kenara yakınsa etiket sola açılır
-      L.circleMarker([l.lat, l.lon], { radius: r, color: c, weight: 2, fillColor: c, fillOpacity: .3 })
+      // Mobilde işarete ya da etiketine dokununca o sahaya yaklaşır (ikinci dokunuşta tüm harita); masaüstünde proje açılır.
+      const go = () => {
+        if (!isMobile()) { openProject(g.reduce((a, x) => (ymIndex(x.start) > ymIndex(a.start) ? x : a)).p.id); return; }
+        const z = l.approx ? 9 : 12, near = bigMap.getZoom() >= z - 0.5 && bigMap.getCenter().distanceTo([l.lat, l.lon]) < 3000;
+        if (near && fitAll) fitAll(true); else bigMap.flyTo([l.lat, l.lon], z, { duration: 1.2 });
+      };
+      const mk = L.circleMarker([l.lat, l.lon], { radius: r, color: c, weight: 2, fillColor: c, fillOpacity: .3 })
         .bindTooltip(`<b>${esc(locLabel(l))}</b><br>${m ? fmtDur(m) : ui('map.visit')}${g.length > 1 ? ` · ${g.length}×` : ''}`, { permanent: true, direction: left ? 'left' : 'right', offset: [left ? -r : r, 0], className: 'map-tip' })
-        .on('click', () => openProject(g.reduce((a, x) => (ymIndex(x.start) > ymIndex(a.start) ? x : a)).p.id)).addTo(bigLayer);
+        .on('click', go).addTo(bigLayer);
+      const tipEl = mk.getTooltip().getElement();
+      if (tipEl) { tipEl.style.pointerEvents = 'auto'; tipEl.style.cursor = 'pointer'; L.DomEvent.on(tipEl, 'click', (e) => { L.DomEvent.stop(e); go(); }); }
     });
     if (!bigMap._declutter) { bigMap._declutter = true; bigMap.on('zoomend moveend', declutter); }
     setTimeout(declutter, 0);
@@ -404,11 +414,14 @@
   }
   const BOP_STATE = (k) => (k === 1 ? 'landed' : k >= 2 && k <= 4 ? 'strip' : k >= 5 && k <= 7 ? 'ctrl' : k === 8 ? 'test' : '');
 
+  // thruster overhaul adımı (altı ünite) diğer adımların 5 katı scroll alır, yoksa çok hızlı geçiyor
+  const DS_THR = 4, dsW = () => S.ship.steps.map((_, i) => (i === DS_THR ? 5 : 1));
+
   function renderShip() {
     const D = S.ship, sec = $('#ship');
     if (!sec) return;
     if (!D || !D.steps || !D.steps.length) { sec.hidden = true; return; }
-    $('#ds').style.setProperty('--n', D.steps.length);
+    $('#ds').style.setProperty('--n', dsW().reduce((a, b) => a + b, 0));
     $('#dsChain').innerHTML = D.chain.map((c) => `<span>${esc(t(c))}</span>`).join('<i>·</i>');
     $('#dsSteps').innerHTML = D.steps.map((s, i) => `<li><button type="button" data-ds="${i}"><span class="mono">${String(i + 1).padStart(2, '0')}</span><span>${esc(t(s.name))}</span></button><p>${esc(t(s.text))}</p></li>`).join('');
     const k = dsStep; dsStep = -1; dsSub = -1;
@@ -444,7 +457,7 @@
       // thruster zinciri
       $('#dsChain').classList.toggle('on', k === 4);
     }
-    // thruster rotasyonu: adım içindeki ilerlemeye göre o anki değişim vurgulanır
+    // thruster overhaul: adım içindeki ilerlemeye göre o anki değişim vurgulanır
     if (k === 4) { const j = Math.min(5, Math.floor(s * 6)); $$('#dsChain span').forEach((sp, i) => { sp.classList.toggle('on', i === j); sp.classList.toggle('done', i < j); }); }
     dsSub = s;
     if (window.DS3D && dsMounted) DS3D.setStep(k, s);
@@ -456,19 +469,22 @@
       dsRaf = 0;
       const box = $('#ds'), sticky = box && $('.ds-sticky', box);
       if (!box || !S.ship || dsStatic()) return;
-      const N = S.ship.steps.length, r = box.getBoundingClientRect(), top = parseFloat(getComputedStyle(sticky).top) || 0;
+      const W = dsW(), N = W.length, TW = W.reduce((a, b) => a + b, 0), r = box.getBoundingClientRect(), top = parseFloat(getComputedStyle(sticky).top) || 0;
       const range = Math.max(1, r.height - sticky.offsetHeight), p = Math.min(1, Math.max(0, (top - r.top) / range));
       $('#dsBar').style.width = (p * 100).toFixed(1) + '%';
-      const k = Math.min(N - 1, Math.floor(p * N));
-      setShipStep(k, Math.min(1, p * N - k));
+      // adımlar ağırlıklı: thruster overhaul daha uzun scroll alır
+      let x = p * TW, k = 0;
+      while (k < N - 1 && x >= W[k]) { x -= W[k]; k++; }
+      setShipStep(k, Math.min(1, x / W[k]));
     });
   }
 
   function scrollToShipStep(i) {
-    const box = $('#ds'), sticky = $('.ds-sticky'), N = S.ship.steps.length;
+    const box = $('#ds'), sticky = $('.ds-sticky'), W = dsW(), TW = W.reduce((a, b) => a + b, 0);
     if (dsStatic()) return;
     const top = box.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(sticky).top) || 0);
-    scrollTo({ top: top + (box.offsetHeight - sticky.offsetHeight) * (i + (i === 4 ? 0.05 : 0.5)) / N, behavior: 'smooth' });
+    const at = W.slice(0, i).reduce((a, b) => a + b, 0) + W[i] * (i === DS_THR ? 0.02 : 0.5);
+    scrollTo({ top: top + (box.offsetHeight - sticky.offsetHeight) * at / TW, behavior: 'smooth' });
   }
 
   /* ---------- riser recertification: isometric riser joint, steps follow the scroll ---------- */
@@ -930,10 +946,41 @@
       + (l.mono ? `<img class="lg-c" src="assets/logos/${esc(l.file)}" alt="" decoding="async">` : '') + `</span>`).join('');
     track.innerHTML = `<div class="marquee-set">${one}</div><div class="marquee-set" aria-hidden="true">${one.replace(/ alt="[^"]*"/g, ' alt=""')}</div>`;
     track.dataset.done = '1';
+    driveMarquee(track);
     // Farklı en-boy oranlarındaki logolar yaklaşık aynı alanı kaplasın diye yüksekliği orana göre ayarla.
     const AREA = 46 * 120;
     const fit = (img) => { if (img.dataset.h) { img.style.height = img.dataset.h + 'px'; return; } const ar = img.naturalWidth / img.naturalHeight || 3; img.style.height = Math.max(18, Math.min(52, Math.sqrt(AREA / ar))) + 'px'; };
     track.querySelectorAll('img.lg-m').forEach((img) => (img.complete && img.naturalWidth ? fit(img) : img.addEventListener('load', () => fit(img))));
+  }
+
+  // Logo şeridi JS ile kayar: parmakla sağa-sola sürüklenebilir (bırakınca hafif savrulur), fareyle üzerine gelince durur.
+  function driveMarquee(track) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const box = track.parentElement, set = track.querySelector('.marquee-set');
+    track.style.animation = 'none';
+    let x = 0, v = 0, last = 0, hover = false, drag = null, vis = true;
+    new IntersectionObserver((es) => { vis = es[0].isIntersecting; }).observe(box);
+    const tick = (ts) => {
+      const dt = last ? Math.min(0.05, (ts - last) / 1000) : 0; last = ts;
+      const w = set.offsetWidth;
+      if (vis && w) {
+        if (!drag) { x += v * dt; v *= Math.exp(-dt * 2.5); if (!hover && Math.abs(v) < 20) x -= dt * w / 48; }
+        x = ((x % w) - w) % w;   // (-w, 0] aralığında kalır, iki kopya kesintisiz döner
+        track.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    box.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hover = true; });
+    box.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hover = false; });
+    box.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') return; drag = { id: e.pointerId, px: e.clientX, x, t: e.timeStamp }; v = 0; });
+    box.addEventListener('pointermove', (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dt = Math.max(1, e.timeStamp - drag.t) / 1000, dx = e.clientX - drag.px;
+      v = 0.8 * (dx / dt) + 0.2 * v; x += dx; drag.px = e.clientX; drag.t = e.timeStamp;
+    });
+    const end = (e) => { if (drag && e.pointerId === drag.id) { drag = null; v = Math.max(-2500, Math.min(2500, v)); } };
+    box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
   }
 
   /* ---------- events ---------- */

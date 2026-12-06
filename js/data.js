@@ -598,71 +598,80 @@ const SITE = {
   // tag: projelerdeki "tags" ile eşleşirse konu tıklanabilir olur ve projeleri filtreler
   skills: [
     {
-      title: { tr: "Montaj ve devreye alma", en: "Construction & Commissioning" },
+      title: { tr: "Montaj ve Devreye Alma", en: "Construction & Commissioning" },
       items: [
-        { tr: "Planlı duruşlar (turnaround)", en: "Turnarounds", tag: "turnaround" },
-        { tr: "Erken teslim / program toparlama", en: "Early completion / schedule recovery", tag: "early" },
-        { tr: "Fired heater / proses fırınları (reformer dahil)", en: "Fired heaters / process furnaces, incl. reformers", tag: "heaters" },
-        { tr: "Statik ekipman", en: "Static equipment" },
-        { tr: "Dönen ekipman", en: "Rotating equipment", tag: "rotating" },
-        { tr: "Çelik konstrüksiyon", en: "Steel structures", tag: "steel" },
-        { tr: "Ağır kaldırma ve kaldırma planları", en: "Heavy lifting & lifting plans", tag: "lifting" },
-        { tr: "Boru imalatı ve montajı", en: "Piping fabrication & erection", tag: "piping" },
-        { tr: "Devreye alma", en: "Commissioning", tag: "commissioning" },
-        { tr: "Riser yeniden sertifikalandırma", en: "Riser recertification", tag: "riser" },
-        { tr: "Arıza tespiti ve çözümü (troubleshooting)", en: "Troubleshooting" }
+        { tr: "Planlı Duruşlar (Turnaround)", en: "Turnarounds", tag: "turnaround" },
+        { tr: "Erken Teslim / Program Toparlama", en: "Early Completion / Schedule Recovery", tag: "early" },
+        { tr: "Fired Heaters", en: "Fired Heaters", tag: "heaters" },
+        { tr: "Statik Ekipman", en: "Static Equipment" },
+        { tr: "Dönen Ekipman", en: "Rotating Equipment", tag: "rotating" },
+        { tr: "Çelik Konstrüksiyon", en: "Steel Structures", tag: "steel" },
+        { tr: "Kaldırma Planları", en: "Lifting Plans", tag: "lifting" },
+        { tr: "Ağır Kaldırma", en: "Heavy Lifting", tag: "lifting" },
+        { tr: "Boru İmalatı ve Montajı", en: "Piping Fabrication & Erection", tag: "piping" },
+        { tr: "Devreye Alma", en: "Commissioning", tag: "commissioning" },
+        { tr: "Riser Yeniden Sertifikalandırma", en: "Riser Recertification", tag: "riser" },
+        { tr: "Arıza Tespiti ve Çözümü (Troubleshooting)", en: "Troubleshooting" }
       ]
     },
     {
-      title: { tr: "Proje yönetimi", en: "Project Management" },
+      title: { tr: "Proje Yönetimi", en: "Project Management" },
       items: [
-        { tr: "Mobilizasyondan demobilizasyona uçtan uca proje yürütme", en: "End-to-end execution, mobilization to demobilization" },
-        { tr: "Projeyi sıfırdan kurma ve planlama", en: "Project set-up and planning from scratch" },
-        { tr: "İşveren ve taşeron yönetimi", en: "Client and subcontractor management" },
-        { tr: "Ekip kurma ve liderlik", en: "Team building and leadership" },
-        { tr: "CAPEX / OPEX planlaması ve bütçe sorumluluğu", en: "CAPEX / OPEX planning and budget ownership" },
-        { tr: "İş geliştirme, ihale ve teklifler", en: "Business development, tenders and quotations" },
+        { tr: "Uçtan Uca Proje Yürütme", en: "End-to-End Execution" },
+        { tr: "Proje Başlatma ve Planlama", en: "Project Initiation & Planning" },
+        { tr: "İşveren İlişkileri", en: "Client Relations" },
+        { tr: "Taşeron Yönetimi", en: "Contractor Management" },
+        { tr: "Ekip Kurma", en: "Team Building" },
+        { tr: "CAPEX", en: "CAPEX" },
+        { tr: "OPEX", en: "OPEX" },
+        { tr: "İş Geliştirme", en: "Business Development" },
+        { tr: "İhaleler ve Teklifler", en: "Tenders & Quotations" },
         { tr: "Sözleşmeler", en: "Contracts" },
-        { tr: "Şirket sistemlerini ve organizasyonunu kurma", en: "Setting up company systems and organization" },
-        { tr: "Lessons learned: hazırlanması ve uygulamaya alınması", en: "Lessons learned: capturing them and putting them into practice" }
+        { tr: "Sistem Oluşturma", en: "System Generation" },
+        { tr: "Lessons Learned", en: "Lessons Learned" }
       ]
     },
     {
-      title: { tr: "Proje kontrol", en: "Project Controls" },
+      title: { tr: "Proje Kontrol", en: "Project Controls" },
       items: [
-        { tr: "Baseline ve look-ahead programları", en: "Baseline and look-ahead schedules", tag: "planning" },
-        { tr: "İlerleme ölçümü ve raporlama (earned value)", en: "Progress measurement and reporting (earned value)" },
-        { tr: "Hakediş ve Progress Control Sheet", en: "Progress payments and Progress Control Sheet" },
-        { tr: "Risk kaydı (risk register) ve risk azaltma planları", en: "Risk register and mitigation plans" },
-        { tr: "KPI belirleme ve ekiplere atama", en: "Defining KPIs and assigning them to teams" },
-        { tr: "Maliyet kontrolü ve kâr / zarar analizi", en: "Cost control and profit & loss analysis" },
-        { tr: "Malzeme takibi", en: "Material tracking" }
+        { tr: "İş Programı (Scheduling)", en: "Scheduling", tag: "planning" },
+        { tr: "İlerleme Ölçümü", en: "Progress Measurement" },
+        { tr: "İlerleme Kontrolü", en: "Progress Control" },
+        { tr: "Risk Kaydı (Risk Register)", en: "Risk Register" },
+        { tr: "Risk Azaltma Planları", en: "Mitigation Plans" },
+        { tr: "SIMOPS", en: "SIMOPS" },
+        { tr: "KPI Belirleme", en: "Defining KPIs" },
+        { tr: "KPI Atama", en: "Assigning KPIs" },
+        { tr: "Maliyet Kontrolü", en: "Cost Control" },
+        { tr: "Kâr / Zarar Analizi", en: "Profit & Loss Analysis" },
+        { tr: "Malzeme ve Lojistik Takibi", en: "Material & Logistics Tracking" }
       ]
     },
     {
-      title: { tr: "Standartlar ve kalite", en: "Standards & Quality" },
+      title: { tr: "Standartlar ve Kalite", en: "Standards & Quality" },
       items: [
-        { tr: "API standartları: tasarım atıflarından saha uygulamasına", en: "API standards: from design references to site practice" },
-        { tr: "API 560", en: "API 560", tag: "heaters" },
-        { tr: "API 686", en: "API 686", tag: "rotating" },
-        { tr: "ITP ve kaynak prosedürleri", en: "ITPs and welding procedures", tag: "quality" },
-        { tr: "Method statement", en: "Method statements" },
-        { tr: "İş izni sistemi", en: "Permit-to-work system" },
-        { tr: "Punch list ve mekanik tamamlama", en: "Punch lists and mechanical completion", tag: "quality" },
+        { tr: "API Standartları: Tasarım Atıflarından Saha Uygulamasına", en: "API Standards: From Design References to Site Practice" },
+        { tr: "ITP", en: "ITP", tag: "quality" },
+        { tr: "WPS", en: "WPS", tag: "quality" },
+        { tr: "Method Statement'lar", en: "Method Statements" },
+        { tr: "Prosedürler", en: "Procedures" },
+        { tr: "İş İzni Sistemi (PTW)", en: "PTW System" },
+        { tr: "Punch List'ler", en: "Punch Lists", tag: "quality" },
+        { tr: "Mekanik Tamamlama", en: "Mechanical Completion", tag: "quality" },
         { tr: "ISO", en: "ISO" }
       ]
     },
     {
       // Sertifikalar ve başarı belgeleri hazır olunca bu karta eklenecek.
-      title: { tr: "Diller ve dijital araçlar", en: "Languages & Digital Tools" },
+      title: { tr: "Diller ve Dijital Araçlar", en: "Languages & Digital Tools" },
       items: [
-        { tr: "Türkçe – ana dil", en: "Turkish – native" },
-        { tr: "İngilizce – ileri", en: "English – advanced" },
+        { tr: "Türkçe – Ana Dil", en: "Turkish – Native" },
+        { tr: "İngilizce – İleri", en: "English – Advanced" },
         { tr: "MS Office", en: "MS Office" },
         { tr: "MS Project", en: "MS Project" },
-        { tr: "AutoCAD · Tekla · Navisworks (model inceleme, sahada hızlı düzeltme)", en: "AutoCAD · Tekla · Navisworks (model review, site mark-ups)" },
-        { tr: "AI destekli, uçtan uca sistem tasarımı", en: "AI-assisted end-to-end system design", tag: "digital" },
-        { tr: "Offshore bakıma özel ERP: riser modülü, CBM (durum bazlı bakım)", en: "Tailor-made ERP for offshore maintenance: riser module, CBM (condition-based maintenance)", tag: "digital" }
+        { tr: "AutoCAD · Tekla · Navisworks (Model İnceleme, Sahada Hızlı Düzeltme)", en: "AutoCAD · Tekla · Navisworks (Model Review, Site Mark-Ups)" },
+        { tr: "AI Destekli, Uçtan Uca Sistem Tasarımı", en: "AI-Assisted End-to-End System Design", tag: "digital" },
+        { tr: "Offshore Bakıma Özel ERP: Riser Modülü, CBM (Durum Bazlı Bakım)", en: "Tailor-Made ERP for Offshore Maintenance: Riser Module, CBM (Condition-Based Maintenance)", tag: "digital" }
       ]
     }
   ],
@@ -691,8 +700,8 @@ const SITE = {
       { name: { tr: "Gövde", en: "Hull" },
         text: { tr: "Sea chest'ler izole edilip temizlenir, bottom plug'lar kontrol edilir. Gövdenin sualtı muayenesi (UWILD) yapılır.",
                 en: "The sea chests are isolated and cleaned and the bottom plugs inspected. The hull gets its underwater inspection (UWILD)." } },
-      { name: { tr: "Thruster rotasyonu", en: "Thruster rotation" },
-        text: { tr: "Altı thruster sırayla değiştirilir. Yedek ünite ilk yuvaya takılır; sökülen her thruster bakımdan geçip sıradaki yuvaya gider.",
+      { name: { tr: "Thruster overhaul", en: "Thruster overhaul" },
+        text: { tr: "Altı thruster sırayla overhaul edilir. Yedek ünite ilk yuvaya takılır; sökülen her thruster overhaul edilip sıradaki yuvaya gider.",
                 en: "The six thrusters are changed one by one. The capital spare goes into the first slot; each thruster that comes out is overhauled and goes into the next slot." } },
       { name: { tr: "Sondaj ekipmanı", en: "Drilling equipment" },
         text: { tr: "Drawworks overhaul edilip test edilir, choke & kill manifold yenilenir, drill floor substructure değiştirilir. Hydraracker'lar elden geçirilir.",

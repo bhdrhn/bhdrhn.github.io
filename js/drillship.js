@@ -201,7 +201,7 @@
     [[0, 2, 0], 34, 26], [[-2.4, 0.8, -3.6], 22, 18], [[0, 5, 0], 18, 14], [[0, -1.4, 0], 30, -7], [[0, -2.3, 0], 27, -12],
     [[0, 2.4, 0], 14, 26], [[0, 1.6, 0], 36, 30], [[7.6, 1.6, 0], 17, 20], [[0, 4.2, 0], 20, 16], [[0, 1.2, 0], 38, 20]
   ];
-  const CHAIN = [1, 6, 4, 2, 5, 3];         // L3 plandaki thruster rotasyonunun takıldığı yuvalar
+  const CHAIN = [1, 6, 4, 2, 5, 3];         // L3 plandaki thruster overhaul'unda ünitelerin takıldığı yuvalar
   const WS = { x: 0, y: -1.2, z: -7 };       // atölye / rıhtım noktası (iskele tarafı)
 
   function targets() {
