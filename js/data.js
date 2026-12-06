@@ -1,0 +1,914 @@
+/*
+  Sitenin tüm içeriği bu dosyada. Yeni bilgi eklemek için sadece burayı düzenle.
+  Her metin { tr: "...", en: "..." } şeklinde iki dilli yazılır.
+  All site content lives here. Every text is bilingual: { tr: "...", en: "..." }.
+*/
+const SITE = {
+
+  /* ---------- Kişisel / iletişim (herkese açık) ---------- */
+  profile: {
+    name: "Bahadır Han Gerez",
+    careerStart: 2008,                 // "yıl sahada" sayacı bu yıldan hesaplanır
+    email: "",                         // bilerek boş: e-posta yalnızca CV'de yer alıyor (boşsa e-posta düğmesi gizlenir)
+    photo: "assets/photo.jpg",         // fotoğraf yoksa "BHG" baş harfleri görünür
+    location: { tr: "Türkiye", en: "Türkiye" },
+    cv: { tr: "assets/cv/Bahadir_Han_Gerez_CV_TR.pdf", en: "assets/cv/Bahadir_Han_Gerez_CV_EN.pdf" },
+    // Yeni bir bağlantı eklemek için bu listeye bir satır ekle (icon: linkedin | mail | web | github | phone)
+    links: [
+      { icon: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/in/bahadirhan/" }
+    ]
+  },
+
+  /* ---------- Arayüz metinleri ---------- */
+  ui: {
+    tr: {
+      "nav.about": "Hakkımda", "nav.now": "Şu an", "nav.map": "Harita", "nav.projects": "Projeler",
+      "nav.skills": "Uzmanlık", "nav.experience": "Deneyim", "nav.contact": "İletişim",
+      "hero.eyebrow": "Makine Mühendisi · {{Offshore · Construction}}",
+      "hero.hello": "Merhaba, ben",
+      "hero.role": "Bakım Operasyonları Müdürü",
+      "hero.lead": "Offshore sondaj gemilerinin bakım operasyonlarını yönetiyorum. Öncesinde rafineri ve proses tesislerinde, özellikle fired heater ve reformerlerde mekanik montaj ve planlı duruş projeleri yönettim. 2008'den beri sahadayım; Türkiye, Orta Doğu, Afrika ve Asya'da 9 ülkede çalıştım.",
+      "hero.seeProjects": "Projeleri gör", "hero.cv": "CV indir", "hero.contact": "İletişim",
+      "tb.location": "KONUM", "tb.field": "SAHADA", "tb.focus": "UZMANLIK", "tb.focusVal": "Fired heaters · Reformers",
+      "tb.since": "2008'den beri",
+      "about.label": "Hakkımda", "about.title": "Sahada planlar, sahada teslim ederim.",
+      "now.label": "Şu an", "now.more": "5 yıllık SPS'i adım adım izle ↓", "now.title": "Bugünlerde ne yapıyorum?", "now.since": "Başlangıç",
+      "now.company": "Şirket", "now.role": "Görevim", "now.prev": "Önceki görevim", "now.place": "Yer", "now.focus": "Sorumluluklarım",
+      "map.label": "Harita", "map.title": "Nerelerde çalıştım",
+      "map.sub": "Noktanın büyüklüğü orada geçirdiğim süreyi gösterir. Ayrıntılar için bir noktaya ya da listedeki bir yere tıkla.",
+      "map.street": "Harita", "map.sat": "Uydu", "map.approx": "yaklaşık konum", "map.visit": "saha ziyareti",
+      "p.summary": "Deneyim özeti", "p.location": "Konum", "p.challenges": "Zorluklar ve çözümler", "p.gallery": "Fotoğraf ve medya",
+      "p.challenge": "Zorluk", "p.solution": "Çözüm", "p.duration": "Süre",
+      "dur.y": "yıl", "dur.ys": "yıl", "dur.m": "ay", "dur.ms": "ay",
+      "projects.label": "Projeler", "projects.title": "Çalıştığım projeler",
+      "projects.sub": "Ayrıntılar için bir karta tıkla. Uzmanlık bölümündeki işaretli konulara tıklayarak da projeleri filtreleyebilirsin.",
+      "projects.all": "Tümü", "projects.details": "Ayrıntılar",
+      "skills.label": "Uzmanlık", "skills.title": "Uzmanlık alanlarım",
+      "skills.sub": "Noktalı çizgili konulara tıklayınca ilgili projeler listelenir.",
+      "ship.label": "Sondaj gemisi SPS", "ship.title": "Bir sondaj gemisinin 5 yıllık bakımı (SPS)",
+      "ship.sub": "5 yıllık Special Periodic Survey'de kritik yoldaki işler, temsili 3B bir modelde. Sayfayı kaydırdıkça adımlar ilerler, son adımda gemi deniz testine çıkar.",
+      "ship.note": "Temsili model; gemi ve proje bilgisi içermez.", "ship.bop": "BOP · rıhtımda", "ship.nogl": "Bu tarayıcı 3B çizimi göstermiyor; adımlar aşağıda.",
+      "riser.label": "Riser yeniden sertifikalandırma", "riser.title": "Bir riser joint'i denize nasıl geri döner",
+      "riser.sub": "Sondaj riseri joint'lerinin bakım ve yeniden sertifikalandırma adımları, temsili izometrik bir çizimde. Sayfayı kaydırdıkça adımlar ilerler.",
+      "riser.note": "Temsili çizim; buoyancy modülleri, flanşlar ve yardımcı hatlar sadeleştirildi.",
+      "heater.label": "Fired heater montajı", "heater.title": "Bir fired heater adım adım nasıl kurulur",
+      "heater.sub": "Doğal çekişli, kabin tipi bir heater'ın temsili izometrik çizimi. Sayfayı kaydırdıkça montaj ilerler, son adımda fırın devreye alınır.",
+      "heater.note": "Ön-sağ köşe, içi görünsün diye kesik çizildi.",
+      "logos.label": "Çalıştığım şirketler ve proje işverenleri", "experience.label": "Deneyim", "experience.title": "Kariyer yolculuğum",
+      "experience.present": "Günümüz", "experience.education": "Eğitim",
+      "contact.label": "İletişim", "contact.title": "Bağlantıda kalalım.",
+      "contact.sub": "Sektörden meslektaşlarla tanışmak ve deneyim paylaşmak her zaman hoşuma gider. Bana LinkedIn üzerinden ulaşabilirsin.",
+      "modal.client": "İşveren / Owner", "modal.pmc": "PMC", "modal.epc": "EPC / Yüklenici", "modal.employer": "Çalıştığım şirket", "modal.role": "Görevim",
+      "modal.scope": "Kapsam ve sorumluluklar",
+      "footer.updated": "Son güncelleme: Aralık 2026",
+      "draft": "bilgi eklenecek"
+    },
+    en: {
+      "nav.about": "About", "nav.now": "Now", "nav.map": "Map", "nav.projects": "Projects",
+      "nav.skills": "Expertise", "nav.experience": "Experience", "nav.contact": "Contact",
+      "hero.eyebrow": "Mechanical Engineer · Offshore · Construction",
+      "hero.hello": "Hi, I'm",
+      "hero.role": "Maintenance Operations Manager",
+      "hero.lead": "I manage maintenance operations for offshore drillships. Before that I led mechanical construction and turnarounds on refineries and process plants, with a focus on fired heaters and reformers. I have been on site since 2008 and have worked in 9 countries across Türkiye, the Middle East, Africa and Asia.",
+      "hero.seeProjects": "See projects", "hero.cv": "Download CV", "hero.contact": "Contact",
+      "tb.location": "LOCATION", "tb.field": "ON SITE", "tb.focus": "FOCUS", "tb.focusVal": "Fired heaters · Reformers",
+      "tb.since": "since 2008",
+      "about.label": "About", "about.title": "I plan on site and deliver on site.",
+      "now.label": "Now", "now.more": "Follow a five-year SPS step by step ↓", "now.title": "What I am working on", "now.since": "Since",
+      "now.company": "Company", "now.role": "My role", "now.prev": "Previous role", "now.place": "Location", "now.focus": "What I am responsible for",
+      "map.label": "Map", "map.title": "Where I have worked",
+      "map.sub": "The size of each point shows how long I was there. Click a point or a place in the list for details.",
+      "map.street": "Map", "map.sat": "Satellite", "map.approx": "approximate location", "map.visit": "site visit",
+      "p.summary": "Experience summary", "p.location": "Location", "p.challenges": "Challenges and solutions", "p.gallery": "Photos and media",
+      "p.challenge": "Challenge", "p.solution": "Solution", "p.duration": "Duration",
+      "dur.y": "yr", "dur.ys": "yrs", "dur.m": "mo", "dur.ms": "mo",
+      "projects.label": "Projects", "projects.title": "Projects I worked on",
+      "projects.sub": "Click a card for details. You can also filter projects by clicking a marked topic in the Expertise section.",
+      "projects.all": "All", "projects.details": "Details",
+      "skills.label": "Expertise", "skills.title": "What I do",
+      "skills.sub": "Click a dotted topic to list the related projects.",
+      "ship.label": "Drillship SPS", "ship.title": "A drillship's five-year special periodic survey",
+      "ship.sub": "The critical-path work of a five-year Special Periodic Survey on a schematic 3D model. Scroll to follow the steps; in the last one the ship goes out for sea trials.",
+      "ship.note": "Schematic model; no vessel or project data.", "ship.bop": "BOP · on the quay", "ship.nogl": "This browser cannot show the 3D view; the steps are listed below.",
+      "riser.label": "Riser recertification", "riser.title": "How a riser joint goes back to sea",
+      "riser.sub": "The maintenance and recertification steps for drilling riser joints, on a schematic isometric drawing. Scroll to follow the steps.",
+      "riser.note": "Schematic drawing; buoyancy modules, flanges and auxiliary lines are simplified.",
+      "heater.label": "Fired heater erection", "heater.title": "How a fired heater goes up, step by step",
+      "heater.sub": "A schematic isometric view of a natural-draft cabin heater. Scroll to follow the erection; in the last step the heater is fired.",
+      "heater.note": "The front right corner is cut away to show the inside.",
+      "logos.label": "Companies I worked for and project clients", "experience.label": "Experience", "experience.title": "My career",
+      "experience.present": "Present", "experience.education": "Education",
+      "contact.label": "Contact", "contact.title": "Let's stay in touch.",
+      "contact.sub": "I am always glad to meet people from the industry and share experience. You can reach me on LinkedIn.",
+      "modal.client": "Client / Owner", "modal.pmc": "PMC", "modal.epc": "EPC / Contractor", "modal.employer": "Employer", "modal.role": "My role",
+      "modal.scope": "Scope and responsibilities",
+      "footer.updated": "Last updated: December 2026",
+      "draft": "to be added"
+    }
+  },
+
+  /* ---------- Hakkımda ---------- */
+  about: {
+    tr: [
+      "2008'den beri sahadayım. Makine mühendisi olarak rafineri, gübre ve un fabrikası projelerinde mekanik montajın planlanması, yürütülmesi ve teslimi üzerinde çalışıyorum.",
+      "Kariyerimin büyük bölümü EPC projelerinde fired heater ve reformer montajı üzerine geçti: Tüpraş RUP, STAR, Al-Zour, BPCL Kochi ve Duqm rafinerileri. 2024'te Tüpraş İzmit ve STAR rafinerilerinde planlı duruş projelerinde Construction Manager olarak çalıştım. Çelik konstrüksiyon, statik ve dönen ekipman montajı, taşeron yönetimi, look-ahead programları ve hakediş kontrolü günlük işimin parçası.",
+      "Türkiye, Libya, BAE, Sudan, Endonezya, Rusya, Kuveyt, Hindistan ve Umman'da çalıştım. Nisan 2025'ten beri Mod Offshore'dayım; Haziran 2026'dan beri Bakım Operasyonları Müdürü olarak sondaj gemilerinin bakım projelerini yönetiyorum."
+    ],
+    en: [
+      "I have been on construction sites since 2008. As a mechanical engineer I plan, run and hand over mechanical construction on refinery, fertilizer and flour mill projects.",
+      "Most of my career has been in fired heater and reformer construction on EPC projects: the Tüpraş RUP, STAR, Al-Zour, BPCL Kochi and Duqm refineries. In 2024 I was Construction Manager on turnarounds at the Tüpraş İzmit and STAR refineries. Steel structures, static and rotating equipment installation, subcontractor management, look-ahead schedules and progress payment control are part of my daily work.",
+      "I have worked in Türkiye, Libya, the UAE, Sudan, Indonesia, Russia, Kuwait, India and Oman. I joined Mod Offshore in April 2025 and since June 2026 I have managed drillship maintenance projects as Maintenance Operations Manager."
+    ]
+  },
+
+  stats: [
+    { value: "auto-years", suffix: "+", label: { tr: "yıl saha deneyimi", en: "years on site" } },
+    { value: 9, label: { tr: "ülke", en: "countries" } },
+    { value: 5, label: { tr: "rafineri projesi", en: "refinery projects" } },
+    { value: 27, suffix: "+", label: { tr: "fired heater montajı", en: "fired heaters erected" } }
+  ],
+
+  /* ---------- Şu an (güncel iş) ---------- */
+  // Ana sayfadaki "Şu an" bölümü. İş değişince sadece burayı güncelle.
+  current: {
+    company: "Mod Offshore",
+    since: { tr: "Nisan 2025", en: "April 2025" },
+    role: { tr: "Bakım Operasyonları Müdürü (Haziran 2026'dan beri)", en: "Maintenance Operations Manager (since June 2026)" },
+    previous: { tr: "Proje Müdürü (Nisan 2025 – Haziran 2026)", en: "Project Manager (April 2025 – June 2026)" },
+    place: { tr: "Çaycuma, Zonguldak, Türkiye", en: "Çaycuma, Zonguldak, Türkiye" },
+    intro: {
+      tr: "Sondaj gemileri için bakım, riser bakımı ve reaktivasyon projeleri yapan bir offshore hizmet şirketindeyim. Bakım operasyonlarındaki tüm projeleri tek bir portföy olarak yönetiyorum.",
+      en: "I work at an offshore services company that runs maintenance, riser maintenance and reactivation projects for drillships. I manage all maintenance operations projects as one portfolio."
+    },
+    // Her satır bir madde (kaynak: görev tanımı MOF-HR-JDS-0003, kısaltılmış; kişi adları, proje kodları ve ticari ayrıntılar bilerek yok)
+    focus: {
+      tr: [
+        "Sondaj gemisi bakım ve riser yeniden sertifikalandırma projelerini proje müdürleriyle birlikte yönetmek; öncelik, kaynak, bütçe, risk ve program takibi",
+        "Ticari yönetim: aylık hakedişler, ihale ve teklifler, sözleşmeler ve maliyet kontrolü",
+        "Ekip kurmak ve yönetmek: işe alım, kaynak planlaması, Türk mühendislerin bakım uzmanı olarak yetiştirilmesi",
+        "Kalite ve sistem kurulumu: QA/QC organizasyonu, doküman kontrolü, raporlama ve riser bütünlüğü için dijitalleşme projeleri"
+      ],
+      en: [
+        "Manage drillship maintenance and riser recertification projects with the project managers: priorities, resources, budget, risk and schedule",
+        "Commercial management: monthly progress payments, tenders and quotations, contracts and cost control",
+        "Build and lead the team: recruitment, resource planning and training Turkish engineers as maintenance specialists",
+        "Quality and systems: QA/QC organization, document control, reporting and digitalization projects for riser integrity"
+      ]
+    }
+  },
+
+  /* ---------- Çalıştığım yerler (ana sayfa arka planındaki harita) ---------- */
+  // lat/lon: enlem/boylam. hub: true olan nokta merkezdir, diğerlerine ondan çizgi çekilir.
+  // Yeni bir yer eklemek için listeye bir satır ekle.
+  sites: [
+    { name: { tr: "Türkiye", en: "Türkiye" }, cc: "TR", lat: 40.2, lon: 29.1, hub: true },
+    { name: { tr: "Misurata", en: "Misurata" }, cc: "LY", lat: 32.4, lon: 15.1 },
+    { name: { tr: "Hartum", en: "Khartoum" }, cc: "SD", lat: 15.6, lon: 32.5 },
+    { name: { tr: "Dubai", en: "Dubai" }, cc: "AE", lat: 25.2, lon: 55.3 },
+    { name: { tr: "Al-Zour", en: "Al-Zour" }, cc: "KW", lat: 28.7, lon: 48.4 },
+    { name: { tr: "Duqm", en: "Duqm" }, cc: "OM", lat: 19.7, lon: 57.7 },
+    { name: { tr: "Kochi", en: "Kochi" }, cc: "IN", lat: 10.0, lon: 76.3 },
+    { name: { tr: "Çelyabinsk", en: "Chelyabinsk" }, cc: "RU", lat: 55.2, lon: 61.4 },
+    { name: { tr: "Cilegon", en: "Cilegon" }, cc: "ID", lat: -6.0, lon: 106.0 }
+  ],
+
+  /* ---------- Proje kategorileri (filtre düğmeleri) ---------- */
+  categories: {
+    refinery:      { tr: "Rafineri", en: "Refinery" },
+    fertilizer:    { tr: "Gübre", en: "Fertilizer" },
+    food:          { tr: "Gıda / Un", en: "Food / Milling" },
+    building:      { tr: "Bina / Tesisat", en: "Building / MEP" },
+    marine:        { tr: "Liman", en: "Marine" },
+    manufacturing: { tr: "İmalat", en: "Manufacturing" },
+    offshore:      { tr: "Offshore", en: "Offshore" }
+  },
+
+  /* ---------- Projeler (yeniden eskiye) ---------- */
+  projects: [
+    {
+      id: "mod", cat: "offshore", years: { tr: "2025 – Günümüz", en: "2025 – Present" }, cc: "TR",
+      start: "2025-04", end: null,                      // devam ediyor
+      loc: { lat: 41.589964, lon: 32.085420, approx: false,   // 41°35'23.87"N 32°05'07.51"E
+             label: { tr: "Mod Offshore, Filyos", en: "Mod Offshore, Filyos" } },
+      name: { tr: "Sondaj Gemisi Bakım ve Riser Projeleri", en: "Drillship Maintenance and Riser Projects" },
+      place: { tr: "Filyos, Çaycuma, Zonguldak, Türkiye", en: "Filyos, Çaycuma, Zonguldak, Türkiye" },
+      employer: "Mod Offshore",
+      role: { tr: "Maintenance Operations Manager", en: "Maintenance Operations Manager" },
+      tags: ["offshore", "maintenance", "planning", "quality", "riser", "digital"],
+      // Kişi adları, proje kodları ve ticari ayrıntılar bilerek yok.
+      scope: {
+        tr: [
+          "Sondaj gemileri için bakım, riser bakımı / yeniden sertifikalandırma ve reaktivasyon projeleri",
+          "Nisan 2025 – Haziran 2026 Proje Müdürü; Haziran 2026'dan beri tüm bakım projelerini tek portföy olarak yöneten Bakım Operasyonları Müdürü",
+          "Öncelik, kaynak, bütçe, risk ve program takibi; aylık hakedişler, teklifler ve sözleşmeler",
+          "Ekip kurulumu, QA/QC organizasyonu ve riser bütünlüğü için dijitalleşme çalışmaları"
+        ],
+        en: [
+          "Maintenance, riser maintenance / recertification and reactivation projects for drillships",
+          "Project Manager April 2025 – June 2026; since June 2026 Maintenance Operations Manager running all maintenance projects as one portfolio",
+          "Priorities, resources, budget, risk and schedule; monthly progress payments, quotations and contracts",
+          "Team building, QA/QC organization and digitalization work for riser integrity"
+        ]
+      }
+    },
+    {
+      id: "star-ta", cat: "refinery", years: "2024", cc: "TR",
+      start: "2024-06", end: "2024-12",
+      loc: { lat: 38.798956, lon: 26.932206, approx: false,   // 38°47'56.24"N 26°55'55.94"E (STAR ile aynı saha)
+             label: { tr: "STAR Rafinerisi, Aliağa", en: "STAR Refinery, Aliağa" } },
+      name: { tr: "STAR Rafinerisi – Coker Ünitesi Planlı Duruşu", en: "STAR Refinery – Coker Unit Turnaround" },
+      place: { tr: "Aliağa, İzmir, Türkiye", en: "Aliağa, İzmir, Türkiye" },
+      client: "SOCAR – STAR Rafineri", epc: "Técnicas Reunidas",
+      employer: "Técnicas Reunidas",                 // o dönemde çalıştığım şirket (kartta görevin önünde)
+      role: { tr: "Construction Manager", en: "Construction Manager" },
+      tags: ["turnaround", "mechanical"],
+      scope: {
+        tr: [
+          "Haziran – Aralık 2024: coker ünitesinin planlı duruş projesi",
+          "Duruş kapsamında coker ünitesinin kapasitesini %30 artıran projenin sahada uygulanması"
+        ],
+        en: [
+          "June – December 2024: planned turnaround of the coker unit",
+          "Delivered on site the project that raised the coker unit's capacity by 30% during the turnaround"
+        ]
+      }
+    },
+    {
+      id: "rup-ta", cat: "refinery", years: "2024", cc: "TR",
+      start: "2024-01", end: "2024-05",                 // "2024'ün ilk yarısı"; STAR duruşu Haziran'da başladı
+      loc: { lat: 40.759594, lon: 29.762, approx: false,   // 40°45'34.54"N 29°45'43.20"E
+             label: { tr: "Tüpraş İzmit Rafinerisi", en: "Tüpraş İzmit Refinery" } },
+      name: { tr: "Tüpraş İzmit – RUP Reformer Fırını Planlı Duruşu", en: "Tüpraş İzmit – RUP Reformer Turnaround" },
+      place: { tr: "İzmit, Kocaeli, Türkiye", en: "İzmit, Kocaeli, Türkiye" },
+      client: "Tüpraş", epc: "Técnicas Reunidas",
+      employer: "Técnicas Reunidas",                 // o dönemde çalıştığım şirket (kartta görevin önünde)
+      role: { tr: "Construction Manager", en: "Construction Manager" },
+      tags: ["turnaround", "heaters", "early"],
+      scope: {
+        tr: [
+          "2024'ün ilk yarısı: RUP tesisindeki reformer fırınının planlı duruş projesi",
+          "2012 – 2013'te inşaatında çalıştığım tesise bu kez bakım için döndüm"
+        ],
+        en: [
+          "First half of 2024: planned turnaround of the reformer furnace in the RUP plant",
+          "A return to the plant I had helped build in 2012 – 2013, this time for maintenance"
+        ]
+      }
+    },
+    {
+      id: "gemlik", cat: "fertilizer", years: "2022 – 2023", cc: "TR",
+      start: "2022-07", end: "2023-12",                 // yıl-ay (CV v14.8.1)
+      loc: { lat: 40.414183, lon: 29.109758, approx: false,   // 40°24'51.06"N 29°06'35.13"E
+             label: { tr: "Gemlik Gübre Tesisi, Bursa", en: "Gemlik Gübre Plant, Bursa" } },
+      name: { tr: "Gemlik Gübre Üre Tesisi", en: "Gemlik Gübre Urea Fertilizer Plant" },
+      place: { tr: "Gemlik, Bursa, Türkiye", en: "Gemlik, Bursa, Türkiye" },
+      client: "Gemlik Gübre", pmc: "ENPRO", epc: "Tecnimont",
+      employer: "Tecnimont",                 // o dönemde çalıştığım şirket (kartta görevin önünde)
+      role: { tr: "Construction Mechanical Superintendent", en: "Construction Mechanical Superintendent" },
+      tags: ["mechanical", "rotating", "piping"],
+      scope: {
+        tr: ["Üre gübre tesisinin mekanik montaj işlerinin yönetimi"],
+        en: ["Management of the mechanical construction of the urea fertilizer plant"]
+      }
+    },
+    {
+      id: "duqm", cat: "refinery", years: "2020 – 2022", cc: "OM",
+      start: "2020-07", end: "2022-06",                 // yıl-ay (CV v14.8.1)
+      loc: { lat: 19.732589, lon: 57.651214, approx: false,   // 19°43'57.32"N 57°39'04.37"E
+             label: { tr: "Duqm Rafinerisi, Umman", en: "Duqm Refinery, Oman" } },
+      // GEÇİCİ ÖRNEK METİN (lorem ipsum): yalnızca tasarımı denemek için. Gerçek zorluklar/çözümler gelince değiştir.
+      challenges: [
+        { challenge: { tr: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.", en: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua." },
+          solution: { tr: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.", en: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat." } }
+      ],
+      // GEÇİCİ: örnek (placeholder) görseller. Gerçek fotoğraflar seçilince değiştir.
+      media: [
+        { type: "image", sample: true, src: "assets/projects/duqm/01.jpg", thumb: "assets/projects/duqm/01_t.jpg", caption: { tr: "Örnek görsel 1 (geçici)", en: "Placeholder image 1" } },
+        { type: "image", sample: true, src: "assets/projects/duqm/02.jpg", thumb: "assets/projects/duqm/02_t.jpg", caption: { tr: "Örnek görsel 2 (geçici)", en: "Placeholder image 2" } },
+        { type: "image", sample: true, src: "assets/projects/duqm/03.jpg", thumb: "assets/projects/duqm/03_t.jpg", caption: { tr: "Örnek görsel 3 (geçici)", en: "Placeholder image 3" } }
+      ],
+      name: { tr: "Duqm Rafinerisi – EPC-1", en: "Duqm Refinery – EPC-1" },
+      place: { tr: "Duqm, Umman", en: "Duqm, Oman" },
+      client: { tr: "Duqm Refinery (bugün OQ8)", en: "Duqm Refinery (now OQ8)" }, pmc: "Wood", epc: "Técnicas Reunidas – Daewoo E&C (TRD)",
+      employer: "Técnicas Reunidas",                 // o dönemde çalıştığım şirket (kartta görevin önünde)
+      role: { tr: "Construction Mechanical Superintendent (Heaters & Reformers)", en: "Construction Mechanical Superintendent (Heaters & Reformers)" },
+      tags: ["heaters", "steel", "lifting", "early"],
+      scope: {
+        tr: ["Fired heater ve reformerlerin montajından sorumlu superintendent"],
+        en: ["Superintendent responsible for the construction of the fired heaters and reformers"]
+      }
+    },
+    {
+      id: "bpcl", cat: "refinery", years: "2018 – 2020", cc: "IN",
+      start: "2018-12", end: "2020-06",                 // yıl-ay (CV v14.8.1)
+      loc: { lat: 9.968042, lon: 76.400147, approx: false,   // 9°58'04.95"N 76°24'00.53"E
+             label: { tr: "BPCL Kochi Rafinerisi, Hindistan", en: "BPCL Kochi Refinery, India" } },
+      // GEÇİCİ ÖRNEK METİN (lorem ipsum): yalnızca tasarımı denemek için. Gerçek zorluklar/çözümler gelince değiştir.
+      challenges: [
+        { challenge: { tr: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.", en: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua." },
+          solution: { tr: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.", en: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat." } },
+        { challenge: { tr: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.", en: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur." },
+          solution: { tr: "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.", en: "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum." } },
+        { challenge: { tr: "Curabitur pretium tincidunt lacus. Nulla gravida orci a odio, et tempus feugiat nisl pretium non.", en: "Curabitur pretium tincidunt lacus. Nulla gravida orci a odio, et tempus feugiat nisl pretium non." } }
+      ],
+      media: [
+        { type: "image", src: "assets/projects/bpcl/01.jpg", thumb: "assets/projects/bpcl/01_t.jpg", caption: { tr: "Kochi Rafinerisi ve heater sahası", en: "Kochi refinery and the heater area" } },
+        { type: "image", src: "assets/projects/bpcl/02.jpg", thumb: "assets/projects/bpcl/02_t.jpg", caption: { tr: "CCR heater montajı, Nisan 2019", en: "CCR heater erection, April 2019" } },
+        { type: "image", src: "assets/projects/bpcl/03.jpg", thumb: "assets/projects/bpcl/03_t.jpg", caption: { tr: "Radyant serpantin ve dönüş dirsekleri", en: "Radiant coils and return bends" } },
+        { type: "image", src: "assets/projects/bpcl/04.jpg", thumb: "assets/projects/bpcl/04_t.jpg", caption: { tr: "CCR heater, Temmuz 2019", en: "CCR heater, July 2019" } },
+        { type: "image", src: "assets/projects/bpcl/05.jpg", thumb: "assets/projects/bpcl/05_t.jpg", caption: { tr: "Hot Oil Heater (HOH), Temmuz 2019", en: "Hot Oil Heater (HOH), July 2019" } },
+        { type: "image", src: "assets/projects/bpcl/06.jpg", thumb: "assets/projects/bpcl/06_t.jpg", caption: { tr: "Paletli vinçle modül montajı", en: "Module lift with a crawler crane" } },
+        { type: "image", src: "assets/projects/bpcl/07.jpg", thumb: "assets/projects/bpcl/07_t.jpg", caption: { tr: "Modülün çok akslı taşıyıcıyla sahaya nakli", en: "Moving a module on multi-axle trailers" } },
+        { type: "image", src: "assets/projects/bpcl/08.jpg", thumb: "assets/projects/bpcl/08_t.jpg", caption: { tr: "Konveksiyon modülünün kaldırılması", en: "Lifting a convection module" } },
+        { type: "image", src: "assets/projects/bpcl/09.jpg", thumb: "assets/projects/bpcl/09_t.jpg", caption: { tr: "Heater üst kotlarından görünüm, Aralık 2019", en: "View from the heater top levels, December 2019" } },
+        { type: "image", src: "assets/projects/bpcl/10.jpg", thumb: "assets/projects/bpcl/10_t.jpg", caption: { tr: "Fan kaidesinde terazi kontrolü (API 686)", en: "Level check on a fan base (API 686)" } }
+      ],
+      name: { tr: "BPCL Kochi Rafinerisi – MS Block Projesi", en: "BPCL Kochi Refinery – MS Block Project" },
+      place: { tr: "Kochi, Kerala, Hindistan", en: "Kochi, Kerala, India" },
+      client: "Bharat Petroleum Corporation Ltd. (BPCL)", pmc: "Engineers India Ltd. (EIL)", epc: "Técnicas Reunidas",
+      employer: "Técnicas Reunidas",                 // o dönemde çalıştığım şirket (kartta görevin önünde)
+      role: { tr: "Heaters Construction Superintendent", en: "Heaters Construction Superintendent" },
+      tags: ["heaters", "rotating", "lifting", "planning"],
+      scope: {
+        tr: [
+          "CCR heater, Hot Oil Heater (HOH) ve NHT heater'ın API 560'a göre tüm montaj işlerinden sorumluluk",
+          "İmalat ve nakliye dahil tüm montaj adımlarının gözden geçirilmesi, planlanması ve takibi",
+          "Gerektiğinde lifting ve saha mühendisleriyle kaldırma planlarının hazırlanması",
+          "Forced draft (2) ve induced draft (1) fanların API 686'ya göre montajı ve kontrolü",
+          "İşveren ve taşeronla günlük ve haftalık toplantılar; Progress Control Sheet (PCS) ile aylık hakediş kontrolü"
+        ],
+        en: [
+          "Responsible for all construction of the CCR heater, Hot Oil Heater (HOH) and NHT heater to API 560",
+          "Reviewed, planned and followed every construction step, including fabrication and transport",
+          "Prepared lifting plans with the lifting and field engineers where needed",
+          "Installed and inspected 2 forced draft fans and 1 induced draft fan to API 686",
+          "Daily and weekly meetings with client and subcontractor; monthly progress payment control with the Progress Control Sheet (PCS)"
+        ]
+      }
+    },
+    {
+      id: "alzour", cat: "refinery", years: "2017 – 2018", cc: "KW",
+      start: "2017-09", end: "2018-12",                 // yıl-ay (CV v14.8.1)
+      // Haritadaki konum. approx: true iken "yaklaşık konum" notu görünür; tam koordinat gelince false yap.
+      loc: { lat: 28.712153, lon: 48.328917, approx: false,   // 28°42'43.75"N 48°19'44.10"E
+             label: { tr: "Al-Zour Rafinerisi, Kuveyt", en: "Al-Zour Refinery, Kuwait" } },
+      // Zorluklar ve çözümler. Her madde: { challenge: { tr, en }, solution: { tr, en } }  (çözüm yoksa solution yazma)
+      // GEÇİCİ ÖRNEK METİN (lorem ipsum): yalnızca tasarımı denemek için. Gerçek zorluklar/çözümler gelince değiştir.
+      challenges: [
+        { challenge: { tr: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.", en: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua." },
+          solution: { tr: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.", en: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat." } },
+        { challenge: { tr: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.", en: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur." },
+          solution: { tr: "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.", en: "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum." } },
+        { challenge: { tr: "Curabitur pretium tincidunt lacus. Nulla gravida orci a odio, et tempus feugiat nisl pretium non.", en: "Curabitur pretium tincidunt lacus. Nulla gravida orci a odio, et tempus feugiat nisl pretium non." } }
+      ],
+      // Fotoğraf ve medya. Dosyaları assets/projects/alzour/ klasörüne koy.
+      //   { type: "image", src: "assets/projects/alzour/01.jpg", caption: { tr: "...", en: "..." } }
+      //   { type: "video", src: "assets/projects/alzour/01.mp4", caption: { ... } }
+      //   { type: "youtube", id: "VIDEO_ID", caption: { ... } }
+      // Görsel boyutları sabit: büyük 1600×1200 (src), küçük 800×600 (thumb), 4:3, JPEG, meta veri silinmiş.
+      media: [
+        { type: "image", src: "assets/projects/alzour/01.jpg", thumb: "assets/projects/alzour/01_t.jpg", caption: { tr: "Sahanın havadan görünümü: pipe rack ve ekipman montajı", en: "Aerial view of the site: pipe racks and equipment erection" } },
+        { type: "image", src: "assets/projects/alzour/02.jpg", thumb: "assets/projects/alzour/02_t.jpg", caption: { tr: "Şantiyenin kuşbakışı genel görünümü", en: "Bird's-eye view of the whole site" } },
+        { type: "image", src: "assets/projects/alzour/03.jpg", thumb: "assets/projects/alzour/03_t.jpg", caption: { tr: "Konveksiyon modülü ve dönüş dirsekleri, imalat atölyesi", en: "Convection module with return bends in the fabrication shop" } },
+        { type: "image", src: "assets/projects/alzour/04.jpg", thumb: "assets/projects/alzour/04_t.jpg", caption: { tr: "Konveksiyon modülünün atölyede montajı", en: "Convection module assembly in the shop" } },
+        { type: "image", src: "assets/projects/alzour/05.jpg", thumb: "assets/projects/alzour/05_t.jpg", caption: { tr: "Breeching modülü, imalat", en: "Breeching module during fabrication" } },
+        { type: "image", src: "assets/projects/alzour/06.jpg", thumb: "assets/projects/alzour/06_t.jpg", caption: { tr: "Baca (stack) modülü, imalat", en: "Stack module during fabrication" } },
+        { type: "image", src: "assets/projects/alzour/07.jpg", thumb: "assets/projects/alzour/07_t.jpg", caption: { tr: "Merdiven ve platform elemanları", en: "Ladders and platform parts" } },
+        { type: "image", src: "assets/projects/alzour/08.jpg", thumb: "assets/projects/alzour/08_t.jpg", caption: { tr: "Sevkiyata hazır konveksiyon modülü", en: "Convection module ready for shipment" } },
+        { type: "image", src: "assets/projects/alzour/09.jpg", thumb: "assets/projects/alzour/09_t.jpg", caption: { tr: "Sahada radyant duvar montajı", en: "Radiant wall erection on site" } },
+        { type: "image", src: "assets/projects/alzour/10.jpg", thumb: "assets/projects/alzour/10_t.jpg", caption: { tr: "Radyant duvarın vinçle yerine alınması", en: "Lifting a radiant wall into place" } }
+      ],
+      name: { tr: "Al-Zour Rafinerisi", en: "Al-Zour Refinery" },
+      place: { tr: "Al-Zour, Kuveyt", en: "Al-Zour, Kuwait" },
+      client: "KNPC / KIPIC", pmc: { tr: "Amec Foster Wheeler (bugün Wood)", en: "Amec Foster Wheeler (now Wood)" }, epc: "Técnicas Reunidas – Sinopec – Hanwha",
+      employer: "Técnicas Reunidas",                 // o dönemde çalıştığım şirket (kartta görevin önünde)
+      role: { tr: "Heaters Construction Supervisor", en: "Heaters Construction Supervisor" },
+      tags: ["heaters", "rotating", "lifting", "planning", "early"],
+      facts: [
+        { n: "19", l: { tr: "fired heater", en: "fired heaters" } },
+        { n: "11", l: { tr: "APH sistemi", en: "APH systems" } },
+        { n: "8", l: { tr: "FD / ID fan", en: "FD / ID fans" } }
+      ],
+      summary: {
+        tr: "Kuveyt'in Al-Zour rafinerisinde 5 farklı ünitenin fırın montajından sorumluydum: CDU (3), ARDS (9), DHT (3), NHT (2) ve KHT (2) heater'ları ile 11 hava ön ısıtıcı (APH) sistemi. Tüm montaj API 560'a, fan montajları API 686'ya göre yapıldı.",
+        en: "At Kuwait's Al-Zour refinery I was responsible for heater construction in five units: CDU (3), ARDS (9), DHT (3), NHT (2) and KHT (2) heaters, plus 11 air preheater (APH) systems. All work was to API 560, with fan installation to API 686."
+      },
+      scope: {
+        tr: [
+          "Toplam 19 fired heater ve 11 APH sisteminin API 560'a göre tüm montaj işleri",
+          "Radyant serpantinlerin montajı ve hizalanması; radyant platform, merdiven ve iskele montajı",
+          "Montaj çeliklerinin, serpantinlerin ve platformların Tekla çizimleri ve method statement'lara göre kontrolü",
+          "Kaynak işlerinin kaynak prosedürü ve ITP'ye göre kontrolü",
+          "4 forced draft ve 4 induced draft fanın API 686'ya göre montajı ve kontrolü",
+          "PCS ile aylık hakediş kontrolü; satın alma, mühendislik ve imalat ekipleriyle saha sorunlarının çözümü"
+        ],
+        en: [
+          "All construction of 19 fired heaters and 11 APH systems to API 560",
+          "Installation and alignment of radiant coils; radiant platforms, ladders and stairs",
+          "Checked steel, coils and platforms against Tekla drawings and method statements",
+          "Checked welding against the welding procedures and ITP",
+          "Installed and inspected 4 forced draft and 4 induced draft fans to API 686",
+          "Monthly progress payment control with the PCS; solved site issues with procurement, engineering and fabrication"
+        ]
+      }
+    },
+    {
+      id: "star", cat: "refinery", years: "2015 – 2017", cc: "TR",
+      start: "2015-09", end: "2017-09",                 // yıl-ay (CV v14.8.1)
+      loc: { lat: 38.798956, lon: 26.932206, approx: false,   // 38°47'56.24"N 26°55'55.94"E
+             label: { tr: "STAR Rafinerisi, Aliağa", en: "STAR Refinery, Aliağa" } },
+      name: { tr: "STAR Rafinerisi", en: "STAR Refinery" },
+      place: { tr: "Aliağa, İzmir, Türkiye", en: "Aliağa, İzmir, Türkiye" },
+      client: "SOCAR – STAR Rafineri", pmc: { tr: "Amec Foster Wheeler (bugün Wood)", en: "Amec Foster Wheeler (now Wood)" }, epc: "Técnicas Reunidas – Saipem – GS E&C – Itochu (TSGI)",
+      employer: "Técnicas Reunidas",                 // o dönemde çalıştığım şirket (kartta görevin önünde)
+      role: { tr: "Steel Structure Supervisor", en: "Steel Structure Supervisor" },
+      tags: ["steel", "planning", "quality"],
+      scope: {
+        tr: [
+          "Ham petrol ve vakum üniteleri ile coker ve kok depolama ünitelerinde toplam 18.000 ton çelik montajı (coke drum yapısı ve derrick'ler, platformlar, özel boru destekleri)",
+          "Ekipman, boru ve elektrik disiplinleriyle koordinasyon; saha talimatları ve red-mark çizimler",
+          "Kalite kontrol muayenelerinin takibi; punch list'in işverenle kapatılması",
+          "İş izinlerinin incelenmesi ve onayı; HSE ile saha koşullarının iyileştirilmesi",
+          "Taşeronun haftalık ilerlemesinin ve ek iş puantajlarının onayı; günlük insan gücü ve ekipman kontrolü"
+        ],
+        en: [
+          "18,000 t of steel erection in the crude and vacuum units and the coker and coke storage units (coke drum structure and derricks, platforms, special pipe supports)",
+          "Coordination with equipment, piping and electrical disciplines; site instructions and red-marked drawings",
+          "Followed QC inspections; closed the punch list with the client",
+          "Reviewed and approved work permits; worked with HSE to improve site conditions",
+          "Approved the subcontractor's weekly progress and extra-work timesheets; checked daily manpower and equipment"
+        ]
+      }
+    },
+    {
+      id: "alapala", cat: "food", years: "2014 – 2015", cc: "AE · SD · ID · RU",
+      start: "2014-02", end: "2015-09",                 // yıl-ay (CV v14.8.1)
+      // Birden çok saha: her birinin kendi koordinatı ve tarihleri var. (Rusya için koordinat yok.)
+      locs: [
+        // visit: true → kısa saha ziyareti, tarihi bilinmiyor; haritada süresiz, küçük işaretle görünür.
+        { lat: -12.051381, lon: -77.138919, visit: true,   // 12°03'04.97"S 77°08'20.11"W
+          label: { tr: "Alicorp, Lima (Peru)", en: "Alicorp, Lima (Peru)" } },
+        { lat: 35.921525, lon: 50.834781, visit: true,   // 35°55'17.49"N 50°50'05.21"E
+          label: { tr: "Akbari (İran)", en: "Akbari (Iran)" } },
+        { lat: 6.5244, lon: 3.3792, visit: true, approx: true,   // şehir merkezi; kullanıcı tam yeri sonra verebilir
+          label: { tr: "Dufil, Lagos (Nijerya)", en: "Dufil, Lagos (Nigeria)" } },
+        { lat: 25.329664, lon: 55.489711, start: "2014-02", end: "2014-07",   // 25°19'46.79"N 55°29'22.96"E
+          label: { tr: "Astarta un fabrikası, Dubai", en: "Astarta flour mill, Dubai" } },
+        { lat: 55.1644, lon: 61.4368, visit: true, approx: true,   // şehir merkezi; tam koordinat yok
+          label: { tr: "Çelyabinsk (Rusya)", en: "Chelyabinsk (Russia)" } },
+        { lat: 15.352719, lon: 32.735231, start: "2014-07", end: "2014-10",   // 15°21'09.79"N 32°44'06.83"E
+          label: { tr: "Royal Mills, Hartum", en: "Royal Mills, Khartoum" } },
+        { lat: -6.017047, lon: 105.979853, start: "2014-10", end: "2015-09",  // 6°01'01.37"S 105°58'47.47"E
+          label: { tr: "Mayora un fabrikası, Cilegon", en: "Mayora flour mill, Cilegon" } }
+      ],
+      // GEÇİCİ ÖRNEK METİN (lorem ipsum): yalnızca tasarımı denemek için. Gerçek zorluklar/çözümler gelince değiştir.
+      challenges: [
+        { challenge: { tr: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.", en: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua." },
+          solution: { tr: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.", en: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat." } }
+      ],
+      // GEÇİCİ: örnek (placeholder) görseller. Gerçek fotoğraflar seçilince değiştir.
+      media: [
+        { type: "image", sample: true, src: "assets/projects/alapala/01.jpg", thumb: "assets/projects/alapala/01_t.jpg", caption: { tr: "Örnek görsel 1 (geçici)", en: "Placeholder image 1" } },
+        { type: "image", sample: true, src: "assets/projects/alapala/02.jpg", thumb: "assets/projects/alapala/02_t.jpg", caption: { tr: "Örnek görsel 2 (geçici)", en: "Placeholder image 2" } },
+        { type: "image", sample: true, src: "assets/projects/alapala/03.jpg", thumb: "assets/projects/alapala/03_t.jpg", caption: { tr: "Örnek görsel 3 (geçici)", en: "Placeholder image 3" } }
+      ],
+      name: { tr: "Anahtar teslim un fabrikaları", en: "Turn-key flour mills" },
+      place: { tr: "BAE, Sudan, Endonezya, Rusya", en: "UAE, Sudan, Indonesia, Russia" },
+      client: "Astarta FZC · Royal Mills · Mayora Group", epc: "Alapala Group",
+      employer: "Alapala Group",                 // o dönemde çalıştığım şirket (kartta görevin önünde)
+      role: { tr: "Construction & Commissioning Superintendent", en: "Construction & Commissioning Superintendent" },
+      tags: ["mechanical", "commissioning", "planning"],
+      scope: {
+        tr: [
+          "Astarta un fabrikası, Dubai (BAE)",
+          "Günde 600 ton kapasiteli un fabrikası ve 4 × 5.000 tonluk hububat siloları, Royal Mills, Hartum (Sudan)",
+          "Günde 500 ton kapasiteli un fabrikası, Mayora Group, Cilegon, Java (Endonezya)",
+          "Çelyabinsk (Rusya) projesi",
+          "Haftalık ilerleme, bütçe ve kazanılmış değer raporlaması; kaynak planlaması; müşteri ve şirket yönetimiyle iletişim"
+        ],
+        en: [
+          "Astarta flour mill, Dubai (UAE)",
+          "600 t/day flour mill and 4 × 5,000 t grain silos, Royal Mills, Khartoum (Sudan)",
+          "500 t/day flour mill, Mayora Group, Cilegon, Java (Indonesia)",
+          "Chelyabinsk project (Russia)",
+          "Weekly reporting of progress, budget and earned value; resource planning; communication with clients and company directors"
+        ]
+      }
+    },
+    {
+      id: "rup", cat: "refinery", years: "2012 – 2014", cc: "TR",
+      start: "2012-06", end: "2014-02",                 // yıl-ay (CV v14.8.1)
+      loc: { lat: 40.759594, lon: 29.762, approx: false,   // 40°45'34.54"N 29°45'43.20"E
+             label: { tr: "Tüpraş İzmit Rafinerisi", en: "Tüpraş İzmit Refinery" } },
+      name: { tr: "Tüpraş Fuel Oil Dönüşüm Projesi (RUP)", en: "Tüpraş Residuum Upgrading Project (RUP)" },
+      place: { tr: "İzmit, Kocaeli, Türkiye", en: "İzmit, Kocaeli, Türkiye" },
+      client: "Tüpraş", epc: "Técnicas Reunidas · Taşeron / Subcontractor: Tekfen İnşaat",
+      employer: "Tekfen İnşaat",                 // o dönemde çalıştığım şirket (kartta görevin önünde)
+      role: { tr: "Site Supervisor", en: "Site Supervisor" },
+      tags: ["heaters", "steel", "piping", "rotating"],
+      scope: {
+        tr: [
+          "Sorumluluğumdaki alanda toplam 4.400 ton montaj; bunun 1.600 tonu 5 adet endüstriyel fırın",
+          "Unicracking heater'larında radyant duvar, taban ve kemer montajı; yaklaşık 250 ton radyant serpantin ve 500 ton platform",
+          "Amin (ARU), kükürt (SRU) ve ekşi su (SWS) ünitelerinde pipe rack, ekipman platformu ve çelik montajı",
+          "İzometrik çizimlere göre 500 ton boru montajı",
+          "4 saha mühendisi, 2 tekniker, 3 iş güvenliği uzmanı ve 13 formenden oluşan ekip"
+        ],
+        en: [
+          "4,400 t installed under my supervision, including 5 industrial furnaces totalling 1,600 t",
+          "Unicracking heaters: radiant walls, floors and arches; about 250 t of radiant coils and 500 t of platforms",
+          "Pipe racks, equipment platforms and steel structures in the amine (ARU), sulphur (SRU) and sour water (SWS) units",
+          "500 t of piping installed to isometric drawings",
+          "Team of 4 field engineers, 2 technicians, 3 safety specialists and 13 foremen"
+        ]
+      }
+    },
+    {
+      id: "mertsan", cat: "building", years: "2011 – 2012", cc: "TR",
+      start: "2011-04", end: "2012-06",                 // yıl-ay (CV v14.8.1)
+      // İki saha; ayrı tarih bilinmediği için ikisi de projenin tarihlerini kullanır.
+      locs: [
+        { lat: 39.910239, lon: 28.987122,   // 39°54'36.86"N 28°59'13.64"E
+          label: { tr: "Orhaneli Devlet Hastanesi", en: "Orhaneli State Hospital" } },
+        { lat: 40.211131, lon: 28.956208,   // 40°12'40.07"N 28°57'22.35"E
+          label: { tr: "PTT Hizmet Binası, Bursa", en: "PTT Building, Bursa" } }
+      ],
+      name: { tr: "Orhaneli Devlet Hastanesi ve PTT Hizmet Binası", en: "Orhaneli State Hospital and PTT Building" },
+      place: { tr: "Bursa, Türkiye", en: "Bursa, Türkiye" },
+      client: { tr: "T.C. Sağlık Bakanlığı · PTT", en: "Turkish Ministry of Health · PTT" }, epc: "Mertsan Mekanik ve Taahhüt A.Ş.",
+      employer: "Mertsan Mekanik ve Taahhüt",                 // o dönemde çalıştığım şirket (kartta görevin önünde)
+      role: { tr: "Şantiye Şefi ve Proje Yöneticisi", en: "Construction Supervisor and Project Executive" },
+      tags: ["hvac", "planning"],
+      scope: {
+        tr: [
+          "Kazan dairesi, merkezi ısıtma ve HVAC sistemlerinin hesap ve tasarımı",
+          "Teknik şartnameye göre teklif hazırlığı; imalat (shop) ve as-built çizimleri",
+          "İşveren ve taşeron hakedişleri; iş programı; teknik ekibin yönetimi"
+        ],
+        en: [
+          "Calculation and design of boiler rooms, central heating and HVAC systems",
+          "Offers to the technical specification; shop and as-built drawings",
+          "Client and subcontractor progress payments; work schedule; managing the technical staff"
+        ]
+      }
+    },
+    {
+      id: "misurata", cat: "marine", years: "2009 – 2011", cc: "LY",
+      start: "2009-06", end: "2011-03",                 // yıl-ay (CV v14.8.1)
+      loc: { lat: 32.363064, lon: 15.214161, approx: false,   // 32°21'47.03"N 15°12'50.98"E
+             label: { tr: "Misurata Serbest Bölge Limanı, Libya", en: "Misurata Free Zone Port, Libya" } },
+      name: { tr: "Misurata Serbest Bölge Liman ve Konteyner Terminali", en: "Misurata Free Zone Yard and Container Terminal" },
+      place: { tr: "Misurata, Libya", en: "Misurata, Libya" },
+      client: { tr: "Misurata Serbest Bölgesi", en: "Misurata Free Zone" }, epc: "TML İnşaat",
+      employer: "TML İnşaat",                 // o dönemde çalıştığım şirket (kartta görevin önünde)
+      role: { tr: "Mekanik Bölüm Şefi", en: "Mechanical Department Lead" },
+      tags: ["planning", "mechanical"],
+      scope: {
+        tr: [
+          "Kalıp ve imalat tasarımı; maliyet, adam-saat ve teklif hazırlığı",
+          "Saha imalat programı; 3 haftalık look-ahead ve günlük ilerleme raporları",
+          "ISO, OHSAS, çevre ve iş güvenliği kurallarına uygun çalışma; hakediş hazırlığı"
+        ],
+        en: [
+          "Formwork and fabrication design; cost, man-hour and offer preparation",
+          "Site fabrication schedule; 3-week look-ahead and daily progress reports",
+          "Work to ISO, OHSAS, environmental and safety rules; progress payment preparation"
+        ]
+      }
+    },
+    {
+      id: "ozdirenc", cat: "manufacturing", years: "2008 – 2009", cc: "TR",
+      start: "2008-09", end: "2009-05",                 // yıl-ay (2019 CV)
+      loc: { lat: 40.225236, lon: 28.956122, approx: false,   // 40°13'30.85"N 28°57'22.04"E
+             label: { tr: "Özdirenç, Bursa", en: "Özdirenç, Bursa" } },
+      name: { tr: "Endüstriyel güç direnci üretimi", en: "Industrial power resistor manufacturing" },
+      place: { tr: "Bursa, Türkiye", en: "Bursa, Türkiye" },
+      epc: "Özdirenç Endüstriyel Güç Dirençleri Ltd. Şti.",
+      employer: "Özdirenç Endüstriyel Güç Dirençleri",                 // o dönemde çalıştığım şirket (kartta görevin önünde)
+      role: { tr: "Montaj ve İmalat Mühendisi", en: "Assembly and Manufacturing Engineer" },
+      tags: ["mechanical"],
+      scope: {
+        tr: ["Üretim malzemelerinin seçimi ve satın alınması; son ürün testleri; üretim planlaması"],
+        en: ["Selection and purchasing of production materials; final product testing; production planning"]
+      }
+    }
+  ],
+
+  /* ---------- Uzmanlık ---------- */
+  // tag: projelerdeki "tags" ile eşleşirse konu tıklanabilir olur ve projeleri filtreler
+  skills: [
+    {
+      title: { tr: "Montaj ve devreye alma", en: "Construction & Commissioning" },
+      items: [
+        { tr: "Planlı duruşlar (turnaround)", en: "Turnarounds", tag: "turnaround" },
+        { tr: "Erken teslim / program toparlama", en: "Early completion / schedule recovery", tag: "early" },
+        { tr: "Fired heater / proses fırınları (reformer dahil)", en: "Fired heaters / process furnaces, incl. reformers", tag: "heaters" },
+        { tr: "Statik ekipman", en: "Static equipment" },
+        { tr: "Dönen ekipman", en: "Rotating equipment", tag: "rotating" },
+        { tr: "Çelik konstrüksiyon", en: "Steel structures", tag: "steel" },
+        { tr: "Ağır kaldırma ve kaldırma planları", en: "Heavy lifting & lifting plans", tag: "lifting" },
+        { tr: "Boru imalatı ve montajı", en: "Piping fabrication & erection", tag: "piping" },
+        { tr: "Devreye alma", en: "Commissioning", tag: "commissioning" },
+        { tr: "Riser yeniden sertifikalandırma", en: "Riser recertification", tag: "riser" },
+        { tr: "Arıza tespiti ve çözümü (troubleshooting)", en: "Troubleshooting" }
+      ]
+    },
+    {
+      title: { tr: "Proje yönetimi", en: "Project Management" },
+      items: [
+        { tr: "Mobilizasyondan demobilizasyona uçtan uca proje yürütme", en: "End-to-end execution, mobilization to demobilization" },
+        { tr: "Projeyi sıfırdan kurma ve planlama", en: "Project set-up and planning from scratch" },
+        { tr: "İşveren ve taşeron yönetimi", en: "Client and subcontractor management" },
+        { tr: "Ekip kurma ve liderlik", en: "Team building and leadership" },
+        { tr: "CAPEX / OPEX planlaması ve bütçe sorumluluğu", en: "CAPEX / OPEX planning and budget ownership" },
+        { tr: "İş geliştirme, ihale ve teklifler", en: "Business development, tenders and quotations" },
+        { tr: "Sözleşmeler", en: "Contracts" },
+        { tr: "Şirket sistemlerini ve organizasyonunu kurma", en: "Setting up company systems and organization" },
+        { tr: "Lessons learned: hazırlanması ve uygulamaya alınması", en: "Lessons learned: capturing them and putting them into practice" }
+      ]
+    },
+    {
+      title: { tr: "Proje kontrol", en: "Project Controls" },
+      items: [
+        { tr: "Baseline ve look-ahead programları", en: "Baseline and look-ahead schedules", tag: "planning" },
+        { tr: "İlerleme ölçümü ve raporlama (earned value)", en: "Progress measurement and reporting (earned value)" },
+        { tr: "Hakediş ve Progress Control Sheet", en: "Progress payments and Progress Control Sheet" },
+        { tr: "Risk kaydı (risk register) ve risk azaltma planları", en: "Risk register and mitigation plans" },
+        { tr: "KPI belirleme ve ekiplere atama", en: "Defining KPIs and assigning them to teams" },
+        { tr: "Maliyet kontrolü ve kâr / zarar analizi", en: "Cost control and profit & loss analysis" },
+        { tr: "Malzeme takibi", en: "Material tracking" }
+      ]
+    },
+    {
+      title: { tr: "Standartlar ve kalite", en: "Standards & Quality" },
+      items: [
+        { tr: "API standartları: tasarım atıflarından saha uygulamasına", en: "API standards: from design references to site practice" },
+        { tr: "API 560", en: "API 560", tag: "heaters" },
+        { tr: "API 686", en: "API 686", tag: "rotating" },
+        { tr: "ITP ve kaynak prosedürleri", en: "ITPs and welding procedures", tag: "quality" },
+        { tr: "Method statement", en: "Method statements" },
+        { tr: "İş izni sistemi", en: "Permit-to-work system" },
+        { tr: "Punch list ve mekanik tamamlama", en: "Punch lists and mechanical completion", tag: "quality" },
+        { tr: "ISO", en: "ISO" }
+      ]
+    },
+    {
+      // Sertifikalar ve başarı belgeleri hazır olunca bu karta eklenecek.
+      title: { tr: "Diller ve dijital araçlar", en: "Languages & Digital Tools" },
+      items: [
+        { tr: "Türkçe – ana dil", en: "Turkish – native" },
+        { tr: "İngilizce – ileri", en: "English – advanced" },
+        { tr: "MS Office", en: "MS Office" },
+        { tr: "MS Project", en: "MS Project" },
+        { tr: "AutoCAD · Tekla · Navisworks (model inceleme, sahada hızlı düzeltme)", en: "AutoCAD · Tekla · Navisworks (model review, site mark-ups)" },
+        { tr: "AI destekli, uçtan uca sistem tasarımı", en: "AI-assisted end-to-end system design", tag: "digital" },
+        { tr: "Offshore bakıma özel ERP: riser modülü, CBM (durum bazlı bakım)", en: "Tailor-made ERP for offshore maintenance: riser module, CBM (condition-based maintenance)", tag: "digital" }
+      ]
+    }
+  ],
+
+  /* ---------- Deneyim (yeniden eskiye) ---------- */
+  // Sondaj gemisi 5 yıllık SPS animasyonu (Deneyim'den sonra, heater'dan önce). Adımlar L3 SPS planının
+  // kritik yolundan derlendi; gemi adı, müşteri, doküman numarası ve tarihler bilerek yok.
+  ship: {
+    bop: {
+      landed: { tr: "Rıhtıma indirildi", en: "Landed on the quay" },
+      strip: { tr: "Söküm ve bakım", en: "Strip-down and maintenance" },
+      ctrl: { tr: "Kontrol sistemi ve ön devreye alma", en: "Control system and pre-commissioning" },
+      test: { tr: "Yüzey testi, gemiye dönüş", en: "Surface test, back on board" }
+    },
+    chain: [{ tr: "Yedek → #1", en: "Spare → #1" }, "#1 → #6", "#6 → #4", "#4 → #2", "#2 → #5", "#5 → #3"],
+    steps: [
+      { name: { tr: "Hazırlık", en: "Preparation" },
+        text: { tr: "Yazılım yedekleri alınır. Drill floor'daki drill pipe ve el ekipmanları indirilir, tanklar temizlenip muayene edilir.",
+                en: "Software is backed up. Drill pipe and handling equipment come off the drill floor, and the tanks are cleaned and inspected." } },
+      { name: { tr: "BOP ve LMRP gemiden iner", en: "BOP and LMRP off the rig" },
+        text: { tr: "BOP ve LMRP iskele tarafından rıhtıma indirilir. Bakımları gemideki işlerle paralel yürür.",
+                en: "The BOP and LMRP are lifted off to the quay from the port side. Their maintenance runs in parallel with the work on board." } },
+      { name: { tr: "Load path sökümü", en: "Load path removal" },
+        text: { tr: "Tension ring, top drive, traveling block ve fingerboard'lar sökülür. Sheave cluster ile CMC ve AHC silindirleri atölyeye gider.",
+                en: "The tension ring, top drive, traveling block and fingerboards come out. The sheave cluster and the CMC and AHC cylinders go to the workshop." } },
+      { name: { tr: "Gövde", en: "Hull" },
+        text: { tr: "Sea chest'ler izole edilip temizlenir, bottom plug'lar kontrol edilir. Gövdenin sualtı muayenesi (UWILD) yapılır.",
+                en: "The sea chests are isolated and cleaned and the bottom plugs inspected. The hull gets its underwater inspection (UWILD)." } },
+      { name: { tr: "Thruster rotasyonu", en: "Thruster rotation" },
+        text: { tr: "Altı thruster sırayla değiştirilir. Yedek ünite ilk yuvaya takılır; sökülen her thruster bakımdan geçip sıradaki yuvaya gider.",
+                en: "The six thrusters are changed one by one. The capital spare goes into the first slot; each thruster that comes out is overhauled and goes into the next slot." } },
+      { name: { tr: "Sondaj ekipmanı", en: "Drilling equipment" },
+        text: { tr: "Drawworks overhaul edilip test edilir, choke & kill manifold yenilenir, drill floor substructure değiştirilir. Hydraracker'lar elden geçirilir.",
+                en: "The drawworks is overhauled and tested, the choke and kill manifold replaced and the drill floor substructure renewed. The hydrarackers are overhauled." } },
+      { name: { tr: "Vinçler", en: "Cranes" },
+        text: { tr: "Dört knuckle boom vinç sırayla COS kapsamında bakımdan geçer ve upgrade edilir.",
+                en: "The four knuckle boom cranes go through their COS scope with upgrades, one after another." } },
+      { name: { tr: "Elektrik", en: "Electrical" },
+        text: { tr: "Galley ve yaşam mahallinin LV panoları upgrade edilir.",
+                en: "The LV switchboards for the galley and accommodation are upgraded." } },
+      { name: { tr: "Geri montaj, BOP dönüşü", en: "Reinstallation, BOP back on board" },
+        text: { tr: "Sheave cluster, yedek traveling block ve top drive, yeni drill line ve bakımlı fingerboard'lar takılır. BOP ve LMRP gemiye geri alınır, ön devreye alma ve yüzey testleri yapılır.",
+                en: "The sheave cluster, the spare traveling block and top drive, a new drill line and the overhauled fingerboards go in. The BOP and LMRP come back on board for pre-commissioning and surface tests." } },
+      { name: { tr: "Entegrasyon ve deniz testi", en: "Integration and sea trials" },
+        text: { tr: "Load path BOP ağırlığıyla birlikte tüm sistemlerle test edilir. Ardından gemi deniz testine çıkar.",
+                en: "The whole rig is integrated and tested, including the load path with the BOP weight. Then the ship goes out for sea trials." } }
+    ]
+  },
+
+  // ŞİMDİLİK SİTEDE YOK (2026-12-06): kullanıcı adımlarda eksikler olduğunu söyledi, daha fazla ayrıntı verecek.
+  // index.html'deki #riser bölümü kaldırıldı; kod (riserSVG, renderRiser) ve CSS (.rs-*) yeniden kullanılmak üzere duruyor.
+  // Riser yeniden sertifikalandırma animasyonu (heater'dan önce). Adım sırası Mod Offshore sitesindeki
+  // riser bakım akışıyla aynı; izometrik çizim temsili. Not, Mod Offshore sitesindeki yaklaşımdan özetlendi.
+  riser: {
+    parts: {
+      buoyancy: { tr: "BUOYANCY MODÜLLERİ", en: "BUOYANCY MODULES" },
+      weld: { tr: "KAYNAK BÖLGESİ", en: "WELD ZONE" },
+      aux: { tr: "YARDIMCI HATLAR", en: "AUXILIARY LINES" },
+      joint: { tr: "RİSER JOINT", en: "RISER JOINT" }
+    },
+    vision: {
+      title: { tr: "Mod Offshore'un yaklaşımı", en: "Mod Offshore's approach" },
+      text: { tr: "Riser bakımını, hizmet verdiği offshore operasyonun hemen yanında, Filyos Limanı'nda yapmak. Filyos, Türkiye'nin Karadeniz doğal gaz projesinin karadaki üssü; ekip ve ekipman gemi ile tesis arasında uzun kara taşıması olmadan gidip gelir. İşler Oil States Industries ortaklığıyla yürütülür; kumlama ve kaplama dahil tüm kapsam tek elden yönetilir, müşteri için sorumluluk tek noktada kalır.",
+              en: "Maintain the risers right next to the offshore operation they serve, at Filyos Port, the onshore base of Türkiye's Black Sea gas project. Crews and equipment move between ship and facility without long road transport. The work is done in partnership with Oil States Industries, and the full scope, blasting and coating included, is managed in-house, so the client has a single point of responsibility." }
+    },
+    steps: [
+      { name: { tr: "Söküm", en: "Disassembly" },
+        text: { tr: "Buoyancy modülleri, clamp'ler ve aksesuarlar sökülür; joint'in her bileşenine erişilir.",
+                en: "Buoyancy modules, clamps and fittings come off so every part of the joint can be reached." } },
+      { name: { tr: "UHP yıkama", en: "UHP washing" },
+        text: { tr: "Ultra yüksek basınçlı su, deniz kabuklarını ve eski birikintileri temizler.",
+                en: "Ultra-high-pressure water strips marine growth and old deposits." } },
+      { name: { tr: "Kumlama", en: "Blasting" },
+        text: { tr: "Yüzeyler çıplak çeliğe kadar kumlanır ve muayeneye hazır hale gelir.",
+                en: "Surfaces are blasted back to bare steel, ready for inspection." } },
+      { name: { tr: "NDT", en: "NDT" },
+        text: { tr: "Kaynaklar ve kritik bölgeler tahribatsız muayeneden (UT, MT) geçer, bulgular kayda alınır.",
+                en: "Welds and critical areas go through non-destructive testing (UT, MT) and the findings are recorded." } },
+      { name: { tr: "Kaynak onarımı", en: "Weld repair" },
+        text: { tr: "Bulgular onaylı prosedürle kaynakla onarılır ve yeniden muayene edilir.",
+                en: "Findings are repaired by welding to an approved procedure and inspected again." } },
+      { name: { tr: "Basınç testi", en: "Pressure testing" },
+        text: { tr: "Choke, kill, booster ve hidrolik hatlar basınç testine alınır, sonuçlar kaydedilir.",
+                en: "The choke, kill, booster and hydraulic lines are pressure tested and the results recorded." } },
+      { name: { tr: "Kaplama", en: "Coating" },
+        text: { tr: "Yeni koruyucu kaplama uygulanır.",
+                en: "A new protective coating is applied." } },
+      { name: { tr: "Montaj", en: "Reassembly" },
+        text: { tr: "Joint yeniden toplanır: clamp'ler ve buoyancy modülleri takılıp kontrol edilir.",
+                en: "The joint is rebuilt: clamps and buoyancy modules go back on and are checked." } },
+      { name: { tr: "COC kayıtları", en: "COC records" },
+        text: { tr: "Muayene ve test kayıtları Certificate of Conformity (COC) için derlenir; joint denize dönmeye hazırdır.",
+                en: "Inspection and test records are compiled for the Certificate of Conformity (COC); the joint is ready to go back to sea." } }
+    ]
+  },
+
+  // Fired heater montaj animasyonu (Uzmanlık bölümünden sonra). Adım sırası: Al-Zour CDU heater montaj
+  // prosedürü ve BPCL Kochi CCR heater montaj sunumu esas alındı; çizim temsili, proje bilgisi içermez.
+  heater: {
+    parts: {
+      radiant: { tr: "RADYANT", en: "RADIANT" },
+      convection: { tr: "KONVEKSİYON", en: "CONVECTION" },
+      stack: { tr: "BACA", en: "STACK" },
+      burners: { tr: "BRÜLÖRLER", en: "BURNERS" }
+    },
+    steps: [
+      { name: { tr: "Temeller ve taban", en: "Foundations and floor" },
+        text: { tr: "Kaidelerin kot ve aksları kontrol edilir, farklar şimle düzeltilir. Taban taşıyıcı kolonlar dikilir, taban panelleri yerleştirilip cıvatalanır.",
+                en: "Pedestal levels and axes are checked and corrected with shims. The floor support columns go up and the floor panels are set and bolted." } },
+      { name: { tr: "Radyant duvarlar", en: "Radiant walls" },
+        text: { tr: "Prefabrik duvar panelleri köşeden başlanarak tek tek kaldırılır. Cıvatalama, düşeylik ve diyagonal kontrolünün ardından paneller arası sızdırmazlık kaynağı yapılır, kolon altlarına grout dökülür.",
+                en: "Prefabricated wall panels are lifted one by one, starting from a corner. After bolting and plumb and diagonal checks, the panels are seal welded and the column bases grouted." } },
+      { name: { tr: "Merdiven ve platformlar", en: "Stairs and platforms" },
+        text: { tr: "Merdiven kulesi ve radyant platformlar erkenden kurulur. Erişim güvenli olur, iskele ihtiyacı azalır.",
+                en: "The stair tower and radiant platforms go up early. Access is safe and less scaffolding is needed." } },
+      { name: { tr: "Refrakter", en: "Refractory lining" },
+        text: { tr: "Ankrajların yeri ve tipi kontrol edilir. İç iskele kurulur ve duvarlara refrakter püskürtülür (gunning).",
+                en: "Anchor positions and types are checked. Internal scaffolding goes up and the walls are lined by gunning." } },
+      { name: { tr: "Radyant serpantin", en: "Radiant coil" },
+        text: { tr: "Boru destekleri takılır, prefabrik serpantin spool'ları kaldırılıp yerine oturtulur. Kaynaklar RT/PT ile kontrol edilir, tube skin termokuplları takılır.",
+                en: "Tube supports are installed and the prefabricated coil spools are lifted into place. Welds are checked by RT/PT and tube skin thermocouples are fitted." } },
+      { name: { tr: "Tavan (arch)", en: "Arch" },
+        text: { tr: "Arch panelleri yerde birleştirilir, refrakteri de yerde yapılır. Tek parça kaldırılıp duvarlara kaynatılır.",
+                en: "The arch panels are bolted together and lined at grade, then lifted in one piece and welded to the walls." } },
+      { name: { tr: "Konveksiyon ve breeching", en: "Convection and breeching" },
+        text: { tr: "Refrakterli gelen konveksiyon modülleri ve breeching ağır kaldırma ile yerine konur. Modüller arası serpantin kaynakları ve crossover'lar tamamlanır.",
+                en: "The convection modules and breeching arrive lined and go up as heavy lifts. Coil joints between modules and the crossovers are welded." } },
+      { name: { tr: "Baca", en: "Stack" },
+        text: { tr: "Baca parçaları platformlarıyla birlikte yerde birleştirilir ve sırayla kaldırılır. Hizalama ve düşeylik kontrol edilir.",
+                en: "Stack sections are assembled at grade with their platforms and lifted in sequence. Alignment and plumb are checked." } },
+      { name: { tr: "Hidrostatik test", en: "Hydrostatic test" },
+        text: { tr: "Radyant ve konveksiyon serpantini birlikte basınç testine alınır. Test suyu boşaltılır, serpantin kurutulur.",
+                en: "The radiant and convection coil is pressure tested as one. The test water is then drained and the coil dried." } },
+      { name: { tr: "Brülörler", en: "Burners" },
+        text: { tr: "İç iskele söküldükten sonra brülörler takılır, tile'lar kontrol edilir ve taban refrakteri dökülür.",
+                en: "Once the internal scaffolding is out, the burners go in, the tiles are checked and the floor refractory is poured." } },
+      { name: { tr: "Kurutma ve ilk ateşleme", en: "Dry-out and first fire" },
+        text: { tr: "Damperler ve gözetleme kapıları kontrol edilir, duman testiyle sızdırmazlık doğrulanır. Refrakter kontrollü ısıtmayla kurutulur ve fırın devreye alınır.",
+                en: "Dampers and peep doors are checked and a smoke test proves the casing is tight. The refractory is dried out under controlled heating and the heater is brought on line." } }
+    ]
+  },
+
+  // Kayan logo şeridi. Dosyalar assets/logos/ (kaynak kopyaları: 012_CV.../logolar/kaynak).
+  // Logolar tek renge çevrilerek gösterilir, şirket sitelerine link verilmez.
+  // pending: true → onay bekliyor, şeritte gösterilmez.
+  // mono: tek renkli görünüm için ayrı dosya (orijinali tek renge çevrilince okunmayan logolar). Üzerine gelince orijinal renkli dosya görünür.
+  // h: piksel cinsinden sabit yükseklik (otomatik boyut yerine).
+  logos: [
+    { name: "Mod Offshore", file: "mod-offshore.png" },
+    { name: "TP-OTC", file: "tp-otc.svg" },
+    { name: "Oil States (OSI)", file: "oil-states.png" },
+    { name: "Técnicas Reunidas", file: "tecnicas-reunidas.svg", h: 56 },
+    { name: "Tecnimont", file: "tecnimont.svg" },
+    { name: "Tekfen İnşaat", file: "tekfen.svg", mono: "tekfen-mono.svg" },
+    { name: "Alapala", file: "alapala.svg" },
+    { name: "SOCAR (STAR Rafineri)", file: "socar.png" },
+    { name: "Tüpraş", file: "tupras.svg" },
+    { name: "KNPC", file: "knpc.svg" },
+    { name: "BPCL", file: "bpcl.svg", mono: "bpcl-mono.svg" },
+    { name: "OQ8", file: "oq8.png" },
+    { name: "Gemlik Gübre", file: "gemlik-gubre.png" },
+    { name: "Wood", file: "wood.svg" }
+  ],
+
+  experience: [
+    {
+      company: "Mod Offshore", start: "2025", end: null,
+      role: { tr: "Proje Müdürü → Bakım Operasyonları Müdürü", en: "Project Manager → Maintenance Operations Manager" },
+      place: { tr: "Çaycuma, Zonguldak, Türkiye", en: "Çaycuma, Zonguldak, Türkiye" },
+      notes: { tr: ["2026 – Günümüz · Bakım Operasyonları Müdürü", "2025 – 2026 · Proje Müdürü",
+                    "Sondaj gemileri için bakım, riser bakımı ve reaktivasyon projeleri"],
+               en: ["2026 – Present · Maintenance Operations Manager", "2025 – 2026 · Project Manager",
+                    "Maintenance, riser maintenance and reactivation projects for drillships"] }
+    },
+    {
+      company: "Técnicas Reunidas", start: "2024", end: "2024",
+      role: { tr: "Construction Manager – planlı duruş projeleri", en: "Construction Manager – turnarounds" },
+      place: { tr: "Kocaeli · İzmir, Türkiye", en: "Kocaeli · İzmir, Türkiye" },
+      notes: {
+        tr: ["Haziran – Aralık 2024 · STAR Rafinerisi, Aliağa – coker ünitesi planlı duruşu ve %30 kapasite artışı",
+             "2024 ilk yarı · Tüpraş İzmit – RUP reformer fırını planlı duruşu"],
+        en: ["June – December 2024 · STAR Refinery, Aliağa – coker unit turnaround and 30% capacity increase",
+             "First half of 2024 · Tüpraş İzmit – RUP reformer turnaround"]
+      }
+    },
+    {
+      company: "Tecnimont", start: "2022", end: "2023",
+      role: { tr: "Construction Mechanical Superintendent", en: "Construction Mechanical Superintendent" },
+      place: { tr: "Gemlik, Bursa, Türkiye", en: "Gemlik, Bursa, Türkiye" },
+      notes: { tr: ["Gemlik Gübre üre tesisi"], en: ["Gemlik Gübre urea plant"] }
+    },
+    {
+      company: "Técnicas Reunidas", start: "2015", end: "2022",
+      role: { tr: "Construction Supervisor → Mechanical Superintendent", en: "Construction Supervisor → Mechanical Superintendent" },
+      place: { tr: "Türkiye, Kuveyt, Hindistan, Umman", en: "Türkiye, Kuwait, India, Oman" },
+      notes: {
+        tr: ["2020 – 2022 · Duqm Rafinerisi, Umman – Construction Mechanical Superintendent (Heaters & Reformers)",
+             "2018 – 2020 · BPCL Kochi, Hindistan – Heaters Construction Superintendent",
+             "2017 – 2018 · Al-Zour Rafinerisi, Kuveyt – Heaters Construction Supervisor",
+             "2015 – 2017 · STAR Rafinerisi, Aliağa – Steel Structure Supervisor"],
+        en: ["2020 – 2022 · Duqm Refinery, Oman – Construction Mechanical Superintendent (Heaters & Reformers)",
+             "2018 – 2020 · BPCL Kochi, India – Heaters Construction Superintendent",
+             "2017 – 2018 · Al-Zour Refinery, Kuwait – Heaters Construction Supervisor",
+             "2015 – 2017 · STAR Refinery, Aliağa – Steel Structure Supervisor"]
+      }
+    },
+    {
+      company: "Alapala Group", start: "2014", end: "2015",
+      role: { tr: "Construction & Commissioning Superintendent", en: "Construction & Commissioning Superintendent" },
+      place: { tr: "BAE, Sudan, Endonezya, Rusya", en: "UAE, Sudan, Indonesia, Russia" },
+      notes: { tr: ["Anahtar teslim un fabrikaları ve hububat siloları"], en: ["Turn-key flour mills and grain silos"] }
+    },
+    {
+      company: "Tekfen İnşaat", start: "2012", end: "2014",
+      role: { tr: "Site Supervisor", en: "Site Supervisor" },
+      place: { tr: "İzmit, Kocaeli, Türkiye", en: "İzmit, Kocaeli, Türkiye" },
+      notes: { tr: ["Tüpraş RUP (işveren: Técnicas Reunidas) – fırın, çelik ve boru montajı"], en: ["Tüpraş RUP (client: Técnicas Reunidas) – furnace, steel and piping erection"] }
+    },
+    {
+      company: "Mertsan Mekanik ve Taahhüt", start: "2011", end: "2012",
+      role: { tr: "Şantiye Şefi ve Proje Yöneticisi", en: "Construction Supervisor and Project Executive" },
+      place: { tr: "Bursa, Türkiye", en: "Bursa, Türkiye" },
+      notes: { tr: ["Hastane ve kamu binalarında mekanik tesisat"], en: ["Building services for a hospital and public buildings"] }
+    },
+    {
+      company: "TML İnşaat", start: "2009", end: "2011",
+      role: { tr: "Mekanik Bölüm Şefi", en: "Mechanical Department Lead" },
+      place: { tr: "Misurata, Libya", en: "Misurata, Libya" },
+      notes: { tr: ["Misurata Serbest Bölge liman ve konteyner terminali"], en: ["Misurata Free Zone port and container terminal"] }
+    },
+    {
+      company: "Özdirenç Endüstriyel Güç Dirençleri", start: "2008", end: "2009",
+      role: { tr: "Montaj ve İmalat Mühendisi", en: "Assembly and Manufacturing Engineer" },
+      place: { tr: "Bursa, Türkiye", en: "Bursa, Türkiye" },
+      notes: { tr: [], en: [] }
+    }
+  ],
+
+  education: [
+    {
+      school: { tr: "Zonguldak Karaelmas Üniversitesi", en: "Zonguldak Karaelmas University" }, start: "2002", end: "2009",
+      degree: { tr: "Makine Mühendisliği, Lisans", en: "B.Sc. Mechanical Engineering" }
+    },
+    {
+      school: { tr: "Bursa Anadolu Lisesi", en: "Bursa Anatolian High School" }, start: "1994", end: "2001",
+      degree: { tr: "Fen bilimleri", en: "Sciences" }
+    }
+  ]
+};

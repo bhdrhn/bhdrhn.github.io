@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bahadır Han Gerez · Maintenance Operations Manager</title>
+  <meta name="description" content="Bahadır Han Gerez – makine mühendisi; offshore sondaj gemisi bakım operasyonları, rafineri ve proses tesislerinde mekanik montaj, fired heater ve reformerler.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="css/style.css?v=74">
+  <script>
+    // theme before paint
+    (function () {
+      var t = localStorage.getItem('theme');
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <header class="topbar" id="top">
+    <a class="brand" href="#top" aria-label="Top">
+      <span class="brand-mark">BHG</span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#about" data-i18n="nav.about"></a>
+      <a href="#now" data-i18n="nav.now"></a>
+      <a href="#map" data-i18n="nav.map"></a>
+      <a href="#projects" data-i18n="nav.projects"></a>
+      <a href="#skills" data-i18n="nav.skills"></a>
+      <a href="#experience" data-i18n="nav.experience"></a>
+      <a href="#contact" data-i18n="nav.contact"></a>
+    </nav>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Language / Dil">
+        <button type="button" data-lang="tr">TR</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="Theme">
+        <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <svg class="world-art" id="worldArt" aria-hidden="true"></svg>
+
+      <div class="hero-text reveal">
+        <p class="eyebrow mono"><span class="dot"></span><span data-i18n="hero.eyebrow"></span></p>
+        <h1><span data-i18n="hero.hello"></span><br><span class="name">Bahadır Han <em>Gerez</em></span></h1>
+        <p class="role mono" data-i18n="hero.role"></p>
+        <p class="lead" data-i18n="hero.lead"></p>
+        <div class="cta">
+          <a class="btn primary" href="#projects"><span data-i18n="hero.seeProjects"></span>
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn" id="cvBtn" href="#" download><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+            <span data-i18n="hero.cv"></span></a>
+          <a class="btn ghost" href="#contact" data-i18n="hero.contact"></a>
+        </div>
+        <div class="socials" id="socials"></div>
+      </div>
+
+      <figure class="hero-photo reveal">
+        <div class="photo-frame">
+          <span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span>
+          <img id="photo" alt="Bahadır Han Gerez">
+          <div class="photo-fallback" id="photoFallback">BHG</div>
+        </div>
+        <table class="title-block mono">
+          <tbody id="titleBlock"></tbody>
+        </table>
+      </figure>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <p class="label mono">01 · <span data-i18n="about.label"></span></p>
+      <h2 data-i18n="about.title"></h2>
+      <div class="about-grid">
+        <div class="about-text" id="aboutText"></div>
+        <div class="stats" id="stats"></div>
+      </div>
+    </section>
+
+    <!-- NOW / CURRENT WORK -->
+    <section id="now" class="section">
+      <p class="label mono">02 · <span data-i18n="now.label"></span></p>
+      <div class="featured now" id="nowBox"></div>
+      <a class="now-more mono" href="#ship" data-i18n="now.more"></a>
+    </section>
+
+    <!-- DRILLSHIP SPS: 3D model (three.js, loaded on approach), steps follow the scroll -->
+    <section id="ship" class="section">
+      <p class="label mono">03 · <span data-i18n="ship.label"></span></p>
+      <h2 data-i18n="ship.title"></h2>
+      <p class="sub" data-i18n="ship.sub"></p>
+      <div class="ds" id="ds">
+        <div class="ds-sticky">
+          <figure class="ds-art">
+            <div class="ds-canvas" id="dsArt">
+              <div class="ds-bop" id="dsBop" aria-hidden="true">
+                <p class="ds-bop-h mono" data-i18n="ship.bop"></p>
+                <div class="ds-bop-art" id="dsBopArt"></div>
+                <p class="ds-bop-s" id="dsBopState"></p>
+              </div>
+              <p class="ds-chain mono" id="dsChain"></p>
+            </div>
+            <figcaption class="fh-note" data-i18n="ship.note"></figcaption>
+          </figure>
+          <div class="fh-text">
+            <p class="fh-count mono" id="dsCount"></p>
+            <h3 class="fh-title" id="dsTitle"></h3>
+            <p class="fh-desc" id="dsText"></p>
+            <p class="ds-nogl-note" data-i18n="ship.nogl"></p>
+            <ol class="fh-steps" id="dsSteps"></ol>
+            <div class="fh-bar" aria-hidden="true"><i id="dsBar"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAP -->
+    <section id="map" class="section">
+      <p class="label mono">04 · <span data-i18n="map.label"></span></p>
+      <h2 data-i18n="map.title"></h2>
+      <p class="sub" data-i18n="map.sub"></p>
+      <div class="map-wrap">
+        <div class="big-map-box">
+          <div class="big-map" id="bigMap"></div>
+          <div class="map-toggle mono" id="bigToggle"><button type="button" data-bbase="map" class="on" data-i18n="map.street"></button><button type="button" data-bbase="sat" data-i18n="map.sat"></button></div>
+        </div>
+        <div class="loc-list" id="locList"></div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
+      <p class="label mono">05 · <span data-i18n="projects.label"></span></p>
+      <h2 data-i18n="projects.title"></h2>
+      <p class="sub" data-i18n="projects.sub"></p>
+      <div class="filters" id="filters" role="tablist"></div>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section">
+      <p class="label mono">06 · <span data-i18n="skills.label"></span></p>
+      <h2 data-i18n="skills.title"></h2>
+      <p class="sub" data-i18n="skills.sub"></p>
+      <div class="skill-groups" id="skillGroups"></div>
+    </section>
+
+    <!-- LOGOS: companies and project clients (scrolling strip) -->
+    <section id="logos" class="logo-band" aria-labelledby="logosLabel">
+      <p class="label mono logo-label" id="logosLabel">07 · <span data-i18n="logos.label"></span></p>
+      <div class="marquee"><div class="marquee-track" id="logoTrack"></div></div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="section">
+      <p class="label mono">08 · <span data-i18n="experience.label"></span></p>
+      <h2 data-i18n="experience.title"></h2>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <!-- FIRED HEATER ERECTION: isometric drawing, steps follow the scroll -->
+    <section id="heater" class="section">
+      <p class="label mono">09 · <span data-i18n="heater.label"></span></p>
+      <h2 data-i18n="heater.title"></h2>
+      <p class="sub" data-i18n="heater.sub"></p>
+      <div class="fh" id="fh">
+        <div class="fh-sticky">
+          <figure class="fh-art">
+            <div class="fh-canvas" id="fhArt"></div>
+            <figcaption class="fh-note" data-i18n="heater.note"></figcaption>
+          </figure>
+          <div class="fh-text">
+            <p class="fh-count mono" id="fhCount"></p>
+            <h3 class="fh-title" id="fhTitle"></h3>
+            <p class="fh-desc" id="fhText"></p>
+            <ol class="fh-steps" id="fhSteps"></ol>
+            <div class="fh-bar" aria-hidden="true"><i id="fhBar"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <p class="label mono">10 · <span data-i18n="contact.label"></span></p>
+      <div class="contact-box">
+        <div>
+          <h2 data-i18n="contact.title"></h2>
+          <p class="sub" data-i18n="contact.sub"></p>
+        </div>
+        <div class="contact-links" id="contactLinks"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer mono">
+    <span>© <span id="year"></span> Bahadır Han Gerez</span>
+    <span data-i18n="footer.updated"></span>
+  </footer>
+
+  <dialog class="modal" id="modal">
+    <button type="button" class="icon-btn modal-close" id="modalClose" aria-label="Close">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div id="modalBody"></div>
+  </dialog>
+
+  <dialog class="lightbox" id="lightbox">
+    <button type="button" class="icon-btn lb-close" id="lbClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button type="button" class="icon-btn lb-nav lb-prev" data-lb="-1" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <figure><img id="lbImg" alt=""><figcaption><span id="lbCap"></span><span class="mono" id="lbNum"></span></figcaption></figure>
+    <button type="button" class="icon-btn lb-nav lb-next" data-lb="1" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+  </dialog>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="js/data.js?v=74"></script>
+  <script src="js/drillship.js?v=74"></script>
+  <script src="js/app.js?v=74"></script>
+</body>
+</html>
