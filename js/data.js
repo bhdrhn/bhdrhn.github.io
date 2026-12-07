@@ -24,6 +24,8 @@ const SITE = {
     tr: {
       "nav.about": "Hakkımda", "nav.now": "Şu an", "nav.map": "Harita", "nav.projects": "Projeler",
       "nav.skills": "Uzmanlık", "nav.experience": "Deneyim", "nav.contact": "İletişim",
+      "nav.ship": "SPS", "nav.logos": "Şirketler", "nav.heater": "Fired Heater", "nav.tbd": "TBD",
+      "tbd.label": "Yeni sayfa", "tbd.title": "Hazırlanıyor", "tbd.sub": "Bu sayfanın içeriği üzerinde çalışılıyor.", "tbd.back": "← Ana sayfaya dön",
       "hero.eyebrow": "Makine Mühendisi · {{Offshore · Construction}}",
       "hero.hello": "Merhaba, ben",
       "hero.role": "Bakım Operasyonları Müdürü",
@@ -66,6 +68,8 @@ const SITE = {
     en: {
       "nav.about": "About", "nav.now": "Now", "nav.map": "Map", "nav.projects": "Projects",
       "nav.skills": "Expertise", "nav.experience": "Experience", "nav.contact": "Contact",
+      "nav.ship": "SPS", "nav.logos": "Companies", "nav.heater": "Fired Heater", "nav.tbd": "TBD",
+      "tbd.label": "New page", "tbd.title": "In progress", "tbd.sub": "The content of this page is being worked on.", "tbd.back": "← Back to the main page",
       "hero.eyebrow": "Mechanical Engineer · Offshore · Construction",
       "hero.hello": "Hi, I'm",
       "hero.role": "Maintenance Operations Manager",
@@ -194,7 +198,7 @@ const SITE = {
       place: { tr: "Filyos, Çaycuma, Zonguldak, Türkiye", en: "Filyos, Çaycuma, Zonguldak, Türkiye" },
       employer: "Mod Offshore",
       role: { tr: "Maintenance Operations Manager", en: "Maintenance Operations Manager" },
-      tags: ["offshore", "maintenance", "planning", "quality", "riser", "digital"],
+      tags: ["offshore", "maintenance", "riser", "e2e", "initiation", "client", "contractor", "team", "capex", "opex", "bizdev", "tenders", "contracts", "system", "lessons", "planning", "progctl", "risk", "mitigation", "simops", "kpidef", "kpiassign", "cost", "pnl", "procedures", "iso", "ai", "erp"],
       // Kişi adları, proje kodları ve ticari ayrıntılar bilerek yok.
       scope: {
         tr: [
@@ -221,7 +225,7 @@ const SITE = {
       client: "SOCAR – STAR Rafineri", epc: "Técnicas Reunidas",
       employer: "Técnicas Reunidas",                 // o dönemde çalıştığım şirket (kartta görevin önünde)
       role: { tr: "Construction Manager", en: "Construction Manager" },
-      tags: ["turnaround", "mechanical"],
+      tags: ["mechanical", "turnaround", "e2e", "contractor"],
       scope: {
         tr: [
           "Haziran – Aralık 2024: coker ünitesinin planlı duruş projesi",
@@ -243,7 +247,7 @@ const SITE = {
       client: "Tüpraş", epc: "Técnicas Reunidas",
       employer: "Técnicas Reunidas",                 // o dönemde çalıştığım şirket (kartta görevin önünde)
       role: { tr: "Construction Manager", en: "Construction Manager" },
-      tags: ["turnaround", "heaters", "early"],
+      tags: ["turnaround", "early", "heaters", "e2e", "contractor"],
       scope: {
         tr: [
           "2024'ün ilk yarısı: RUP tesisindeki reformer fırınının planlı duruş projesi",
@@ -265,7 +269,7 @@ const SITE = {
       client: "Gemlik Gübre", pmc: "ENPRO", epc: "Tecnimont",
       employer: "Tecnimont",                 // o dönemde çalıştığım şirket (kartta görevin önünde)
       role: { tr: "Construction Mechanical Superintendent", en: "Construction Mechanical Superintendent" },
-      tags: ["mechanical", "rotating", "piping"],
+      tags: ["mechanical", "static", "rotating", "piping"],
       scope: {
         tr: ["Üre gübre tesisinin mekanik montaj işlerinin yönetimi"],
         en: ["Management of the mechanical construction of the urea fertilizer plant"]
@@ -292,10 +296,26 @@ const SITE = {
       client: { tr: "Duqm Refinery (bugün OQ8)", en: "Duqm Refinery (now OQ8)" }, pmc: "Wood", epc: "Técnicas Reunidas – Daewoo E&C (TRD)",
       employer: "Técnicas Reunidas",                 // o dönemde çalıştığım şirket (kartta görevin önünde)
       role: { tr: "Construction Mechanical Superintendent (Heaters & Reformers)", en: "Construction Mechanical Superintendent (Heaters & Reformers)" },
-      tags: ["heaters", "steel", "lifting", "early"],
+      tags: ["early", "heaters", "static", "rotating", "steel", "liftplan", "heavylift", "commissioning", "troubleshoot", "client", "contractor", "planning", "progmeas", "material", "api", "itp", "ms", "procedures", "ptw", "mc", "contracts"],
       scope: {
-        tr: ["Fired heater ve reformerlerin montajından sorumlu superintendent"],
-        en: ["Superintendent responsible for the construction of the fired heaters and reformers"]
+        tr: [
+          "Fired heater ve reformerlerin API 560'a göre tüm montaj işlerinden sorumlu superintendent",
+          "6 forced draft ve 8 induced draft fanın API 686'ya göre montajı ve kontrolü",
+          "Taşeronların HSES planını uygulaması: iş izni, toolbox, yangın gözcüleri, acil durum tatbikatları; method statement, risk değerlendirmesi ve JSA onayı",
+          "Temel kabulü, grout, tambur ve kolon kabulü, eşanjör muayenesi, pompa montajı ve soğuk hizalama kontrollerinin ITP'ye göre yürütülmesi",
+          "Tie-in, arayüz ve terminal noktaları programı; devreye alma için sistem sistem, alan alan teslim sırası",
+          "Taşeronların planlama mühendisleriyle günlük ve haftalık iş planları; red-line as-built çizimlerin doğrulanması",
+          "Kontrat şartnamesine göre kapsam, çizim revizyonu ve metrajların kontrolü; malzeme kabul, koruma ve depolama düzeni"
+        ],
+        en: [
+          "Superintendent responsible for all construction of the fired heaters and reformers to API 560",
+          "Installed and inspected 6 forced draft and 8 induced draft fans to API 686",
+          "Made sure contractors applied the HSES plan: permit to work, toolbox talks, fire watch, emergency drills; agreed method statements, risk assessments and JSAs",
+          "Ran foundation acceptance, grouting, drum and column acceptance, exchanger inspection, pump installation and cold alignment checks to the ITP",
+          "Schedule of tie-in, interface and terminal points; handover sequence system by system and area by area for commissioning",
+          "Daily and weekly work plans with the contractors' planning engineers; verified red-lined as-built drawings",
+          "Checked scope, drawing revisions and quantities against the contract requisition; set up material receipt, preservation and storage"
+        ]
       }
     },
     {
@@ -328,21 +348,25 @@ const SITE = {
       client: "Bharat Petroleum Corporation Ltd. (BPCL)", pmc: "Engineers India Ltd. (EIL)", epc: "Técnicas Reunidas",
       employer: "Técnicas Reunidas",                 // o dönemde çalıştığım şirket (kartta görevin önünde)
       role: { tr: "Heaters Construction Superintendent", en: "Heaters Construction Superintendent" },
-      tags: ["heaters", "rotating", "lifting", "planning"],
+      tags: ["heaters", "rotating", "liftplan", "heavylift", "troubleshoot", "client", "contractor", "planning", "progctl", "material", "api", "itp", "wps"],
       scope: {
         tr: [
           "CCR heater, Hot Oil Heater (HOH) ve NHT heater'ın API 560'a göre tüm montaj işlerinden sorumluluk",
           "İmalat ve nakliye dahil tüm montaj adımlarının gözden geçirilmesi, planlanması ve takibi",
           "Gerektiğinde lifting ve saha mühendisleriyle kaldırma planlarının hazırlanması",
           "Forced draft (2) ve induced draft (1) fanların API 686'ya göre montajı ve kontrolü",
-          "İşveren ve taşeronla günlük ve haftalık toplantılar; Progress Control Sheet (PCS) ile aylık hakediş kontrolü"
+          "İşveren ve taşeronla günlük ve haftalık toplantılar; Progress Control Sheet (PCS) ile aylık hakediş kontrolü",
+          "Malzeme durum tabloları ve malzemelerin sahaya zamanında gelmesinin organizasyonu",
+          "Çelik, serpantin ve platformların Tekla çizimlerine göre kontrolü; kaynak işlerinin WPS ve ITP'ye göre kontrolü"
         ],
         en: [
           "Responsible for all construction of the CCR heater, Hot Oil Heater (HOH) and NHT heater to API 560",
           "Reviewed, planned and followed every construction step, including fabrication and transport",
           "Prepared lifting plans with the lifting and field engineers where needed",
           "Installed and inspected 2 forced draft fans and 1 induced draft fan to API 686",
-          "Daily and weekly meetings with client and subcontractor; monthly progress payment control with the Progress Control Sheet (PCS)"
+          "Daily and weekly meetings with client and subcontractor; monthly progress payment control with the Progress Control Sheet (PCS)",
+          "Material status logs and organizing materials to reach site on time",
+          "Checked steel, coils and platforms against Tekla drawings; checked welding against the WPS and ITP"
         ]
       }
     },
@@ -383,7 +407,7 @@ const SITE = {
       client: "KNPC / KIPIC", pmc: { tr: "Amec Foster Wheeler (bugün Wood)", en: "Amec Foster Wheeler (now Wood)" }, epc: "Técnicas Reunidas – Sinopec – Hanwha",
       employer: "Técnicas Reunidas",                 // o dönemde çalıştığım şirket (kartta görevin önünde)
       role: { tr: "Heaters Construction Supervisor", en: "Heaters Construction Supervisor" },
-      tags: ["heaters", "rotating", "lifting", "planning", "early"],
+      tags: ["early", "heaters", "rotating", "steel", "liftplan", "heavylift", "troubleshoot", "planning", "progctl", "api", "itp", "wps", "ms"],
       facts: [
         { n: "19", l: { tr: "fired heater", en: "fired heaters" } },
         { n: "11", l: { tr: "APH sistemi", en: "APH systems" } },
@@ -422,7 +446,7 @@ const SITE = {
       client: "SOCAR – STAR Rafineri", pmc: { tr: "Amec Foster Wheeler (bugün Wood)", en: "Amec Foster Wheeler (now Wood)" }, epc: "Técnicas Reunidas – Saipem – GS E&C – Itochu (TSGI)",
       employer: "Técnicas Reunidas",                 // o dönemde çalıştığım şirket (kartta görevin önünde)
       role: { tr: "Steel Structure Supervisor", en: "Steel Structure Supervisor" },
-      tags: ["steel", "planning", "quality"],
+      tags: ["steel", "client", "contractor", "planning", "progmeas", "ms", "procedures", "ptw", "punch", "mc"],
       scope: {
         tr: [
           "Ham petrol ve vakum üniteleri ile coker ve kok depolama ünitelerinde toplam 18.000 ton çelik montajı (coke drum yapısı ve derrick'ler, platformlar, özel boru destekleri)",
@@ -477,21 +501,25 @@ const SITE = {
       client: "Astarta FZC · Royal Mills · Mayora Group", epc: "Alapala Group",
       employer: "Alapala Group",                 // o dönemde çalıştığım şirket (kartta görevin önünde)
       role: { tr: "Construction & Commissioning Superintendent", en: "Construction & Commissioning Superintendent" },
-      tags: ["mechanical", "commissioning", "planning"],
+      tags: ["mechanical", "commissioning", "e2e", "initiation", "client", "team", "bizdev", "planning", "progmeas", "cost", "procedures"],
       scope: {
         tr: [
           "Astarta un fabrikası, Dubai (BAE)",
           "Günde 600 ton kapasiteli un fabrikası ve 4 × 5.000 tonluk hububat siloları, Royal Mills, Hartum (Sudan)",
           "Günde 500 ton kapasiteli un fabrikası, Mayora Group, Cilegon, Java (Endonezya)",
           "Çelyabinsk (Rusya) projesi",
-          "Haftalık ilerleme, bütçe ve kazanılmış değer raporlaması; kaynak planlaması; müşteri ve şirket yönetimiyle iletişim"
+          "Haftalık ilerleme, bütçe ve kazanılmış değer raporlaması; kaynak planlaması; müşteri ve şirket yönetimiyle iletişim",
+          "İran, Peru, BAE, Nijerya, Sudan, Rusya ve Endonezya'da satış teknik servisi",
+          "Proje ekibinin kurulması ve düzenli değerlendirme toplantıları; şirket prosedürlerine uyum"
         ],
         en: [
           "Astarta flour mill, Dubai (UAE)",
           "600 t/day flour mill and 4 × 5,000 t grain silos, Royal Mills, Khartoum (Sudan)",
           "500 t/day flour mill, Mayora Group, Cilegon, Java (Indonesia)",
           "Chelyabinsk project (Russia)",
-          "Weekly reporting of progress, budget and earned value; resource planning; communication with clients and company directors"
+          "Weekly reporting of progress, budget and earned value; resource planning; communication with clients and company directors",
+          "Technical sales support in Iran, Peru, the UAE, Nigeria, Sudan, Russia and Indonesia",
+          "Built the project team and ran regular review sessions; compliance with company procedures"
         ]
       }
     },
@@ -505,21 +533,27 @@ const SITE = {
       client: "Tüpraş", epc: "Técnicas Reunidas · Taşeron / Subcontractor: Tekfen İnşaat",
       employer: "Tekfen İnşaat",                 // o dönemde çalıştığım şirket (kartta görevin önünde)
       role: { tr: "Site Supervisor", en: "Site Supervisor" },
-      tags: ["heaters", "steel", "piping", "rotating"],
+      tags: ["heaters", "static", "rotating", "steel", "liftplan", "heavylift", "piping", "troubleshoot", "contractor", "team", "planning", "progmeas", "progctl", "material", "itp", "wps", "ms", "ptw", "punch", "mc"],
       scope: {
         tr: [
           "Sorumluluğumdaki alanda toplam 4.400 ton montaj; bunun 1.600 tonu 5 adet endüstriyel fırın",
           "Unicracking heater'larında radyant duvar, taban ve kemer montajı; yaklaşık 250 ton radyant serpantin ve 500 ton platform",
           "Amin (ARU), kükürt (SRU) ve ekşi su (SWS) ünitelerinde pipe rack, ekipman platformu ve çelik montajı",
           "İzometrik çizimlere göre 500 ton boru montajı",
-          "4 saha mühendisi, 2 tekniker, 3 iş güvenliği uzmanı ve 13 formenden oluşan ekip"
+          "4 saha mühendisi, 2 tekniker, 3 iş güvenliği uzmanı ve 13 formenden oluşan ekip",
+          "Pompa hizalama (eksenel / radyal), şim, ankraj cıvatası ve temel kontrolleri; ekipman koruma (preservation) kayıtları",
+          "Hidrotest ekibi ve QC ile test programı; test paketlerindeki punch kalemlerinin kapatılması; mekanik (tork) onayları",
+          "İşverenden günlük iş izinleri; QC ile RFI hazırlığı; aylık hakediş ve haftalık iş programı"
         ],
         en: [
           "4,400 t installed under my supervision, including 5 industrial furnaces totalling 1,600 t",
           "Unicracking heaters: radiant walls, floors and arches; about 250 t of radiant coils and 500 t of platforms",
           "Pipe racks, equipment platforms and steel structures in the amine (ARU), sulphur (SRU) and sour water (SWS) units",
           "500 t of piping installed to isometric drawings",
-          "Team of 4 field engineers, 2 technicians, 3 safety specialists and 13 foremen"
+          "Team of 4 field engineers, 2 technicians, 3 safety specialists and 13 foremen",
+          "Pump alignment (axial / radial), shimming, anchor bolt and foundation checks; equipment preservation logs",
+          "Test schedule with the hydrotest team and QC; cleared punch items in the test packages; mechanical (torque) clearances",
+          "Daily work permits from the client; RFIs with QC; monthly progress payments and a weekly look-ahead schedule"
         ]
       }
     },
@@ -538,17 +572,19 @@ const SITE = {
       client: { tr: "T.C. Sağlık Bakanlığı · PTT", en: "Turkish Ministry of Health · PTT" }, epc: "Mertsan Mekanik ve Taahhüt A.Ş.",
       employer: "Mertsan Mekanik ve Taahhüt",                 // o dönemde çalıştığım şirket (kartta görevin önünde)
       role: { tr: "Şantiye Şefi ve Proje Yöneticisi", en: "Construction Supervisor and Project Executive" },
-      tags: ["hvac", "planning"],
+      tags: ["hvac", "piping", "commissioning", "initiation", "contractor", "tenders", "contracts", "planning", "progctl", "cost"],
       scope: {
         tr: [
           "Kazan dairesi, merkezi ısıtma ve HVAC sistemlerinin hesap ve tasarımı",
           "Teknik şartnameye göre teklif hazırlığı; imalat (shop) ve as-built çizimleri",
-          "İşveren ve taşeron hakedişleri; iş programı; teknik ekibin yönetimi"
+          "İşveren ve taşeron hakedişleri; iş programı; teknik ekibin yönetimi",
+          "Taşeronların iş alanları, iş programları ve arayüzlerinin koordinasyonu; günlük ve haftalık iş planları"
         ],
         en: [
           "Calculation and design of boiler rooms, central heating and HVAC systems",
           "Offers to the technical specification; shop and as-built drawings",
-          "Client and subcontractor progress payments; work schedule; managing the technical staff"
+          "Client and subcontractor progress payments; work schedule; managing the technical staff",
+          "Coordinated contractors' work areas, schedules and interfaces; daily and weekly work plans"
         ]
       }
     },
@@ -562,7 +598,7 @@ const SITE = {
       client: { tr: "Misurata Serbest Bölgesi", en: "Misurata Free Zone" }, epc: "TML İnşaat",
       employer: "TML İnşaat",                 // o dönemde çalıştığım şirket (kartta görevin önünde)
       role: { tr: "Mekanik Bölüm Şefi", en: "Mechanical Department Lead" },
-      tags: ["planning", "mechanical"],
+      tags: ["mechanical", "planning", "progmeas", "progctl", "tenders", "cost", "iso"],
       scope: {
         tr: [
           "Kalıp ve imalat tasarımı; maliyet, adam-saat ve teklif hazırlığı",
@@ -586,7 +622,7 @@ const SITE = {
       epc: "Özdirenç Endüstriyel Güç Dirençleri Ltd. Şti.",
       employer: "Özdirenç Endüstriyel Güç Dirençleri",                 // o dönemde çalıştığım şirket (kartta görevin önünde)
       role: { tr: "Montaj ve İmalat Mühendisi", en: "Assembly and Manufacturing Engineer" },
-      tags: ["mechanical"],
+      tags: ["mechanical", "material"],
       scope: {
         tr: ["Üretim malzemelerinin seçimi ve satın alınması; son ürün testleri; üretim planlaması"],
         en: ["Selection and purchasing of production materials; final product testing; production planning"]
@@ -603,62 +639,62 @@ const SITE = {
         { tr: "Planlı Duruşlar (Turnaround)", en: "Turnarounds", tag: "turnaround" },
         { tr: "Erken Teslim / Program Toparlama", en: "Early Completion / Schedule Recovery", tag: "early" },
         { tr: "Fired Heaters", en: "Fired Heaters", tag: "heaters" },
-        { tr: "Statik Ekipman", en: "Static Equipment" },
+        { tr: "Statik Ekipman", en: "Static Equipment", tag: "static" },
         { tr: "Dönen Ekipman", en: "Rotating Equipment", tag: "rotating" },
         { tr: "Çelik Konstrüksiyon", en: "Steel Structures", tag: "steel" },
-        { tr: "Kaldırma Planları", en: "Lifting Plans", tag: "lifting" },
-        { tr: "Ağır Kaldırma", en: "Heavy Lifting", tag: "lifting" },
+        { tr: "Kaldırma Planları", en: "Lifting Plans", tag: "liftplan" },
+        { tr: "Ağır Kaldırma", en: "Heavy Lifting", tag: "heavylift" },
         { tr: "Boru İmalatı ve Montajı", en: "Piping Fabrication & Erection", tag: "piping" },
         { tr: "Devreye Alma", en: "Commissioning", tag: "commissioning" },
         { tr: "Riser Yeniden Sertifikalandırma", en: "Riser Recertification", tag: "riser" },
-        { tr: "Arıza Tespiti ve Çözümü (Troubleshooting)", en: "Troubleshooting" }
+        { tr: "Arıza Tespiti ve Çözümü (Troubleshooting)", en: "Troubleshooting", tag: "troubleshoot" }
       ]
     },
     {
       title: { tr: "Proje Yönetimi", en: "Project Management" },
       items: [
-        { tr: "Uçtan Uca Proje Yürütme", en: "End-to-End Execution" },
-        { tr: "Proje Başlatma ve Planlama", en: "Project Initiation & Planning" },
-        { tr: "İşveren İlişkileri", en: "Client Relations" },
-        { tr: "Taşeron Yönetimi", en: "Contractor Management" },
-        { tr: "Ekip Kurma", en: "Team Building" },
-        { tr: "CAPEX", en: "CAPEX" },
-        { tr: "OPEX", en: "OPEX" },
-        { tr: "İş Geliştirme", en: "Business Development" },
-        { tr: "İhaleler ve Teklifler", en: "Tenders & Quotations" },
-        { tr: "Sözleşmeler", en: "Contracts" },
-        { tr: "Sistem Oluşturma", en: "System Generation" },
-        { tr: "Lessons Learned", en: "Lessons Learned" }
+        { tr: "Uçtan Uca Proje Yürütme", en: "End-to-End Execution", tag: "e2e" },
+        { tr: "Proje Başlatma ve Planlama", en: "Project Initiation & Planning", tag: "initiation" },
+        { tr: "İşveren İlişkileri", en: "Client Relations", tag: "client" },
+        { tr: "Taşeron Yönetimi", en: "Contractor Management", tag: "contractor" },
+        { tr: "Ekip Kurma", en: "Team Building", tag: "team" },
+        { tr: "CAPEX", en: "CAPEX", tag: "capex" },
+        { tr: "OPEX", en: "OPEX", tag: "opex" },
+        { tr: "İş Geliştirme", en: "Business Development", tag: "bizdev" },
+        { tr: "İhaleler ve Teklifler", en: "Tenders & Quotations", tag: "tenders" },
+        { tr: "Sözleşmeler", en: "Contracts", tag: "contracts" },
+        { tr: "Sistem Oluşturma", en: "System Generation", tag: "system" },
+        { tr: "Lessons Learned", en: "Lessons Learned", tag: "lessons" }
       ]
     },
     {
       title: { tr: "Proje Kontrol", en: "Project Controls" },
       items: [
         { tr: "İş Programı (Scheduling)", en: "Scheduling", tag: "planning" },
-        { tr: "İlerleme Ölçümü", en: "Progress Measurement" },
-        { tr: "İlerleme Kontrolü", en: "Progress Control" },
-        { tr: "Risk Kaydı (Risk Register)", en: "Risk Register" },
-        { tr: "Risk Azaltma Planları", en: "Mitigation Plans" },
-        { tr: "SIMOPS", en: "SIMOPS" },
-        { tr: "KPI Belirleme", en: "Defining KPIs" },
-        { tr: "KPI Atama", en: "Assigning KPIs" },
-        { tr: "Maliyet Kontrolü", en: "Cost Control" },
-        { tr: "Kâr / Zarar Analizi", en: "Profit & Loss Analysis" },
-        { tr: "Malzeme ve Lojistik Takibi", en: "Material & Logistics Tracking" }
+        { tr: "İlerleme Ölçümü", en: "Progress Measurement", tag: "progmeas" },
+        { tr: "İlerleme Kontrolü", en: "Progress Control", tag: "progctl" },
+        { tr: "Risk Kaydı (Risk Register)", en: "Risk Register", tag: "risk" },
+        { tr: "Risk Azaltma Planları", en: "Mitigation Plans", tag: "mitigation" },
+        { tr: "SIMOPS", en: "SIMOPS", tag: "simops" },
+        { tr: "KPI Belirleme", en: "Defining KPIs", tag: "kpidef" },
+        { tr: "KPI Atama", en: "Assigning KPIs", tag: "kpiassign" },
+        { tr: "Maliyet Kontrolü", en: "Cost Control", tag: "cost" },
+        { tr: "Kâr / Zarar Analizi", en: "Profit & Loss Analysis", tag: "pnl" },
+        { tr: "Malzeme ve Lojistik Takibi", en: "Material & Logistics Tracking", tag: "material" }
       ]
     },
     {
       title: { tr: "Standartlar ve Kalite", en: "Standards & Quality" },
       items: [
-        { tr: "API Standartları: Tasarım Atıflarından Saha Uygulamasına", en: "API Standards: From Design References to Site Practice" },
-        { tr: "ITP", en: "ITP", tag: "quality" },
-        { tr: "WPS", en: "WPS", tag: "quality" },
-        { tr: "Method Statement'lar", en: "Method Statements" },
-        { tr: "Prosedürler", en: "Procedures" },
-        { tr: "İş İzni Sistemi (PTW)", en: "PTW System" },
-        { tr: "Punch List'ler", en: "Punch Lists", tag: "quality" },
-        { tr: "Mekanik Tamamlama", en: "Mechanical Completion", tag: "quality" },
-        { tr: "ISO", en: "ISO" }
+        { tr: "API Standartları: Tasarım Atıflarından Saha Uygulamasına", en: "API Standards: From Design References to Site Practice", tag: "api" },
+        { tr: "ITP", en: "ITP", tag: "itp" },
+        { tr: "WPS", en: "WPS", tag: "wps" },
+        { tr: "Method Statement'lar", en: "Method Statements", tag: "ms" },
+        { tr: "Prosedürler", en: "Procedures", tag: "procedures" },
+        { tr: "İş İzni Sistemi (PTW)", en: "PTW System", tag: "ptw" },
+        { tr: "Punch List'ler", en: "Punch Lists", tag: "punch" },
+        { tr: "Mekanik Tamamlama", en: "Mechanical Completion", tag: "mc" },
+        { tr: "ISO", en: "ISO", tag: "iso" }
       ]
     },
     {
@@ -670,8 +706,8 @@ const SITE = {
         { tr: "MS Office", en: "MS Office" },
         { tr: "MS Project", en: "MS Project" },
         { tr: "AutoCAD · Tekla · Navisworks (Model İnceleme, Sahada Hızlı Düzeltme)", en: "AutoCAD · Tekla · Navisworks (Model Review, Site Mark-Ups)" },
-        { tr: "AI Destekli, Uçtan Uca Sistem Tasarımı", en: "AI-Assisted End-to-End System Design", tag: "digital" },
-        { tr: "Offshore Bakıma Özel ERP: Riser Modülü, CBM (Durum Bazlı Bakım)", en: "Tailor-Made ERP for Offshore Maintenance: Riser Module, CBM (Condition-Based Maintenance)", tag: "digital" }
+        { tr: "AI Destekli, Uçtan Uca Sistem Tasarımı", en: "AI-Assisted End-to-End System Design", tag: "ai" },
+        { tr: "Offshore Bakıma Özel ERP: Riser Modülü, CBM (Durum Bazlı Bakım)", en: "Tailor-Made ERP for Offshore Maintenance: Riser Module, CBM (Condition-Based Maintenance)", tag: "erp" }
       ]
     }
   ],
@@ -868,45 +904,94 @@ const SITE = {
       role: { tr: "Construction Supervisor → Mechanical Superintendent", en: "Construction Supervisor → Mechanical Superintendent" },
       place: { tr: "Türkiye, Kuveyt, Hindistan, Umman", en: "Türkiye, Kuwait, India, Oman" },
       notes: {
-        tr: ["2020 – 2022 · Duqm Rafinerisi, Umman – Construction Mechanical Superintendent (Heaters & Reformers)",
-             "2018 – 2020 · BPCL Kochi, Hindistan – Heaters Construction Superintendent",
-             "2017 – 2018 · Al-Zour Rafinerisi, Kuveyt – Heaters Construction Supervisor",
-             "2015 – 2017 · STAR Rafinerisi, Aliağa – Steel Structure Supervisor"],
-        en: ["2020 – 2022 · Duqm Refinery, Oman – Construction Mechanical Superintendent (Heaters & Reformers)",
-             "2018 – 2020 · BPCL Kochi, India – Heaters Construction Superintendent",
-             "2017 – 2018 · Al-Zour Refinery, Kuwait – Heaters Construction Supervisor",
-             "2015 – 2017 · STAR Refinery, Aliağa – Steel Structure Supervisor"]
+        tr: [
+               "2020 – 2022 · Duqm Rafinerisi, Umman – Construction Mechanical Superintendent (Heaters & Reformers): fired heater ve reformerlerin API 560'a göre montajı; 6 FD ve 8 ID fan (API 686); HSES ve iş izni; devreye alma için sistem sistem teslim",
+               "2018 – 2020 · BPCL Kochi, Hindistan – Heaters Construction Superintendent: CCR, Hot Oil ve NHT heater'ları; kaldırma planları, malzeme takibi ve PCS ile aylık hakediş kontrolü",
+               "2017 – 2018 · Al-Zour Rafinerisi, Kuveyt – Heaters Construction Supervisor: 5 ünitede 19 fired heater ve 11 APH sistemi (API 560); radyant serpantin montajı ve hizalanması; 8 FD / ID fan",
+               "2015 – 2017 · STAR Rafinerisi, Aliağa – Steel Structure Supervisor: ham petrol, vakum, coker ve kok depolama ünitelerinde 18.000 ton çelik montajı; punch list'in işverenle kapatılması"],
+        en: [
+               "2020 – 2022 · Duqm Refinery, Oman – Construction Mechanical Superintendent (Heaters & Reformers): fired heaters and reformers to API 560; 6 FD and 8 ID fans (API 686); HSES and permit to work; system-by-system handover for commissioning",
+               "2018 – 2020 · BPCL Kochi, India – Heaters Construction Superintendent: CCR, Hot Oil and NHT heaters; lifting plans, material tracking and monthly progress payment control with the PCS",
+               "2017 – 2018 · Al-Zour Refinery, Kuwait – Heaters Construction Supervisor: 19 fired heaters and 11 APH systems in five units (API 560); radiant coil installation and alignment; 8 FD / ID fans",
+               "2015 – 2017 · STAR Refinery, Aliağa – Steel Structure Supervisor: 18,000 t of steel in the crude, vacuum, coker and coke storage units; closed the punch list with the client"]
       }
     },
     {
       company: "Alapala Group", start: "2014", end: "2015",
       role: { tr: "Construction & Commissioning Superintendent", en: "Construction & Commissioning Superintendent" },
       place: { tr: "BAE, Sudan, Endonezya, Rusya", en: "UAE, Sudan, Indonesia, Russia" },
-      notes: { tr: ["Anahtar teslim un fabrikaları ve hububat siloları"], en: ["Turn-key flour mills and grain silos"] }
+      notes: {
+        tr: [
+               "Günde 600 ton kapasiteli un fabrikası ve 4 × 5.000 tonluk hububat siloları, Royal Mills, Hartum (Sudan)",
+               "Günde 500 ton kapasiteli un fabrikası, Mayora Group, Java (Endonezya); Astarta un fabrikası, Dubai (BAE)",
+               "Haftalık ilerleme, bütçe ve kazanılmış değer raporlaması; kaynak planlaması ve ekip kurma",
+               "İran, Peru, BAE, Nijerya, Sudan, Rusya ve Endonezya'da satış teknik servisi"],
+        en: [
+               "600 t/day flour mill and 4 × 5,000 t grain silos, Royal Mills, Khartoum (Sudan)",
+               "500 t/day flour mill, Mayora Group, Java (Indonesia); Astarta flour mill, Dubai (UAE)",
+               "Weekly reporting of progress, budget and earned value; resource planning and team building",
+               "Technical sales support in Iran, Peru, the UAE, Nigeria, Sudan, Russia and Indonesia"]
+      }
     },
     {
       company: "Tekfen İnşaat", start: "2012", end: "2014",
       role: { tr: "Site Supervisor", en: "Site Supervisor" },
       place: { tr: "İzmit, Kocaeli, Türkiye", en: "İzmit, Kocaeli, Türkiye" },
-      notes: { tr: ["Tüpraş RUP (işveren: Técnicas Reunidas) – fırın, çelik ve boru montajı"], en: ["Tüpraş RUP (client: Técnicas Reunidas) – furnace, steel and piping erection"] }
+      notes: {
+        tr: [
+               "Tüpraş RUP (ana yüklenici: Técnicas Reunidas): sorumluluğumdaki alanda 4.400 ton montaj; bunun 1.600 tonu 5 endüstriyel fırın",
+               "Unicracking heater'larında radyant bölüm, serpantin, konveksiyon ve baca modülleri; izometrik çizimlere göre 500 ton boru montajı",
+               "Amin, kükürt ve ekşi su ünitelerinde pipe rack, platform ve çelik montajı; pompa hizalama ve hidrotest koordinasyonu",
+               "4 saha mühendisi, 2 tekniker, 3 iş güvenliği uzmanı ve 13 formenden oluşan ekip"],
+        en: [
+               "Tüpraş RUP (main contractor: Técnicas Reunidas): 4,400 t installed under my supervision, including 5 industrial furnaces totalling 1,600 t",
+               "Unicracking heaters: radiant section, coils, convection and stack modules; 500 t of piping installed to isometric drawings",
+               "Pipe racks, platforms and steel in the amine, sulphur and sour water units; pump alignment and hydrotest coordination",
+               "Team of 4 field engineers, 2 technicians, 3 safety specialists and 13 foremen"]
+      }
     },
     {
       company: "Mertsan Mekanik ve Taahhüt", start: "2011", end: "2012",
       role: { tr: "Şantiye Şefi ve Proje Yöneticisi", en: "Construction Supervisor and Project Executive" },
       place: { tr: "Bursa, Türkiye", en: "Bursa, Türkiye" },
-      notes: { tr: ["Hastane ve kamu binalarında mekanik tesisat"], en: ["Building services for a hospital and public buildings"] }
+      notes: {
+        tr: [
+               "Orhaneli Devlet Hastanesi ve Bursa PTT Hizmet Binası: kazan dairesi, merkezi ısıtma ve HVAC sistemlerinin hesap ve tasarımı",
+               "Teknik şartnameye göre teklifler; shop ve as-built çizimleri; işveren ve taşeron hakedişleri",
+               "Yönetim kuruluna proje uygulama planı ve periyodik raporlar; taşeronların koordinasyonu"],
+        en: [
+               "Orhaneli State Hospital and Bursa PTT Building: calculation and design of boiler rooms, central heating and HVAC systems",
+               "Offers to the technical specification; shop and as-built drawings; client and subcontractor progress payments",
+               "Project execution plan and periodic reports to the management board; coordination of subcontractors"]
+      }
     },
     {
       company: "TML İnşaat", start: "2009", end: "2011",
       role: { tr: "Mekanik Bölüm Şefi", en: "Mechanical Department Lead" },
       place: { tr: "Misurata, Libya", en: "Misurata, Libya" },
-      notes: { tr: ["Misurata Serbest Bölge liman ve konteyner terminali"], en: ["Misurata Free Zone port and container terminal"] }
+      notes: {
+        tr: [
+               "Misurata Serbest Bölge liman ve konteyner terminali",
+               "Kalıp ve imalat tasarımı; maliyet, adam-saat ve teklif hazırlığı",
+               "Saha imalat programı, 3 haftalık look-ahead planları ve günlük ilerleme raporları",
+               "ISO, OHSAS, çevre ve iş güvenliği kurallarına uygun çalışma"],
+        en: [
+               "Misurata Free Zone port and container terminal",
+               "Formwork and fabrication design; cost, man-hour and offer preparation",
+               "Site fabrication schedule, 3-week look-ahead plans and daily progress reports",
+               "Work to ISO, OHSAS, environmental and safety rules"]
+      }
     },
     {
       company: "Özdirenç Endüstriyel Güç Dirençleri", start: "2008", end: "2009",
       role: { tr: "Montaj ve İmalat Mühendisi", en: "Assembly and Manufacturing Engineer" },
       place: { tr: "Bursa, Türkiye", en: "Bursa, Türkiye" },
-      notes: { tr: [], en: [] }
+      notes: {
+        tr: [
+               "Üretim malzemelerinin seçimi, satın alınması ve montajı; son ürün testleri; üretim planlaması"],
+        en: [
+               "Selection, purchasing and installation of production materials; final product testing; production planning"]
+      }
     }
   ],
 

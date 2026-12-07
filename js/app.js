@@ -883,7 +883,7 @@
     if (!sec) return;
     if (!H || !H.steps || !H.steps.length) { sec.hidden = true; return; }
     const N = H.steps.length;
-    $('#fh').style.setProperty('--n', N);
+    $('#fh').style.setProperty('--n', fhW().reduce((a, b) => a + b, 0));
     $('#fhArt').innerHTML = heaterSVG(H);
     $('#fhSteps').innerHTML = H.steps.map((s, i) => `<li><button type="button" data-fh="${i}"><span class="mono">${String(i + 1).padStart(2, '0')}</span><span>${esc(t(s.name))}</span></button><p>${esc(t(s.text))}</p></li>`).join('');
     const k = fhStep; fhStep = -1;
@@ -909,24 +909,30 @@
     if (hk) hk.style.setProperty('--len', lift ? lift.dataset.hook : 40);
   }
 
+  // son adım (burner'lar yanar, bacadan duman çıkar) diğerlerinin 3 katı scroll alır, ekranda daha uzun kalsın
+  const fhW = () => S.heater.steps.map((_, i, a) => (i === a.length - 1 ? 3 : 1));
+
   function onHeaterScroll() {
     if (fhRaf) return;
     fhRaf = requestAnimationFrame(() => {
       fhRaf = 0;
       const fh = $('#fh'), sticky = $('.fh-sticky');
       if (!fh || !S.heater || fhStatic()) return;
-      const N = S.heater.steps.length, r = fh.getBoundingClientRect(), top = parseFloat(getComputedStyle(sticky).top) || 0;
+      const W = fhW(), N = W.length, r = fh.getBoundingClientRect(), top = parseFloat(getComputedStyle(sticky).top) || 0;
       const range = Math.max(1, r.height - sticky.offsetHeight), p = Math.min(1, Math.max(0, (top - r.top) / range));
       $('#fhBar').style.width = (p * 100).toFixed(1) + '%';
-      setHeaterStep(Math.min(N - 1, Math.floor(p * N)));
+      let x = p * W.reduce((a, b) => a + b, 0), k = 0;
+      while (k < N - 1 && x >= W[k]) { x -= W[k]; k++; }
+      setHeaterStep(k);
     });
   }
 
   function scrollToHeaterStep(i) {
-    const fh = $('#fh'), sticky = $('.fh-sticky'), N = S.heater.steps.length;
+    const fh = $('#fh'), sticky = $('.fh-sticky'), W = fhW(), TW = W.reduce((a, b) => a + b, 0);
     if (fhStatic()) return;
     const top = fh.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(sticky).top) || 0);
-    scrollTo({ top: top + (fh.offsetHeight - sticky.offsetHeight) * (i + 0.5) / N, behavior: 'smooth' });
+    const at = W.slice(0, i).reduce((a, b) => a + b, 0) + W[i] * 0.5;
+    scrollTo({ top: top + (fh.offsetHeight - sticky.offsetHeight) * at / TW, behavior: 'smooth' });
   }
 
   /* ---------- render all ---------- */
