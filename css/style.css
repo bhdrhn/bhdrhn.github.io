@@ -707,3 +707,13 @@ html, body { overflow-x: clip; }
 .trv-k.k-trip { background: var(--accent-soft); border-color: transparent; color: var(--accent-text); }
 .tl-role .trv-k { display: inline-block; }
 @media (max-width: 960px) { .trv-hero { min-height: auto; gap: 1rem; } .trv-intro { grid-row: 1; } .trv-hero .world-art { position: relative; inset: auto; grid-row: 2; width: 100%; height: auto; opacity: 1; } .trv-stats { grid-row: 3; grid-template-columns: 1fr 1fr; } }
+
+/* galeride yer başlığı */
+.g-group { grid-column: 1 / -1; margin: .9rem 0 -.2rem; font-size: .74rem; text-transform: uppercase; color: var(--accent-text); border-bottom: 1px solid var(--line); padding-bottom: .3rem; }
+.gallery .g-group:first-child { margin-top: 0; }
+/* seyahat kartında fotoğraf şeridi */
+.trv-ph { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .3rem; margin-top: .45rem; }
+.trv-ph a { display: block; cursor: zoom-in; }
+.trv-ph img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 5px; border: 1px solid var(--line); display: block; }
+.trv-ph-n { grid-column: 1 / -1; justify-self: start; font-size: .7rem; color: var(--accent-text); background: none; border: 0; padding: .15rem 0; cursor: pointer; }
+.trv-ph-n:hover { text-decoration: underline; }

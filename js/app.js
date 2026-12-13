@@ -350,11 +350,12 @@
     if (p.media) html += `
       <section class="p-sec">${head('p.gallery')}
         ${p.media.length ? `<div class="gallery">${p.media.map((md, i) => {
-          const cap = md.caption ? `<figcaption>${esc(t(md.caption))}</figcaption>` : '';
+          const gh = md.group && (i === 0 || t(p.media[i - 1].group) !== t(md.group)) ? `<p class="g-group mono">${esc(t(md.group))}</p>` : '';
+          const cap = md.caption && !(md.group && t(md.caption) === t(md.group)) ? `<figcaption>${esc(t(md.caption))}</figcaption>` : '';
           if (md.type === 'youtube') return `<figure class="wide"><iframe src="https://www.youtube-nocookie.com/embed/${esc(md.id)}" title="${esc(t(md.caption) || 'video')}" loading="lazy" allowfullscreen></iframe>${cap}</figure>`;
           if (md.type === 'video') return `<figure class="wide"><video src="${esc(md.src)}" controls preload="metadata"></video>${cap}</figure>`;
           const no = caseImgs.length + p.media.slice(0, i).filter(isImg).length;
-          return `<figure><a href="${esc(md.src)}" data-lbi="${no}"><span class="g-num mono">${String(no + 1).padStart(2, '0')}</span><img src="${esc(md.thumb || md.src)}" width="800" height="600" alt="${esc(t(md.caption) || '')}" loading="lazy"></a>${cap}</figure>`;
+          return gh + `<figure><a href="${esc(md.src)}" data-lbi="${no}"><span class="g-num mono">${String(no + 1).padStart(2, '0')}</span><img src="${esc(md.thumb || md.src)}" width="800" height="600" alt="${esc(t(md.caption) || '')}" loading="lazy"></a>${cap}</figure>`;
         }).join('')}</div>` : draft}
       </section>`;
     $('#modalBody').innerHTML = html; lbList = imgs;
@@ -1009,6 +1010,13 @@
     drawWorld($('#trvWorld'), sites, T.box);
     renderTravelLists();
   }
+  // Ülke kartında ilk 4 fotoğraf ve sayı; tıklayınca o ülkenin fotoğrafları sırayla açılır
+  function trvPhotos(cc) {
+    const L = (S.travel.media || {})[cc]; if (!L || !L.length) return '';
+    return `<span class="trv-ph">${L.slice(0, 4).map((md, i) => `<a href="${esc(md.src)}" data-trvlb="${esc(cc)}:${i}"><img src="${esc(md.thumb)}" width="480" height="360" alt="${esc(t(md.caption) || '')}" loading="lazy"></a>`).join('')}
+      <button type="button" class="trv-ph-n mono" data-trvlb="${esc(cc)}:0">${L.length} ${ui('trv.photos')}</button></span>`;
+  }
+
   function renderTravelLists() {
     const P = S.travel.places, ccs = [...new Set(P.map((p) => p.cc))];
     const kinds = ['work', 'visit', 'fair', 'trip'].filter((k) => P.some((p) => p.kind === k));
@@ -1028,6 +1036,7 @@
         <span class="card-title">${esc(t(g[0].country))}</span>
         <span class="trv-places">${g.map((p) => `<span class="card-place">${ICONS.pin}${esc(t(p.city))}<em>${esc(t(p.note))}</em></span>`).join('')}</span>
         <span class="trv-ks">${ks}</span>
+        ${trvPhotos(g[0].cc)}
       </div>`;
     }).join('');
     // zaman çizelgesi: en yeni en üstte
@@ -1118,6 +1127,8 @@
     if (fhb) { scrollToHeaterStep(+fhb.dataset.fh); return; }
     const sk = e.target.closest('[data-tag]');
     if (sk) { filter = 'tag:' + sk.dataset.tag; renderFilters(); renderCards(); $('#projects').scrollIntoView({ behavior: 'smooth' }); return; }
+    const tl = e.target.closest('[data-trvlb]');
+    if (tl) { e.preventDefault(); const [cc, i] = tl.dataset.trvlb.split(':'); lbList = S.travel.media[cc]; lbShow(+i); return; }
     const li = e.target.closest('[data-lbi]');
     if (li) { e.preventDefault(); lbShow(+li.dataset.lbi); return; }
     const ln = e.target.closest('[data-lb]');
