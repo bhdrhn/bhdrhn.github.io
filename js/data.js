@@ -24,7 +24,12 @@ const SITE = {
     tr: {
       "nav.about": "Hakkımda", "nav.now": "Şu an", "nav.map": "Harita", "nav.projects": "Projeler",
       "nav.skills": "Uzmanlık", "nav.experience": "Deneyim", "nav.contact": "İletişim",
-      "nav.ship": "SPS", "nav.logos": "Şirketler", "nav.heater": "Fired Heater", "nav.steps": "Adım Adım",
+      "nav.ship": "SPS", "nav.logos": "Şirketler", "nav.heater": "Fired Heater", "nav.steps": "Adım Adım", "nav.travel": "Seyahatler",
+      "trv.label": "Seyahatler", "trv.title": "Gittiğim yerler", "trv.lead": "İş, saha ziyareti, fuar ya da gezi için gittiğim ülkeler ve şehirler.",
+      "trv.s.countries": "ülke", "trv.s.continents": "kıta", "trv.s.places": "şehir ve yer", "trv.s.far": "en uzak nokta",
+      "trv.c.label": "Ülkeler", "trv.c.title": "Ülke ülke", "trv.t.label": "Yıllara göre", "trv.t.title": "Nerede, ne zaman",
+      "trv.all": "Tümü", "trv.k.work": "İş", "trv.k.visit": "Saha ziyareti", "trv.k.fair": "Fuar", "trv.k.trip": "Gezi",
+      "trv.ct.eu": "Avrupa", "trv.ct.as": "Asya", "trv.ct.af": "Afrika", "trv.ct.sa": "Güney Amerika", "trv.ct.na": "Kuzey Amerika", "trv.ct.oc": "Okyanusya",
       "steps.label": "Adım adım", "steps.title": "Sahada iş nasıl ilerler", "steps.sub": "İki örnek: bir sondaj gemisinin 5 yıllık bakımı (SPS) ve bir fired heater'ın montajı. Sayfayı kaydırdıkça adımlar ilerler.",
       "hero.eyebrow": "Makine Mühendisi · {{Offshore · Construction}}",
       "hero.hello": "Merhaba, ben",
@@ -69,7 +74,12 @@ const SITE = {
     en: {
       "nav.about": "About", "nav.now": "Now", "nav.map": "Map", "nav.projects": "Projects",
       "nav.skills": "Expertise", "nav.experience": "Experience", "nav.contact": "Contact",
-      "nav.ship": "SPS", "nav.logos": "Companies", "nav.heater": "Fired Heater", "nav.steps": "Step by Step",
+      "nav.ship": "SPS", "nav.logos": "Companies", "nav.heater": "Fired Heater", "nav.steps": "Step by Step", "nav.travel": "Travels",
+      "trv.label": "Travels", "trv.title": "Places I have been", "trv.lead": "Countries and cities I went to for work, site visits, trade fairs or travel.",
+      "trv.s.countries": "countries", "trv.s.continents": "continents", "trv.s.places": "cities and places", "trv.s.far": "farthest point",
+      "trv.c.label": "Countries", "trv.c.title": "Country by country", "trv.t.label": "By year", "trv.t.title": "Where and when",
+      "trv.all": "All", "trv.k.work": "Work", "trv.k.visit": "Site visit", "trv.k.fair": "Trade fair", "trv.k.trip": "Travel",
+      "trv.ct.eu": "Europe", "trv.ct.as": "Asia", "trv.ct.af": "Africa", "trv.ct.sa": "South America", "trv.ct.na": "North America", "trv.ct.oc": "Oceania",
       "steps.label": "Step by step", "steps.title": "How the work moves on site", "steps.sub": "Two examples: a drillship's five-year special periodic survey (SPS) and the erection of a fired heater. Scroll and the steps move on.",
       "hero.eyebrow": "Mechanical Engineer · Offshore · Construction",
       "hero.hello": "Hi, I'm",
@@ -178,6 +188,80 @@ const SITE = {
     { name: { tr: "Çelyabinsk", en: "Chelyabinsk" }, cc: "RU", lat: 55.2, lon: 61.4 },
     { name: { tr: "Cilegon", en: "Cilegon" }, cc: "ID", lat: -6.0, lon: 106.0 }
   ],
+
+
+  /* ---------- Seyahatler (travels.html) ---------- */
+  // Gittiğim yerler. Her satır bir yer; aynı ülkeden birden çok yer olabilir.
+  // kind: work (iş) | visit (saha ziyareti) | fair (fuar) | trip (gezi)
+  // cont: eu Avrupa | as Asya | af Afrika | sa Güney Amerika | na Kuzey Amerika | oc Okyanusya
+  // start / end: "YYYY" ya da "YYYY-MM". Yeni yer eklemek için listeye bir satır ekle.
+  travel: {
+    home: { name: { tr: "Türkiye", en: "Türkiye" }, cc: "TR", lat: 40.2, lon: 29.1 },
+    box: { L0: -95, L1: 125, T0: 66, T1: -22, k: 8 },     // arka plan haritasının boylam / enlem aralığı
+    places: [
+      { cc: "GB", cont: "eu", country: { tr: "Birleşik Krallık", en: "United Kingdom" }, city: { tr: "Aberdeen", en: "Aberdeen" },
+        lat: 57.15, lon: -2.10, start: "2025-09", kind: "fair", note: { tr: "Offshore Europe fuarı", en: "Offshore Europe trade fair" } },
+      // Pasaport listesinden (2019-04-15 - Passport _bhdrhn.xlsx), kullanıcıya tek tek sorularak eklendi (2026-12-13)
+      { cc: "TH", cont: "as", country: { tr: "Tayland", en: "Thailand" }, city: { tr: "Phuket", en: "Phuket" },
+        lat: 7.88, lon: 98.39, start: "2019-03", kind: "trip" },
+      { cc: "SG", cont: "as", country: { tr: "Singapur", en: "Singapore" }, city: { tr: "Singapur", en: "Singapore" }, main: true,
+        lat: 1.29, lon: 103.85, start: "2019-03", end: "2019-04", kind: "trip" },
+      { cc: "ID", cont: "as", country: { tr: "Endonezya", en: "Indonesia" }, city: { tr: "Jakarta", en: "Jakarta" },
+        lat: -6.2, lon: 106.85, start: "2019-03", end: "2019-04", kind: "trip", note: { tr: "Singapur, Malezya ve Tayland ile aynı seyahat", en: "Same trip as Singapore, Malaysia and Thailand" } },
+      { cc: "ID", cont: "as", country: { tr: "Endonezya", en: "Indonesia" }, city: { tr: "Yogyakarta", en: "Yogyakarta" },
+        lat: -7.8, lon: 110.36, start: "2019-03", end: "2019-04", kind: "trip" },
+      { cc: "ID", cont: "as", country: { tr: "Endonezya", en: "Indonesia" }, city: { tr: "Bali", en: "Bali" },
+        lat: -8.41, lon: 115.19, start: "2019-03", end: "2019-04", kind: "trip" },
+      { cc: "MY", cont: "as", country: { tr: "Malezya", en: "Malaysia" }, city: { tr: "Kuala Lumpur", en: "Kuala Lumpur" },
+        lat: 3.14, lon: 101.69, start: "2019-03", end: "2019-04", kind: "trip" },
+      { cc: "KKTC", cont: "eu", country: { tr: "Kuzey Kıbrıs", en: "Northern Cyprus" }, city: { tr: "Girne", en: "Kyrenia" },
+        lat: 35.34, lon: 33.32, start: "2016-02", end: "2016-03", kind: "trip" },
+      { cc: "GE", cont: "as", country: { tr: "Gürcistan", en: "Georgia" }, city: { tr: "Batum", en: "Batumi" },
+        lat: 41.64, lon: 41.64, start: "2015-07", kind: "trip", note: { tr: "Sarp sınır kapısından günübirlik", en: "Day trip through the Sarp border gate" } },
+      { cc: "SG", cont: "as", country: { tr: "Singapur", en: "Singapore" }, city: { tr: "Singapur", en: "Singapore" },
+        lat: 1.29, lon: 103.85, start: "2015-02", end: "2015-05", kind: "work", note: { tr: "Endonezya projesi sırasında kısa çıkışlar", en: "Short exits during the Indonesia project" } },
+      { cc: "KKTC", cont: "eu", country: { tr: "Kuzey Kıbrıs", en: "Northern Cyprus" }, city: { tr: "Lefkoşa", en: "Nicosia" }, main: true,
+        lat: 35.19, lon: 33.36, start: "2012-04", end: "2012-05", kind: "trip" },
+      { cc: "KKTC", cont: "eu", country: { tr: "Kuzey Kıbrıs", en: "Northern Cyprus" }, city: { tr: "Gazimağusa", en: "Famagusta" },
+        lat: 35.12, lon: 33.94, start: "2012-04", end: "2012-05", kind: "trip" },
+      { cc: "OM", cont: "as", country: { tr: "Umman", en: "Oman" }, city: { tr: "Maskat", en: "Muscat" },
+        lat: 23.59, lon: 58.41, start: "2020-07", end: "2022-06", kind: "trip", note: { tr: "İş döneminde", en: "During the project" } },
+      { cc: "OM", cont: "as", country: { tr: "Umman", en: "Oman" }, city: { tr: "Duqm", en: "Duqm" }, main: true,
+        lat: 19.73, lon: 57.65, start: "2020-07", end: "2022-06", kind: "work", note: { tr: "Duqm Rafinerisi", en: "Duqm Refinery" } },
+      { cc: "IN", cont: "as", country: { tr: "Hindistan", en: "India" }, city: { tr: "Mumbai", en: "Mumbai" },
+        lat: 19.08, lon: 72.88, start: "2018-12", end: "2020-06", kind: "trip", note: { tr: "İş döneminde", en: "During the project" } },
+      { cc: "IN", cont: "as", country: { tr: "Hindistan", en: "India" }, city: { tr: "Varkala", en: "Varkala" },
+        lat: 8.73, lon: 76.71, start: "2018-12", end: "2020-06", kind: "trip", note: { tr: "İş döneminde", en: "During the project" } },
+      { cc: "IN", cont: "as", country: { tr: "Hindistan", en: "India" }, city: { tr: "Goa", en: "Goa" },
+        lat: 15.3, lon: 74.12, start: "2018-12", end: "2020-06", kind: "trip", note: { tr: "İş döneminde", en: "During the project" } },
+      { cc: "IN", cont: "as", country: { tr: "Hindistan", en: "India" }, city: { tr: "Kochi", en: "Kochi" }, main: true,
+        lat: 9.97, lon: 76.40, start: "2018-12", end: "2020-06", kind: "work", note: { tr: "BPCL Kochi Rafinerisi", en: "BPCL Kochi Refinery" } },
+      { cc: "KW", cont: "as", country: { tr: "Kuveyt", en: "Kuwait" }, city: { tr: "Kuveyt", en: "Kuwait" },
+        lat: 28.71, lon: 48.33, start: "2017-09", end: "2018-12", kind: "work", note: { tr: "Rafineri projesi", en: "Refinery project" } },
+      { cc: "ID", cont: "as", country: { tr: "Endonezya", en: "Indonesia" }, city: { tr: "Jakarta", en: "Jakarta" },
+        lat: -6.2, lon: 106.85, start: "2014-10", end: "2015-09", kind: "work", note: { tr: "Cilegon işi sırasında", en: "During the Cilegon project" } },
+      { cc: "ID", cont: "as", country: { tr: "Endonezya", en: "Indonesia" }, city: { tr: "Cilegon, Java", en: "Cilegon, Java" }, main: true,
+        lat: -6.02, lon: 105.98, start: "2014-10", end: "2015-09", kind: "work", note: { tr: "Un fabrikası, proje müdürü", en: "Flour mill, project manager" } },
+      { cc: "SD", cont: "af", country: { tr: "Sudan", en: "Sudan" }, city: { tr: "Hartum", en: "Khartoum" },
+        lat: 15.35, lon: 32.74, start: "2014-07", end: "2014-10", kind: "work", note: { tr: "Un fabrikası ve silolar, proje müdürü", en: "Flour mill and silos, project manager" } },
+      { cc: "AE", cont: "as", country: { tr: "Birleşik Arap Emirlikleri", en: "United Arab Emirates" }, city: { tr: "Dubai", en: "Dubai" },
+        lat: 25.33, lon: 55.49, start: "2014-02", end: "2014-07", kind: "work", note: { tr: "Un fabrikası", en: "Flour mill" } },
+      { cc: "RU", cont: "eu", country: { tr: "Rusya", en: "Russia" }, city: { tr: "Çelyabinsk", en: "Chelyabinsk" },
+        lat: 55.16, lon: 61.44, start: "2014-09", kind: "visit", note: { tr: "Un fabrikası projesi", en: "Flour mill project" } },
+      { cc: "PE", cont: "sa", country: { tr: "Peru", en: "Peru" }, city: { tr: "Lima", en: "Lima" },
+        lat: -12.05, lon: -77.14, start: "2014-05", kind: "visit", note: { tr: "Satış teknik servisi", en: "Technical sales support" } },
+      { cc: "IR", cont: "as", country: { tr: "İran", en: "Iran" }, city: { tr: "Tahran", en: "Tehran" },
+        lat: 35.69, lon: 51.39, start: "2014", end: "2015", kind: "visit", note: { tr: "Satış teknik servisi", en: "Technical sales support" } },
+      { cc: "NG", cont: "af", country: { tr: "Nijerya", en: "Nigeria" }, city: { tr: "Lagos", en: "Lagos" },
+        lat: 6.52, lon: 3.38, start: "2014-07", end: "2014-08", kind: "visit", note: { tr: "Satış teknik servisi", en: "Technical sales support" } },
+      { cc: "LY", cont: "af", country: { tr: "Libya", en: "Libya" }, city: { tr: "Trablus", en: "Tripoli" },
+        lat: 32.89, lon: 13.19, start: "2009-06", end: "2011-03", kind: "work" },
+      { cc: "LY", cont: "af", country: { tr: "Libya", en: "Libya" }, city: { tr: "Misurata", en: "Misurata" }, main: true,
+        lat: 32.36, lon: 15.21, start: "2009-06", end: "2011-03", kind: "work", note: { tr: "Serbest bölge limanı", en: "Free zone port" } },
+      { cc: "LY", cont: "af", country: { tr: "Libya", en: "Libya" }, city: { tr: "Leptis Magna", en: "Leptis Magna" },
+        lat: 32.64, lon: 14.29, start: "2009", end: "2011", kind: "trip", note: { tr: "Antik kent", en: "Ancient city" } }
+    ]
+  },
 
   /* ---------- Proje kategorileri (filtre düğmeleri) ---------- */
   categories: {

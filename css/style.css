@@ -685,3 +685,25 @@ html, body { overflow-x: clip; }
 /* galeri: sıra numarası */
 .gallery a { position: relative; }
 .g-num { position: absolute; left: .45rem; top: .45rem; z-index: 1; font-size: .68rem; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: .05rem .35rem; }
+
+/* ---------- Seyahatler sayfası ---------- */
+.nav a.nav-page + a.nav-page { border-left: 0; padding-left: 0; }
+.nav a.nav-page + a.nav-page::after { left: 0; }
+/* başlık üstte, harita ortada serbest, sayaçlar altta tek sıra */
+.trv-hero { position: relative; display: grid; grid-template-rows: auto 1fr auto; gap: 1.5rem; min-height: calc(88vh - 70px); padding: 2.5rem 0 3rem; }
+.trv-hero .world-art { inset: 4.5rem 0 auto 0; height: calc(100% - 13rem); }
+.trv-intro h1, .trv-intro .lead { text-shadow: 0 0 2px var(--bg), 0 0 6px var(--bg), 0 0 14px var(--bg), 0 0 22px var(--bg); }
+.trv-intro .lead { max-width: 34rem; }
+.trv-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); align-self: end; backdrop-filter: blur(2px); }
+.trv-stats .stat { background: color-mix(in srgb, var(--surface) 88%, transparent); }
+.trv-card { cursor: default; }
+.trv-places { display: grid; gap: .3rem; }
+.trv-places .card-place { flex-wrap: wrap; color: var(--ink); }
+.trv-places .card-place em { flex-basis: 100%; font-style: normal; font-size: .8rem; color: var(--muted); margin-left: 1.2rem; }
+.trv-ks { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .2rem; }
+.trv-k { font: 500 .66rem/1 var(--f-mono); text-transform: uppercase; letter-spacing: .03em; padding: .28rem .5rem; border-radius: 999px; border: 1px solid var(--line-2); color: var(--muted); }
+.trv-k.k-work { border-color: color-mix(in srgb, var(--accent) 55%, transparent); color: var(--accent-text); }
+.trv-k.k-fair { border-color: color-mix(in srgb, var(--steel) 55%, transparent); color: var(--steel); }
+.trv-k.k-trip { background: var(--accent-soft); border-color: transparent; color: var(--accent-text); }
+.tl-role .trv-k { display: inline-block; }
+@media (max-width: 960px) { .trv-hero { min-height: auto; gap: 1rem; } .trv-intro { grid-row: 1; } .trv-hero .world-art { position: relative; inset: auto; grid-row: 2; width: 100%; height: auto; opacity: 1; } .trv-stats { grid-row: 3; grid-template-columns: 1fr 1fr; } }

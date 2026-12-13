@@ -167,19 +167,24 @@
   /* ---------- world map (hero background) ---------- */
   function renderWorld() {
     const svg = $('#worldArt'); if (!svg || !S.sites) return;
-    const L0 = -10, L1 = 112, T0 = 62, T1 = -12, k = 10;            // lon / lat range, px per degree
+    drawWorld(svg, S.sites, { L0: -10, L1: 112, T0: 62, T1: -12, k: 10 });
+  }
+  // Izgara + Türkiye'den yaylar + noktalar. B: { L0, L1 boylam; T0, T1 enlem; k: derece başına px }
+  function drawWorld(svg, sites, B) {
+    const { L0, L1, T0, T1, k } = B;
     const W = (L1 - L0) * k, H = (T0 - T1) * k;
     const X = (lon) => (lon - L0) * k, Y = (lat) => (T0 - lat) * k;
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const lonL = (v) => (v ? Math.abs(v) + (v > 0 ? '°E' : '°W') : '0°'), latL = (v) => (v ? Math.abs(v) + (v > 0 ? '°N' : '°S') : '0°');
     let g = '';
-    for (let lon = -10; lon <= 110; lon += 10) g += `<path class="gr${lon % 30 ? '' : ' gr-m'}" d="M${X(lon)} 0V${H}"/>`;
-    for (let lat = -10; lat <= 60; lat += 10) g += `<path class="gr${lat ? '' : ' gr-eq'}" d="M0 ${Y(lat)}H${W}"/>`;
-    for (let lon = 0; lon <= 110; lon += 30) g += `<text class="gl" x="${X(lon) + 6}" y="${H - 8}">${lon ? lon + '°E' : '0°'}</text>`;
-    for (let lat = 0; lat <= 60; lat += 20) g += `<text class="gl" x="6" y="${Y(lat) - 6}">${lat ? lat + '°N' : '0°'}</text>`;
-    const hub = S.sites.find((p) => p.hub) || S.sites[0];
+    for (let lon = Math.ceil(L0 / 10) * 10; lon <= L1; lon += 10) g += `<path class="gr${lon % 30 ? '' : ' gr-m'}" d="M${X(lon)} 0V${H}"/>`;
+    for (let lat = Math.ceil(T1 / 10) * 10; lat <= T0; lat += 10) g += `<path class="gr${lat ? '' : ' gr-eq'}" d="M0 ${Y(lat)}H${W}"/>`;
+    for (let lon = Math.ceil(L0 / 30) * 30; lon <= L1 - 10; lon += 30) g += `<text class="gl" x="${X(lon) + 6}" y="${H - 8}">${lonL(lon)}</text>`;
+    for (let lat = Math.ceil(T1 / 20) * 20; lat <= T0; lat += 20) g += `<text class="gl" x="6" y="${Y(lat) - 6}">${latL(lat)}</text>`;
+    const hub = sites.find((p) => p.hub) || sites[0];
     const hx = X(hub.lon), hy = Y(hub.lat);
     let arcs = '', pts = '';
-    S.sites.forEach((p, i) => {
+    sites.forEach((p, i) => {
       const x = X(p.lon), y = Y(p.lat);
       if (p !== hub) {
         const mx = (hx + x) / 2, my = (hy + y) / 2, dx = x - hx, dy = y - hy, d = Math.hypot(dx, dy);
@@ -209,8 +214,8 @@
     const nums = $$('.stat .num');
     const run = (el) => {
       const to = +el.dataset.to; const t0 = performance.now(); const d = 1100;
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = to; return; }
-      const step = (now) => { const p = Math.min(1, (now - t0) / d); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = to.toLocaleString(lang); return; }
+      const step = (now) => { const p = Math.min(1, (now - t0) / d); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))).toLocaleString(lang); if (p < 1) requestAnimationFrame(step); };
       requestAnimationFrame(step);
     };
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { run(e.target); io.unobserve(e.target); } }), { threshold: 0.4 });
@@ -981,11 +986,69 @@
     scrollTo({ top: top + (fh.offsetHeight - sticky.offsetHeight) * at / TW, behavior: 'smooth' });
   }
 
+
+  /* ---------- seyahatler (travels.html) ---------- */
+  let trvFilter = 'all';
+  const kmBetween = (a, b) => {   // büyük daire mesafesi
+    const r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLon = (b.lon - a.lon) * r;
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLon / 2) ** 2;
+    return 6371 * 2 * Math.asin(Math.sqrt(h));
+  };
+  const whenTxt = (p) => (p.end && p.end !== p.start ? `${fmtYM(p.start)} – ${fmtYM(p.end)}` : fmtYM(p.start));
+  const whenKey = (p) => ymIndex(p.end || p.start);
+  function renderTravel() {
+    const T = S.travel; if (!T) return;
+    const P = T.places, ccs = [...new Set(P.map((p) => p.cc))];
+    const far = P.reduce((a, p) => { const km = kmBetween(T.home, p); return km > a.km ? { km, p } : a; }, { km: 0 });
+    const stat = (v, suf, l) => `<div class="stat"><span class="num" data-to="${v}">0</span><span class="suf">${esc(suf)}</span><span class="stat-l">${esc(l)}</span></div>`;
+    $('#trvStats').innerHTML = stat(ccs.length, '', ui('trv.s.countries')) + stat(new Set(P.map((p) => p.cont)).size, '', ui('trv.s.continents'))
+      + stat(P.length, '', ui('trv.s.places')) + stat(Math.round(far.km / 100) * 100, '', `km · ${ui('trv.s.far')}: ${t(far.p.city)}`);
+    countUp();
+    // arka plan: her ülke için bir nokta, Türkiye'den yay
+    const sites = [{ ...T.home, hub: true }].concat(ccs.map((cc) => { const p = P.find((x) => x.cc === cc && x.main) || P.find((x) => x.cc === cc); return { name: p.country, cc, lat: p.lat, lon: p.lon }; }));
+    drawWorld($('#trvWorld'), sites, T.box);
+    renderTravelLists();
+  }
+  function renderTravelLists() {
+    const P = S.travel.places, ccs = [...new Set(P.map((p) => p.cc))];
+    const kinds = ['work', 'visit', 'fair', 'trip'].filter((k) => P.some((p) => p.kind === k));
+    const nCc = (list) => new Set(list.map((p) => p.cc)).size;
+    $('#trvFilters').innerHTML = [['all', ui('trv.all'), ccs.length]].concat(kinds.map((k) => [k, ui('trv.k.' + k), nCc(P.filter((p) => p.kind === k))]))
+      .map(([k, l, n]) => `<button type="button" role="tab" class="chip ${trvFilter === k ? 'on' : ''}" data-tf="${k}">${esc(l)}<span class="n">${n}</span></button>`).join('');
+    const pick = (p) => trvFilter === 'all' || p.kind === trvFilter;
+    // ülke kartları: en son gidilen en üstte
+    const groups = ccs.map((cc) => P.filter((p) => p.cc === cc)).filter((g) => g.some(pick))
+      .sort((a, b) => Math.max(...b.map(whenKey)) - Math.max(...a.map(whenKey)));
+    $('#trvCards').innerHTML = groups.map((g) => {
+      const s = g.map((p) => p.start).sort()[0], e = g.map((p) => p.end || p.start).sort().slice(-1)[0];
+      const ks = [...new Set(g.map((p) => p.kind))].map((k) => `<span class="trv-k k-${k}">${ui('trv.k.' + k)}</span>`).join('');
+      return `<div class="card trv-card reveal">
+        <span class="card-top mono"><span>${esc(s === e ? fmtYM(s).slice(-4) : `${fmtYM(s).slice(-4)} – ${fmtYM(e).slice(-4)}`)}</span><span class="cc">${esc(g[0].cc)}</span></span>
+        <span class="card-cat mono">${ui('trv.ct.' + g[0].cont)}</span>
+        <span class="card-title">${esc(t(g[0].country))}</span>
+        <span class="trv-places">${g.map((p) => `<span class="card-place">${ICONS.pin}${esc(t(p.city))}<em>${esc(t(p.note))}</em></span>`).join('')}</span>
+        <span class="trv-ks">${ks}</span>
+      </div>`;
+    }).join('');
+    // zaman çizelgesi: en yeni en üstte
+    $('#trvTimeline').innerHTML = P.filter(pick).slice().sort((a, b) => whenKey(b) - whenKey(a) || ymIndex(b.start) - ymIndex(a.start)).map((p) => `
+      <li class="tl-item reveal">
+        <span class="tl-dot"></span>
+        <div class="tl-head">
+          <span class="tl-date mono">${esc(whenTxt(p))}</span>
+          <h3>${esc(t(p.city))}, ${esc(t(p.country))}</h3>
+          <p class="tl-role"><span class="trv-k k-${p.kind}">${ui('trv.k.' + p.kind)}</span></p>
+        </div>
+        ${p.note ? `<ul class="tl-notes"><li>${esc(t(p.note))}</li></ul>` : ''}
+      </li>`).join('');
+    observeReveal();
+  }
+
   /* ---------- render all ---------- */
   // Her bölüm yalnız sayfada varsa çizilir: ana sayfa ve "Adım Adım" sayfası aynı betiği kullanır.
   const PARTS = [[renderHero, '.hero'], [renderWorld, '#worldArt'], [renderAbout, '#about'], [renderNow, '#now'], [renderMapSection, '#map'],
     [renderFilters, '#projects'], [renderCards, '#projects'], [renderSkills, '#skills'], [renderShip, '#ship'], [renderRiser, '#riser'],
-    [renderHeater, '#heater'], [renderLogos, '#logos'], [renderTimeline, '#timeline'], [renderContact, '#contact']];
+    [renderHeater, '#heater'], [renderLogos, '#logos'], [renderTimeline, '#timeline'], [renderContact, '#contact'], [renderTravel, '#trvWorld']];
   function render() {
     applyStatic();
     PARTS.forEach(([fn, sel]) => { if ($(sel)) fn(); });
@@ -1043,6 +1106,8 @@
   document.addEventListener('click', (e) => {
     const lb = e.target.closest('[data-lang]');
     if (lb) { lang = lb.dataset.lang; localStorage.setItem('lang', lang); render(); return; }
+    const tf = e.target.closest('[data-tf]');
+    if (tf) { trvFilter = tf.dataset.tf; renderTravelLists(); return; }
     const fb = e.target.closest('[data-filter]');
     if (fb) { filter = fb.dataset.filter; renderFilters(); renderCards(); return; }
     const dsb = e.target.closest('[data-ds]');

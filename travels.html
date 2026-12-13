@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Travels · Bahadır Han Gerez</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="description" content="Bahadır Han Gerez – iş, saha ziyareti, fuar ve gezi için gittiğim ülkeler ve şehirler.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=101">
+  <script>
+    // theme before paint
+    (function () {
+      var t = localStorage.getItem('theme');
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <header class="topbar" id="top">
+    <a class="brand" href="index.html" aria-label="Home">
+      <span class="brand-mark">BHG</span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="index.html#about" data-i18n="nav.about"></a>
+      <a href="index.html#now" data-i18n="nav.now"></a>
+            <a href="index.html#map" data-i18n="nav.map"></a>
+      <a href="index.html#projects" data-i18n="nav.projects"></a>
+      <a href="index.html#logos" data-i18n="nav.experience"></a>
+      <a href="index.html#contact" data-i18n="nav.contact"></a>
+      <a href="step-by-step.html" class="nav-page" data-i18n="nav.steps"></a>
+      <a href="travels.html" class="nav-page" aria-current="page" data-i18n="nav.travel"></a>
+    </nav>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Language / Dil">
+        <button type="button" data-lang="tr">TR</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="Theme">
+        <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- SEYAHATLER: arka planda dünya haritası, sayaçlar, ülke kartları ve yıllara göre liste (veri: SITE.travel) -->
+    <section class="trv-hero">
+      <svg class="world-art trv-world" id="trvWorld" aria-hidden="true"></svg>
+      <div class="trv-intro reveal">
+        <p class="label mono"><span data-i18n="trv.label"></span></p>
+        <h1 class="steps-title" data-i18n="trv.title"></h1>
+        <p class="lead" data-i18n="trv.lead"></p>
+      </div>
+      <div class="stats trv-stats reveal" id="trvStats"></div>
+    </section>
+
+    <section class="section" id="countries">
+      <p class="label mono">01 · <span data-i18n="trv.c.label"></span></p>
+      <h2 data-i18n="trv.c.title"></h2>
+      <div class="filters" id="trvFilters" role="tablist"></div>
+      <div class="cards" id="trvCards"></div>
+    </section>
+
+    <section class="section" id="years">
+      <p class="label mono">02 · <span data-i18n="trv.t.label"></span></p>
+      <h2 data-i18n="trv.t.title"></h2>
+      <ol class="timeline" id="trvTimeline"></ol>
+    </section>
+  </main>
+
+  <footer class="footer mono">
+    <span>© <span id="year"></span> Bahadır Han Gerez</span>
+  </footer>
+
+  <script src="js/data.js?v=101"></script>
+  <script src="js/app.js?v=101"></script>
+</body>
+</html>
