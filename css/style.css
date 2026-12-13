@@ -643,3 +643,7 @@ html, body { overflow-x: clip; }
   .rs-sticky { position: static; height: auto; grid-template-columns: 1fr; }
   .rs-svg .spray, .rs-svg .dust, .rs-svg .pulse, .rs-svg .spark, .rs-svg .on .needle-r { animation: none; }
 }
+
+/* ---------- Adım Adım sayfası ---------- */
+.steps-title { font: 800 clamp(2rem, 4.5vw, 3.2rem)/1.1 var(--f-head); margin: .2rem 0 .6rem; letter-spacing: -.01em; }
+.steps-intro { padding-bottom: 0; }

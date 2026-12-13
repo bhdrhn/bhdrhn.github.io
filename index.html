@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="css/style.css?v=85">
+  <link rel="stylesheet" href="css/style.css?v=90">
   <script>
     // theme before paint
     (function () {
@@ -32,15 +32,13 @@
     <nav class="nav" id="nav">
       <a href="#about" data-i18n="nav.about"></a>
       <a href="#now" data-i18n="nav.now"></a>
-      <a href="#ship" data-i18n="nav.ship"></a>
       <a href="#map" data-i18n="nav.map"></a>
       <a href="#projects" data-i18n="nav.projects"></a>
       <a href="#skills" data-i18n="nav.skills"></a>
       <a href="#logos" data-i18n="nav.logos"></a>
       <a href="#experience" data-i18n="nav.experience"></a>
-      <a href="#heater" data-i18n="nav.heater"></a>
       <a href="#contact" data-i18n="nav.contact"></a>
-      <a href="tbd.html" class="nav-page" data-i18n="nav.tbd"></a>
+      <a href="step-by-step.html" class="nav-page" data-i18n="nav.steps"></a>
     </nav>
     <div class="tools">
       <div class="lang" role="group" aria-label="Language / Dil">
@@ -103,42 +101,12 @@
     <section id="now" class="section">
       <p class="label mono">02 · <span data-i18n="now.label"></span></p>
       <div class="featured now" id="nowBox"></div>
-      <a class="now-more mono" href="#ship" data-i18n="now.more"></a>
-    </section>
-
-    <!-- DRILLSHIP SPS: 3D model (three.js, loaded on approach), steps follow the scroll -->
-    <section id="ship" class="section">
-      <p class="label mono">03 · <span data-i18n="ship.label"></span></p>
-      <h2 data-i18n="ship.title"></h2>
-      <p class="sub" data-i18n="ship.sub"></p>
-      <div class="ds" id="ds">
-        <div class="ds-sticky">
-          <figure class="ds-art">
-            <div class="ds-canvas" id="dsArt">
-              <div class="ds-bop" id="dsBop" aria-hidden="true">
-                <p class="ds-bop-h mono" data-i18n="ship.bop"></p>
-                <div class="ds-bop-art" id="dsBopArt"></div>
-                <p class="ds-bop-s" id="dsBopState"></p>
-              </div>
-              <p class="ds-chain mono" id="dsChain"></p>
-            </div>
-            <figcaption class="fh-note" data-i18n="ship.note"></figcaption>
-          </figure>
-          <div class="fh-text">
-            <p class="fh-count mono" id="dsCount"></p>
-            <h3 class="fh-title" id="dsTitle"></h3>
-            <p class="fh-desc" id="dsText"></p>
-            <p class="ds-nogl-note" data-i18n="ship.nogl"></p>
-            <ol class="fh-steps" id="dsSteps"></ol>
-            <div class="fh-bar" aria-hidden="true"><i id="dsBar"></i></div>
-          </div>
-        </div>
-      </div>
+      <a class="now-more mono" href="step-by-step.html#ship" data-i18n="now.more"></a>
     </section>
 
     <!-- MAP -->
     <section id="map" class="section">
-      <p class="label mono">04 · <span data-i18n="map.label"></span></p>
+      <p class="label mono">03 · <span data-i18n="map.label"></span></p>
       <h2 data-i18n="map.title"></h2>
       <p class="sub" data-i18n="map.sub"></p>
       <div class="map-wrap">
@@ -152,7 +120,7 @@
 
     <!-- PROJECTS -->
     <section id="projects" class="section">
-      <p class="label mono">05 · <span data-i18n="projects.label"></span></p>
+      <p class="label mono">04 · <span data-i18n="projects.label"></span></p>
       <h2 data-i18n="projects.title"></h2>
       <p class="sub" data-i18n="projects.sub"></p>
       <div class="filters" id="filters" role="tablist"></div>
@@ -161,7 +129,7 @@
 
     <!-- SKILLS -->
     <section id="skills" class="section">
-      <p class="label mono">06 · <span data-i18n="skills.label"></span></p>
+      <p class="label mono">05 · <span data-i18n="skills.label"></span></p>
       <h2 data-i18n="skills.title"></h2>
       <p class="sub" data-i18n="skills.sub"></p>
       <div class="skill-groups" id="skillGroups"></div>
@@ -169,42 +137,20 @@
 
     <!-- LOGOS: companies and project clients (scrolling strip) -->
     <section id="logos" class="logo-band" aria-labelledby="logosLabel">
-      <p class="label mono logo-label" id="logosLabel">07 · <span data-i18n="logos.label"></span></p>
+      <p class="label mono logo-label" id="logosLabel">06 · <span data-i18n="logos.label"></span></p>
       <div class="marquee"><div class="marquee-track" id="logoTrack"></div></div>
     </section>
 
     <!-- EXPERIENCE -->
     <section id="experience" class="section">
-      <p class="label mono">08 · <span data-i18n="experience.label"></span></p>
+      <p class="label mono">07 · <span data-i18n="experience.label"></span></p>
       <h2 data-i18n="experience.title"></h2>
       <ol class="timeline" id="timeline"></ol>
     </section>
 
-    <!-- FIRED HEATER ERECTION: isometric drawing, steps follow the scroll -->
-    <section id="heater" class="section">
-      <p class="label mono">09 · <span data-i18n="heater.label"></span></p>
-      <h2 data-i18n="heater.title"></h2>
-      <p class="sub" data-i18n="heater.sub"></p>
-      <div class="fh" id="fh">
-        <div class="fh-sticky">
-          <figure class="fh-art">
-            <div class="fh-canvas" id="fhArt"></div>
-            <figcaption class="fh-note" data-i18n="heater.note"></figcaption>
-          </figure>
-          <div class="fh-text">
-            <p class="fh-count mono" id="fhCount"></p>
-            <h3 class="fh-title" id="fhTitle"></h3>
-            <p class="fh-desc" id="fhText"></p>
-            <ol class="fh-steps" id="fhSteps"></ol>
-            <div class="fh-bar" aria-hidden="true"><i id="fhBar"></i></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- CONTACT -->
     <section id="contact" class="section">
-      <p class="label mono">10 · <span data-i18n="contact.label"></span></p>
+      <p class="label mono">08 · <span data-i18n="contact.label"></span></p>
       <div class="contact-box">
         <div>
           <h2 data-i18n="contact.title"></h2>
@@ -235,8 +181,7 @@
   </dialog>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script src="js/data.js?v=85"></script>
-  <script src="js/drillship.js?v=85"></script>
-  <script src="js/app.js?v=85"></script>
+  <script src="js/data.js?v=90"></script>
+    <script src="js/app.js?v=90"></script>
 </body>
 </html>

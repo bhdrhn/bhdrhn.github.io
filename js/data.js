@@ -24,8 +24,8 @@ const SITE = {
     tr: {
       "nav.about": "Hakkımda", "nav.now": "Şu an", "nav.map": "Harita", "nav.projects": "Projeler",
       "nav.skills": "Uzmanlık", "nav.experience": "Deneyim", "nav.contact": "İletişim",
-      "nav.ship": "SPS", "nav.logos": "Şirketler", "nav.heater": "Fired Heater", "nav.tbd": "TBD",
-      "tbd.label": "Yeni sayfa", "tbd.title": "Hazırlanıyor", "tbd.sub": "Bu sayfanın içeriği üzerinde çalışılıyor.", "tbd.back": "← Ana sayfaya dön",
+      "nav.ship": "SPS", "nav.logos": "Şirketler", "nav.heater": "Fired Heater", "nav.steps": "Adım Adım",
+      "steps.label": "Adım adım", "steps.title": "Sahada iş nasıl ilerler", "steps.sub": "İki örnek: bir sondaj gemisinin 5 yıllık bakımı (SPS) ve bir fired heater'ın montajı. Sayfayı kaydırdıkça adımlar ilerler.",
       "hero.eyebrow": "Makine Mühendisi · {{Offshore · Construction}}",
       "hero.hello": "Merhaba, ben",
       "hero.role": "Bakım Operasyonları Müdürü",
@@ -34,11 +34,11 @@ const SITE = {
       "tb.location": "KONUM", "tb.field": "SAHADA", "tb.focus": "UZMANLIK", "tb.focusVal": "Fired heaters · Reformers",
       "tb.since": "2008'den beri",
       "about.label": "Hakkımda", "about.title": "Sahada planlar, sahada teslim ederim.",
-      "now.label": "Şu an", "now.more": "5 yıllık SPS'i adım adım izle ↓", "now.title": "Bugünlerde ne yapıyorum?", "now.since": "Başlangıç",
+      "now.label": "Şu an", "now.more": "5 yıllık SPS'i adım adım izle →", "now.title": "Bugünlerde ne yapıyorum?", "now.since": "Başlangıç",
       "now.company": "Şirket", "now.role": "Görevim", "now.prev": "Önceki görevim", "now.place": "Yer", "now.focus": "Sorumluluklarım",
       "map.label": "Harita", "map.title": "Nerelerde çalıştım",
       "map.sub": "Noktanın büyüklüğü orada geçirdiğim süreyi gösterir. Ayrıntılar için bir noktaya ya da listedeki bir yere tıkla.",
-      "map.street": "Harita", "map.sat": "Uydu", "map.approx": "yaklaşık konum", "map.visit": "saha ziyareti",
+      "map.street": "Harita", "map.sat": "Uydu", "map.approx": "yaklaşık konum", "map.visit": "saha ziyareti", "map.fair": "fuar",
       "p.summary": "Deneyim özeti", "p.location": "Konum", "p.challenges": "Zorluklar ve çözümler", "p.gallery": "Fotoğraf ve medya",
       "p.challenge": "Zorluk", "p.solution": "Çözüm", "p.duration": "Süre",
       "dur.y": "yıl", "dur.ys": "yıl", "dur.m": "ay", "dur.ms": "ay",
@@ -68,8 +68,8 @@ const SITE = {
     en: {
       "nav.about": "About", "nav.now": "Now", "nav.map": "Map", "nav.projects": "Projects",
       "nav.skills": "Expertise", "nav.experience": "Experience", "nav.contact": "Contact",
-      "nav.ship": "SPS", "nav.logos": "Companies", "nav.heater": "Fired Heater", "nav.tbd": "TBD",
-      "tbd.label": "New page", "tbd.title": "In progress", "tbd.sub": "The content of this page is being worked on.", "tbd.back": "← Back to the main page",
+      "nav.ship": "SPS", "nav.logos": "Companies", "nav.heater": "Fired Heater", "nav.steps": "Step by Step",
+      "steps.label": "Step by step", "steps.title": "How the work moves on site", "steps.sub": "Two examples: a drillship's five-year special periodic survey (SPS) and the erection of a fired heater. Scroll and the steps move on.",
       "hero.eyebrow": "Mechanical Engineer · Offshore · Construction",
       "hero.hello": "Hi, I'm",
       "hero.role": "Maintenance Operations Manager",
@@ -78,11 +78,11 @@ const SITE = {
       "tb.location": "LOCATION", "tb.field": "ON SITE", "tb.focus": "FOCUS", "tb.focusVal": "Fired heaters · Reformers",
       "tb.since": "since 2008",
       "about.label": "About", "about.title": "I plan on site and deliver on site.",
-      "now.label": "Now", "now.more": "Follow a five-year SPS step by step ↓", "now.title": "What I am working on", "now.since": "Since",
+      "now.label": "Now", "now.more": "Follow a five-year SPS step by step →", "now.title": "What I am working on", "now.since": "Since",
       "now.company": "Company", "now.role": "My role", "now.prev": "Previous role", "now.place": "Location", "now.focus": "What I am responsible for",
       "map.label": "Map", "map.title": "Where I have worked",
       "map.sub": "The size of each point shows how long I was there. Click a point or a place in the list for details.",
-      "map.street": "Map", "map.sat": "Satellite", "map.approx": "approximate location", "map.visit": "site visit",
+      "map.street": "Map", "map.sat": "Satellite", "map.approx": "approximate location", "map.visit": "site visit", "map.fair": "trade fair",
       "p.summary": "Experience summary", "p.location": "Location", "p.challenges": "Challenges and solutions", "p.gallery": "Photos and media",
       "p.challenge": "Challenge", "p.solution": "Solution", "p.duration": "Duration",
       "dur.y": "yr", "dur.ys": "yrs", "dur.m": "mo", "dur.ms": "mo",
@@ -166,6 +166,7 @@ const SITE = {
   // Yeni bir yer eklemek için listeye bir satır ekle.
   sites: [
     { name: { tr: "Türkiye", en: "Türkiye" }, cc: "TR", lat: 40.2, lon: 29.1, hub: true },
+    { name: { tr: "Aberdeen", en: "Aberdeen" }, cc: "GB", lat: 57.1, lon: -2.1 },
     { name: { tr: "Misurata", en: "Misurata" }, cc: "LY", lat: 32.4, lon: 15.1 },
     { name: { tr: "Hartum", en: "Khartoum" }, cc: "SD", lat: 15.6, lon: 32.5 },
     { name: { tr: "Dubai", en: "Dubai" }, cc: "AE", lat: 25.2, lon: 55.3 },
@@ -192,8 +193,13 @@ const SITE = {
     {
       id: "mod", cat: "offshore", years: { tr: "2025 – Günümüz", en: "2025 – Present" }, cc: "TR",
       start: "2025-04", end: null,                      // devam ediyor
-      loc: { lat: 41.589964, lon: 32.085420, approx: false,   // 41°35'23.87"N 32°05'07.51"E
-             label: { tr: "Mod Offshore, Filyos", en: "Mod Offshore, Filyos" } },
+      locs: [
+        { lat: 41.589964, lon: 32.085420, approx: false,   // 41°35'23.87"N 32°05'07.51"E
+          label: { tr: "Mod Offshore, Filyos", en: "Mod Offshore, Filyos" } },
+        // fair: true → fuar; date: yıl-ay (haritada "fuar · 09.2025" yazar)
+        { lat: 57.146372, lon: -2.099322, visit: true, fair: true, date: "2025-09",   // 57°08'46.94"N 2°05'57.56"W
+          label: { tr: "Offshore Europe, Aberdeen", en: "Offshore Europe, Aberdeen" } }
+      ],
       name: { tr: "Sondaj Gemisi Bakım ve Riser Projeleri", en: "Drillship Maintenance and Riser Projects" },
       place: { tr: "Filyos, Çaycuma, Zonguldak, Türkiye", en: "Filyos, Çaycuma, Zonguldak, Türkiye" },
       employer: "Mod Offshore",
@@ -205,13 +211,15 @@ const SITE = {
           "Sondaj gemileri için bakım, riser bakımı / yeniden sertifikalandırma ve reaktivasyon projeleri",
           "Nisan 2025 – Haziran 2026 Proje Müdürü; Haziran 2026'dan beri tüm bakım projelerini tek portföy olarak yöneten Bakım Operasyonları Müdürü",
           "Öncelik, kaynak, bütçe, risk ve program takibi; aylık hakedişler, teklifler ve sözleşmeler",
-          "Ekip kurulumu, QA/QC organizasyonu ve riser bütünlüğü için dijitalleşme çalışmaları"
+          "Ekip kurulumu, QA/QC organizasyonu ve riser bütünlüğü için dijitalleşme çalışmaları",
+          "Eylül 2025: Aberdeen'de Offshore Europe fuarına katılım"
         ],
         en: [
           "Maintenance, riser maintenance / recertification and reactivation projects for drillships",
           "Project Manager April 2025 – June 2026; since June 2026 Maintenance Operations Manager running all maintenance projects as one portfolio",
           "Priorities, resources, budget, risk and schedule; monthly progress payments, quotations and contracts",
-          "Team building, QA/QC organization and digitalization work for riser integrity"
+          "Team building, QA/QC organization and digitalization work for riser integrity",
+          "September 2025: attended Offshore Europe in Aberdeen"
         ]
       }
     },
@@ -500,7 +508,8 @@ const SITE = {
       place: { tr: "BAE, Sudan, Endonezya, Rusya", en: "UAE, Sudan, Indonesia, Russia" },
       client: "Astarta FZC · Royal Mills · Mayora Group", epc: "Alapala Group",
       employer: "Alapala Group",                 // o dönemde çalıştığım şirket (kartta görevin önünde)
-      role: { tr: "Construction & Commissioning Superintendent", en: "Construction & Commissioning Superintendent" },
+      // Endonezya ve Sudan'a proje müdürü olarak gitti; diğer sahalarda superintendent
+      role: { tr: "Proje Müdürü (Endonezya, Sudan) · Construction & Commissioning Superintendent", en: "Project Manager (Indonesia, Sudan) · Construction & Commissioning Superintendent" },
       tags: ["mechanical", "commissioning", "e2e", "initiation", "client", "team", "bizdev", "planning", "progmeas", "cost", "procedures"],
       scope: {
         tr: [
@@ -900,36 +909,107 @@ const SITE = {
       notes: { tr: ["Gemlik Gübre üre tesisi"], en: ["Gemlik Gübre urea plant"] }
     },
     {
-      company: "Técnicas Reunidas", start: "2015", end: "2022",
-      role: { tr: "Construction Supervisor → Mechanical Superintendent", en: "Construction Supervisor → Mechanical Superintendent" },
-      place: { tr: "Türkiye, Kuveyt, Hindistan, Umman", en: "Türkiye, Kuwait, India, Oman" },
+      company: "Técnicas Reunidas", start: "2020", end: "2022",
+      role: { tr: "Construction Mechanical Superintendent (Heaters & Reformers)", en: "Construction Mechanical Superintendent (Heaters & Reformers)" },
+      place: { tr: "Duqm Rafinerisi, Umman", en: "Duqm Refinery, Oman" },
       notes: {
         tr: [
-               "2020 – 2022 · Duqm Rafinerisi, Umman – Construction Mechanical Superintendent (Heaters & Reformers): fired heater ve reformerlerin API 560'a göre montajı; 6 FD ve 8 ID fan (API 686); HSES ve iş izni; devreye alma için sistem sistem teslim",
-               "2018 – 2020 · BPCL Kochi, Hindistan – Heaters Construction Superintendent: CCR, Hot Oil ve NHT heater'ları; kaldırma planları, malzeme takibi ve PCS ile aylık hakediş kontrolü",
-               "2017 – 2018 · Al-Zour Rafinerisi, Kuveyt – Heaters Construction Supervisor: 5 ünitede 19 fired heater ve 11 APH sistemi (API 560); radyant serpantin montajı ve hizalanması; 8 FD / ID fan",
-               "2015 – 2017 · STAR Rafinerisi, Aliağa – Steel Structure Supervisor: ham petrol, vakum, coker ve kok depolama ünitelerinde 18.000 ton çelik montajı; punch list'in işverenle kapatılması"],
+               "Fired heater ve reformerlerin API 560'a göre montajı",
+               "6 forced draft ve 8 induced draft fanın API 686'ya göre montajı ve kontrolü",
+               "Taşeronların HSES planı ve iş izni sistemine uyumu; method statement, risk değerlendirmesi ve JSA onayı",
+               "Tie-in programı; devreye alma için sistem sistem, alan alan teslim"],
         en: [
-               "2020 – 2022 · Duqm Refinery, Oman – Construction Mechanical Superintendent (Heaters & Reformers): fired heaters and reformers to API 560; 6 FD and 8 ID fans (API 686); HSES and permit to work; system-by-system handover for commissioning",
-               "2018 – 2020 · BPCL Kochi, India – Heaters Construction Superintendent: CCR, Hot Oil and NHT heaters; lifting plans, material tracking and monthly progress payment control with the PCS",
-               "2017 – 2018 · Al-Zour Refinery, Kuwait – Heaters Construction Supervisor: 19 fired heaters and 11 APH systems in five units (API 560); radiant coil installation and alignment; 8 FD / ID fans",
-               "2015 – 2017 · STAR Refinery, Aliağa – Steel Structure Supervisor: 18,000 t of steel in the crude, vacuum, coker and coke storage units; closed the punch list with the client"]
+               "Fired heaters and reformers erected to API 560",
+               "Installed and inspected 6 forced draft and 8 induced draft fans to API 686",
+               "Contractors' compliance with the HSES plan and permit to work; agreed method statements, risk assessments and JSAs",
+               "Tie-in schedule; system-by-system, area-by-area handover for commissioning"]
+      }
+    },
+    {
+      company: "Técnicas Reunidas", start: "2018", end: "2020",
+      role: { tr: "Heaters Construction Superintendent", en: "Heaters Construction Superintendent" },
+      place: { tr: "BPCL Kochi Rafinerisi, Hindistan", en: "BPCL Kochi Refinery, India" },
+      notes: {
+        tr: [
+               "CCR heater, Hot Oil Heater (HOH) ve NHT heater'ın API 560'a göre montajı",
+               "Kaldırma planları; malzeme takibi ve sahaya zamanında gelmesi",
+               "İşveren ve taşeronla günlük ve haftalık toplantılar; PCS ile aylık hakediş kontrolü"],
+        en: [
+               "CCR heater, Hot Oil Heater (HOH) and NHT heater erected to API 560",
+               "Lifting plans; material tracking and on-time delivery to site",
+               "Daily and weekly meetings with client and subcontractor; monthly progress payment control with the PCS"]
+      }
+    },
+    {
+      company: "Técnicas Reunidas", start: "2017", end: "2018",
+      role: { tr: "Heaters Construction Supervisor", en: "Heaters Construction Supervisor" },
+      place: { tr: "Al-Zour Rafinerisi, Kuveyt", en: "Al-Zour Refinery, Kuwait" },
+      notes: {
+        tr: [
+               "5 ünitede 19 fired heater ve 11 APH sisteminin API 560'a göre montajı",
+               "Radyant serpantinlerin montajı ve hizalanması; radyant platform ve merdivenler",
+               "4 forced draft ve 4 induced draft fanın API 686'ya göre montajı"],
+        en: [
+               "19 fired heaters and 11 APH systems in five units erected to API 560",
+               "Radiant coil installation and alignment; radiant platforms and stairs",
+               "Installed 4 forced draft and 4 induced draft fans to API 686"]
+      }
+    },
+    {
+      company: "Técnicas Reunidas", start: "2015", end: "2017",
+      role: { tr: "Steel Structure Supervisor", en: "Steel Structure Supervisor" },
+      place: { tr: "STAR Rafinerisi, Aliağa, İzmir", en: "STAR Refinery, Aliağa, İzmir" },
+      notes: {
+        tr: [
+               "Ham petrol, vakum, coker ve kok depolama ünitelerinde 18.000 ton çelik montajı (coke drum yapısı ve derrick'ler dahil)",
+               "Diğer disiplinlerle koordinasyon; saha talimatları ve red-mark çizimler",
+               "Kalite kontrol takibi ve punch list'in işverenle kapatılması"],
+        en: [
+               "18,000 t of steel in the crude, vacuum, coker and coke storage units, including the coke drum structure and derricks",
+               "Coordination with the other disciplines; site instructions and red-marked drawings",
+               "Followed QC inspections and closed the punch list with the client"]
+      }
+    },
+    {
+      company: "Alapala Group", start: "2014", end: "2015",
+      role: { tr: "Proje Müdürü", en: "Project Manager" },
+      place: { tr: "Cilegon, Java, Endonezya", en: "Cilegon, Java, Indonesia" },
+      notes: {
+        tr: [
+               "Mayora Group için günde 500 ton kapasiteli anahtar teslim un fabrikası",
+               "Montaj ve devreye almanın yönetimi; kaynak planlaması",
+               "Haftalık ilerleme, bütçe ve kazanılmış değer raporlaması; müşteri ve şirket yönetimiyle iletişim"],
+        en: [
+               "500 t/day turn-key flour mill for Mayora Group",
+               "Managed construction and commissioning; resource planning",
+               "Weekly reporting of progress, budget and earned value; communication with the client and company directors"]
+      }
+    },
+    {
+      company: "Alapala Group", start: "2014", end: "2014",
+      role: { tr: "Proje Müdürü", en: "Project Manager" },
+      place: { tr: "Hartum, Sudan", en: "Khartoum, Sudan" },
+      notes: {
+        tr: [
+               "Royal Mills için günde 600 ton kapasiteli un fabrikası ve 4 × 5.000 tonluk hububat siloları, anahtar teslim",
+               "Montaj ve devreye almanın yönetimi; saha ekibinin kurulması"],
+        en: [
+               "600 t/day flour mill and 4 × 5,000 t grain silos for Royal Mills, turn-key",
+               "Managed construction and commissioning; set up the site team"]
       }
     },
     {
       company: "Alapala Group", start: "2014", end: "2015",
       role: { tr: "Construction & Commissioning Superintendent", en: "Construction & Commissioning Superintendent" },
-      place: { tr: "BAE, Sudan, Endonezya, Rusya", en: "UAE, Sudan, Indonesia, Russia" },
+      place: { tr: "BAE, Rusya", en: "UAE, Russia" },
       notes: {
         tr: [
-               "Günde 600 ton kapasiteli un fabrikası ve 4 × 5.000 tonluk hububat siloları, Royal Mills, Hartum (Sudan)",
-               "Günde 500 ton kapasiteli un fabrikası, Mayora Group, Java (Endonezya); Astarta un fabrikası, Dubai (BAE)",
-               "Haftalık ilerleme, bütçe ve kazanılmış değer raporlaması; kaynak planlaması ve ekip kurma",
+               "Astarta un fabrikası, Dubai (BAE)",
+               "Çelyabinsk (Rusya) projesi",
                "İran, Peru, BAE, Nijerya, Sudan, Rusya ve Endonezya'da satış teknik servisi"],
         en: [
-               "600 t/day flour mill and 4 × 5,000 t grain silos, Royal Mills, Khartoum (Sudan)",
-               "500 t/day flour mill, Mayora Group, Java (Indonesia); Astarta flour mill, Dubai (UAE)",
-               "Weekly reporting of progress, budget and earned value; resource planning and team building",
+               "Astarta flour mill, Dubai (UAE)",
+               "Chelyabinsk project (Russia)",
                "Technical sales support in Iran, Peru, the UAE, Nigeria, Sudan, Russia and Indonesia"]
       }
     },

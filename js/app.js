@@ -34,6 +34,7 @@
     $$('[data-i18n]').forEach((el) => { el.innerHTML = rich(ui(el.dataset.i18n)); });
     $$('.lang button').forEach((b) => b.classList.toggle('on', b.dataset.lang === lang));
     const cv = $('#cvBtn');
+    if (!cv) return;
     cv.href = S.profile.cv[lang];
     // PDF henüz yoksa "CV indir" düğmesini gizle
     fetch(cv.href, { method: 'HEAD' }).then((r) => { cv.hidden = !r.ok; }).catch(() => { cv.hidden = true; });
@@ -74,6 +75,8 @@
   // Bir projenin sahaları: locs (birden çok) ya da loc (tek). Her saha kendi tarihini taşır, yoksa projeninkini alır.
   const locsOf = (p) => (p.locs || (p.loc ? [p.loc] : [])).map((l, i) => ({ ...l, i, p, start: l.visit ? null : l.start || p.start, end: l.visit ? null : l.start ? l.end : p.end }));
   const locLabel = (l) => t(l.label || l.p.place);
+  // Tarihsiz saha ziyareti ya da fuar (fair: true, date: yıl-ay)
+  const visitTxt = (l) => (l.fair ? ui('map.fair') + (l.date ? ' · ' + fmtYM(l.date) : '') : ui('map.visit'));
 
   /* ---------- map tiles (Leaflet) ---------- */
   const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
@@ -97,7 +100,7 @@
   function renderMapSection() {
     const cur = S.current && S.current.loc ? [{ ...S.current.loc, i: 0, p: { id: 'now', place: S.current.place }, end: null }] : [];
     // yeniden eskiye: önce bitiş (devam eden en üstte), sonra başlangıç; tarihsiz ziyaretler projenin tarihlerini alır
-    const endK = (l) => (l.end ? ymIndex(l.end) : l.visit ? ymIndex(l.p.end || nowYM()) : ymIndex(nowYM()) + 1);
+    const endK = (l) => (l.end ? ymIndex(l.end) : l.visit ? ymIndex(l.date || l.p.end || nowYM()) : ymIndex(nowYM()) + 1);
     const startK = (l) => ymIndex(l.start || l.p.start || nowYM());
     const list = S.projects.flatMap(locsOf).concat(cur).filter((l) => l.start || l.visit).sort((a, b) => endK(b) - endK(a) || startK(b) - startK(a));
     if (!list.length || !window.L) { $('#map').hidden = true; return; }
@@ -105,7 +108,7 @@
     $('#locList').innerHTML = list.map((l) => `
       <button type="button" class="loc" data-zoom="${l.lat},${l.lon}"${l.approx ? ' data-approx' : ''} aria-pressed="false">
         <span class="loc-name">${esc(locLabel(l))}</span>
-        <span class="loc-meta mono">${l.visit ? ui('map.visit') : `${period(l)} · <b>${fmtDur(months(l))}</b>`}</span>
+        <span class="loc-meta mono">${l.visit ? visitTxt(l) : `${period(l)} · <b>${fmtDur(months(l))}</b>`}</span>
         <span class="loc-bar"><i style="width:${Math.max(8, months(l) / max * 100)}%"></i></span>
       </button>`).join('');
     if (!bigMap) {
@@ -132,7 +135,7 @@
         if (near && fitAll) fitAll(true); else bigMap.flyTo([l.lat, l.lon], z, { duration: 1.2 });
       };
       const mk = L.circleMarker([l.lat, l.lon], { radius: r, color: c, weight: 2, fillColor: c, fillOpacity: .3 })
-        .bindTooltip(`<b>${esc(locLabel(l))}</b><br>${m ? fmtDur(m) : ui('map.visit')}${g.length > 1 ? ` · ${g.length}×` : ''}`, { permanent: true, direction: left ? 'left' : 'right', offset: [left ? -r : r, 0], className: 'map-tip' })
+        .bindTooltip(`<b>${esc(locLabel(l))}</b><br>${m ? fmtDur(m) : visitTxt(l)}${g.length > 1 ? ` · ${g.length}×` : ''}`, { permanent: true, direction: left ? 'left' : 'right', offset: [left ? -r : r, 0], className: 'map-tip' })
         .on('click', go).addTo(bigLayer);
       const tipEl = mk.getTooltip().getElement();
       if (tipEl) { tipEl.style.pointerEvents = 'auto'; tipEl.style.cursor = 'pointer'; L.DomEvent.on(tipEl, 'click', (e) => { L.DomEvent.stop(e); go(); }); }
@@ -157,14 +160,14 @@
   /* ---------- world map (hero background) ---------- */
   function renderWorld() {
     const svg = $('#worldArt'); if (!svg || !S.sites) return;
-    const L0 = 8, L1 = 112, T0 = 60, T1 = -12, k = 10;            // lon / lat range, px per degree
+    const L0 = -10, L1 = 112, T0 = 62, T1 = -12, k = 10;            // lon / lat range, px per degree
     const W = (L1 - L0) * k, H = (T0 - T1) * k;
     const X = (lon) => (lon - L0) * k, Y = (lat) => (T0 - lat) * k;
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     let g = '';
-    for (let lon = 10; lon <= 110; lon += 10) g += `<path class="gr${lon % 30 ? '' : ' gr-m'}" d="M${X(lon)} 0V${H}"/>`;
+    for (let lon = -10; lon <= 110; lon += 10) g += `<path class="gr${lon % 30 ? '' : ' gr-m'}" d="M${X(lon)} 0V${H}"/>`;
     for (let lat = -10; lat <= 60; lat += 10) g += `<path class="gr${lat ? '' : ' gr-eq'}" d="M0 ${Y(lat)}H${W}"/>`;
-    for (let lon = 30; lon <= 110; lon += 30) g += `<text class="gl" x="${X(lon) + 6}" y="${H - 8}">${lon}°E</text>`;
+    for (let lon = 0; lon <= 110; lon += 30) g += `<text class="gl" x="${X(lon) + 6}" y="${H - 8}">${lon ? lon + '°E' : '0°'}</text>`;
     for (let lat = 0; lat <= 60; lat += 20) g += `<text class="gl" x="6" y="${Y(lat) - 6}">${lat ? lat + '°N' : '0°'}</text>`;
     const hub = S.sites.find((p) => p.hub) || S.sites[0];
     const hx = X(hub.lon), hy = Y(hub.lat);
@@ -287,7 +290,7 @@
           <div class="p-map" id="pMap"></div>
           <div class="map-toggle mono"><button type="button" data-base="street">${ui('map.street')}</button><button type="button" data-base="sat">${ui('map.sat')}</button></div>
         </div>
-        ${pl.map((l) => `<p class="p-note mono">${pl.length > 1 ? `<button type="button" class="p-goto" data-goto="${l.i}">${esc(locLabel(l))}</button>` : esc(locLabel(l))} · ${dms(l.lat, 'N', 'S')} ${dms(l.lon, 'E', 'W')}${pl.length > 1 ? (l.visit ? ` · ${ui('map.visit')}` : l.start ? ` · ${period(l)} · ${fmtDur(months(l))}` : '') : ''}${l.approx ? ` · <span class="badge">${ui('map.approx')}</span>` : ''}</p>`).join('')}
+        ${pl.map((l) => `<p class="p-note mono">${pl.length > 1 ? `<button type="button" class="p-goto" data-goto="${l.i}">${esc(locLabel(l))}</button>` : esc(locLabel(l))} · ${dms(l.lat, 'N', 'S')} ${dms(l.lon, 'E', 'W')}${pl.length > 1 ? (l.visit ? ` · ${visitTxt(l)}` : l.start ? ` · ${period(l)} · ${fmtDur(months(l))}` : '') : ''}${l.approx ? ` · <span class="badge">${ui('map.approx')}</span>` : ''}</p>`).join('')}
       </section>`;
     if (p.challenges) html += `
       <section class="p-sec">${head('p.challenges')}
@@ -936,9 +939,13 @@
   }
 
   /* ---------- render all ---------- */
+  // Her bölüm yalnız sayfada varsa çizilir: ana sayfa ve "Adım Adım" sayfası aynı betiği kullanır.
+  const PARTS = [[renderHero, '.hero'], [renderWorld, '#worldArt'], [renderAbout, '#about'], [renderNow, '#now'], [renderMapSection, '#map'],
+    [renderFilters, '#projects'], [renderCards, '#projects'], [renderSkills, '#skills'], [renderShip, '#ship'], [renderRiser, '#riser'],
+    [renderHeater, '#heater'], [renderLogos, '#logos'], [renderTimeline, '#timeline'], [renderContact, '#contact']];
   function render() {
-    applyStatic(); renderHero(); renderWorld(); renderAbout(); renderNow(); renderMapSection();
-    renderFilters(); renderCards(); renderSkills(); renderShip(); renderRiser(); renderHeater(); renderLogos(); renderTimeline(); renderContact();
+    applyStatic();
+    PARTS.forEach(([fn, sel]) => { if ($(sel)) fn(); });
     observeReveal();
   }
 
@@ -1027,16 +1034,16 @@
     if (op) { openProject(op.dataset.open); return; }
     if (e.target.closest('#nav a')) document.body.classList.remove('menu-open');
   });
-  $('#modalClose').addEventListener('click', () => $('#modal').close());
-  $('#modal').addEventListener('close', closeProjectMap);
-  $('#lbClose').addEventListener('click', () => $('#lightbox').close());
-  $('#lightbox').addEventListener('click', (e) => { if (e.target.id === 'lightbox') e.target.close(); });
+  $('#modalClose')?.addEventListener('click', () => $('#modal').close());
+  $('#modal')?.addEventListener('close', closeProjectMap);
+  $('#lbClose')?.addEventListener('click', () => $('#lightbox').close());
+  $('#lightbox')?.addEventListener('click', (e) => { if (e.target.id === 'lightbox') e.target.close(); });
   document.addEventListener('keydown', (e) => {
-    if (!$('#lightbox').open) return;
+    if (!$('#lightbox')?.open) return;
     if (e.key === 'ArrowRight') lbShow(lbAt + 1);
     if (e.key === 'ArrowLeft') lbShow(lbAt - 1);
   });
-  $('#modal').addEventListener('click', (e) => { if (e.target.id === 'modal') e.target.close(); });
+  $('#modal')?.addEventListener('click', (e) => { if (e.target.id === 'modal') e.target.close(); });
   $('#themeBtn').addEventListener('click', () => {
     const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next); localStorage.setItem('theme', next);
@@ -1047,6 +1054,6 @@
   window.addEventListener('scroll', () => document.body.classList.toggle('scrolled', scrollY > 10), { passive: true });
 
   $('#year').textContent = new Date().getFullYear();
-  setupPhoto();
+  if ($('#photo')) setupPhoto();
   render();
 })();
