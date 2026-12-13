@@ -91,7 +91,7 @@
   const accent = () => getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
   const tiles = (kind) => L.layerGroup(TILE[kind][0].map((u, i) => L.tileLayer(u, { attribution: i ? '' : TILE[kind][1], maxNativeZoom: TILE[kind][2], maxZoom: 19 })));
 
-  let fitAll = () => {}, bigMap, bigBase, bigKind = 'map', bigAuto = true, bigLayer, pMap, pBase, pLocs = [], pKind = 'sat';
+  let fitAll = () => {}, bigMap, bigBase, bigKind = 'sat', bigAuto = false, bigLayer, pMap, pBase, pLocs = [], pKind = 'sat';
   // Ana harita: sahaya yakınlaşınca uydu, uzaklaşınca sade harita. Kullanıcı düğmeyle seçerse onun seçimi kalır.
   function setBigKind(k) {
     if (!bigMap || k === bigKind) return;
@@ -264,8 +264,37 @@
         <span class="card-title">${esc(t(p.name))}</span>
         <span class="card-place">${ICONS.pin}${esc(t(p.place))}</span>
         <span class="card-role">${p.employer ? `<b class="card-emp">${esc(t(p.employer))}</b> · ` : ''}${esc(t(p.role))}</span>
+        ${p.cases && p.cases.length ? `<span class="card-cases mono">${p.cases.length} ${ui(p.cases.length > 1 ? 'p.cases' : 'p.case')}</span>` : ''}
       </button>`).join('');
     observeReveal();
+  }
+
+  /* ---------- vaka kartı: zorluk / kriz yönetimi ---------- */
+  // c: { year, title, result, situation, action, outcome, lesson, visual }
+  // visual: { type: 'facts', items: [{ n, l }] } | { type: 'timeline', steps: [{ tr, en }] } | { type: 'image', src, caption }
+  function caseVisual(v) {
+    if (!v) return '';
+    if (v.type === 'facts') return `<div class="cv-facts">${v.items.map((f) => `<div><span class="num">${esc(t(f.n))}</span><span>${esc(t(f.l))}</span></div>`).join('')}</div>`;
+    if (v.type === 'timeline') return `<ol class="cv-time">${v.steps.map((s) => `<li>${esc(t(s))}</li>`).join('')}</ol>`;
+    if (v.type === 'image') return `<figure class="cv-img"><a href="${esc(v.src)}" data-lbi-src="${esc(v.src)}"><img src="${esc(v.thumb || v.src)}" width="800" height="600" alt="${esc(t(v.caption) || '')}" loading="lazy"></a>${v.caption ? `<figcaption>${esc(t(v.caption))}</figcaption>` : ''}</figure>`;
+    return '';
+  }
+  function casePhotos(c, imgs) {
+    if (!c.media || !c.media.length) return '';
+    const fig = (md, cls) => `<a class="${cls}" href="${esc(md.src)}" data-lbi="${imgs.indexOf(md)}"><img src="${esc(md.thumb || md.src)}" width="640" height="480" alt="${esc(t(md.caption) || '')}" loading="lazy"></a>`;
+    const [first, ...rest] = c.media;
+    return `<div class="cv-photos">${fig(first, 'cv-main')}${first.caption ? `<p class="cv-cap">${esc(t(first.caption))}</p>` : ''}${rest.length ? `<div class="cv-thumbs">${rest.map((md) => fig(md, 'cv-th')).join('')}</div>` : ''}</div>`;
+  }
+  function caseCard(c, open, imgs) {
+    const vis = casePhotos(c, imgs) + caseVisual(c.visual);
+    const part = (k, v) => (v ? `<p class="cs-p"><span class="ch-k mono">${ui(k)}</span>${esc(t(v))}</p>` : '');
+    return `<details class="case"${open ? ' open' : ''}>
+      <summary><span class="cs-year mono">${esc(c.year || '')}</span><span class="cs-title">${esc(t(c.title))}</span>${c.result ? `<span class="cs-res mono">${esc(t(c.result))}</span>` : ''}</summary>
+      <div class="cs-body${vis ? '' : ' no-vis'}">
+        <div>${part('case.situation', c.situation)}${part('case.action', c.action)}${part('case.outcome', c.outcome)}${c.lesson ? `<p class="cs-lesson">${esc(t(c.lesson))}</p>` : ''}</div>
+        ${vis ? `<div class="cs-vis">${vis}</div>` : ''}
+      </div>
+    </details>`;
   }
 
   function openProject(id) {
@@ -275,6 +304,8 @@
     const chs = (raw.challenges || []).filter((c) => !/^lorem ipsum/i.test(t(c.challenge)));
     const mds = (raw.media || []).filter((m) => !m.sample);
     const p = { ...raw, challenges: chs.length ? chs : undefined, media: mds.length ? mds : undefined };
+    const caseImgs = (p.cases || []).flatMap((c) => c.media || []);
+    const imgs = caseImgs.concat((p.media || []).filter(isImg));
     const row = (k, v) => (v ? `<div><dt>${ui(k)}</dt><dd>${esc(t(v))}</dd></div>` : '');
     const draft = `<p><span class="badge">${ui('draft')}</span></p>`;
     let n = 0; const head = (k) => `<h4 class="p-h"><span class="mono">${String(++n).padStart(2, '0')}</span>${ui(k)}</h4>`;
@@ -299,7 +330,11 @@
         </div>
         ${pl.map((l) => `<p class="p-note mono">${pl.length > 1 ? `<button type="button" class="p-goto" data-goto="${l.i}">${esc(locLabel(l))}</button>` : esc(locLabel(l))} · ${dms(l.lat, 'N', 'S')} ${dms(l.lon, 'E', 'W')}${pl.length > 1 ? (l.visit ? ` · ${visitTxt(l)}` : l.start ? ` · ${period(l)} · ${fmtDur(months(l))}` : '') : ''}${l.approx ? ` · <span class="badge">${ui('map.approx')}</span>` : ''}</p>`).join('')}
       </section>`;
-    if (p.challenges) html += `
+    if (p.cases && p.cases.length) html += `
+      <section class="p-sec">${head('p.challenges')}
+        ${p.cases.map((c, i) => caseCard(c, i === 0, imgs)).join('')}
+      </section>`;
+    else if (p.challenges) html += `
       <section class="p-sec">${head('p.challenges')}
         ${p.challenges.length ? p.challenges.map((c) => `
           <div class="ch">
@@ -313,10 +348,11 @@
           const cap = md.caption ? `<figcaption>${esc(t(md.caption))}</figcaption>` : '';
           if (md.type === 'youtube') return `<figure class="wide"><iframe src="https://www.youtube-nocookie.com/embed/${esc(md.id)}" title="${esc(t(md.caption) || 'video')}" loading="lazy" allowfullscreen></iframe>${cap}</figure>`;
           if (md.type === 'video') return `<figure class="wide"><video src="${esc(md.src)}" controls preload="metadata"></video>${cap}</figure>`;
-          return `<figure><a href="${esc(md.src)}" data-lbi="${p.media.slice(0, i).filter(isImg).length}"><img src="${esc(md.thumb || md.src)}" width="800" height="600" alt="${esc(t(md.caption) || '')}" loading="lazy"></a>${cap}</figure>`;
+          const no = caseImgs.length + p.media.slice(0, i).filter(isImg).length;
+          return `<figure><a href="${esc(md.src)}" data-lbi="${no}"><span class="g-num mono">${String(no + 1).padStart(2, '0')}</span><img src="${esc(md.thumb || md.src)}" width="800" height="600" alt="${esc(t(md.caption) || '')}" loading="lazy"></a>${cap}</figure>`;
         }).join('')}</div>` : draft}
       </section>`;
-    $('#modalBody').innerHTML = html; lbList = (p.media || []).filter(isImg);
+    $('#modalBody').innerHTML = html; lbList = imgs;
     const dlg = $('#modal'); dlg.classList.toggle('wide', !!(pl.length || p.challenges || p.media));
     dlg.showModal(); dlg.scrollTop = 0;
     if (pl.length && window.L) {
@@ -343,7 +379,7 @@
   function lbShow(i) {
     lbAt = (i + lbList.length) % lbList.length; const md = lbList[lbAt];
     $('#lbImg').src = md.src; $('#lbImg').alt = t(md.caption) || '';
-    $('#lbCap').textContent = t(md.caption) || ''; $('#lbNum').textContent = `${lbAt + 1} / ${lbList.length}`;
+    $('#lbCap').textContent = t(md.caption) || ''; $('#lbNum').textContent = `${String(lbAt + 1).padStart(2, '0')} / ${String(lbList.length).padStart(2, '0')}`;
     const d = $('#lightbox'); if (!d.open) d.showModal();
   }
 
