@@ -539,6 +539,26 @@ const SITE = {
       start: "2012-06", end: "2014-02",                 // yıl-ay (CV v14.8.1)
       loc: { lat: 40.759594, lon: 29.762, approx: false,   // 40°45'34.54"N 29°45'43.20"E
              label: { tr: "Tüpraş İzmit Rafinerisi", en: "Tüpraş İzmit Refinery" } },
+      // Fotoğraflar: Site_Medya/10_tupras-rup (PDF çizimler bilerek yok)
+      media: [
+        { type: "image", src: "assets/projects/rup/01.jpg", thumb: "assets/projects/rup/01_t.jpg", caption: { tr: "Şantiyenin yukarıdan görünümü", en: "The site from above" } },
+        { type: "image", src: "assets/projects/rup/02.jpg", thumb: "assets/projects/rup/02_t.jpg", caption: { tr: "Şantiye ve İzmit Körfezi", en: "The site and the Gulf of İzmit" } },
+        { type: "image", src: "assets/projects/rup/03.jpg", thumb: "assets/projects/rup/03_t.jpg", caption: { tr: "Baca montajı, iskele ile", en: "Stack erection with scaffolding" } },
+        { type: "image", src: "assets/projects/rup/04.jpg", thumb: "assets/projects/rup/04_t.jpg", caption: { tr: "Ağır kaldırma vinçleri ve heater yapısı", en: "Heavy-lift cranes and the heater structure" } },
+        { type: "image", src: "assets/projects/rup/05.jpg", thumb: "assets/projects/rup/05_t.jpg", caption: { tr: "Pipe rack ve çelik yapılar", en: "Pipe racks and steel structures" } },
+        { type: "image", src: "assets/projects/rup/06.jpg", thumb: "assets/projects/rup/06_t.jpg", caption: { tr: "Pipe rack ve ekipman alanı", en: "Pipe racks and the equipment area" } },
+        { type: "image", src: "assets/projects/rup/07.jpg", thumb: "assets/projects/rup/07_t.jpg", caption: { tr: "Ünitelerin yukarıdan görünümü", en: "The units from above" } },
+        { type: "image", src: "assets/projects/rup/08.jpg", thumb: "assets/projects/rup/08_t.jpg", caption: { tr: "Çelik yapılar ve kaldırma vinçleri", en: "Steel structures and lifting cranes" } },
+        { type: "image", src: "assets/projects/rup/09.jpg", thumb: "assets/projects/rup/09_t.jpg", caption: { tr: "Heater'da portal vinç (monoray) montajı", en: "Gantry crane (monorail) erection at the heater" } },
+        { type: "image", src: "assets/projects/rup/10.jpg", thumb: "assets/projects/rup/10_t.jpg", caption: { tr: "Heater çelik yapısı ve platformlar", en: "Heater steelwork and platforms" } },
+        { type: "image", src: "assets/projects/rup/11.jpg", thumb: "assets/projects/rup/11_t.jpg", caption: { tr: "Tamamlanan üniteler", en: "Completed units" } },
+        { type: "image", src: "assets/projects/rup/12.jpg", thumb: "assets/projects/rup/12_t.jpg", caption: { tr: "Tüpraş İzmit, gece", en: "Tüpraş İzmit at night" } },
+        { type: "image", src: "assets/projects/rup/13.jpg", thumb: "assets/projects/rup/13_t.jpg", caption: { tr: "Heater yapısı, gece aydınlatması", en: "Heater structure lit at night" } },
+        { type: "image", src: "assets/projects/rup/14.jpg", thumb: "assets/projects/rup/14_t.jpg", caption: { tr: "Üniteler ve boru hattı", en: "Units and piping" } },
+        { type: "image", src: "assets/projects/rup/15.jpg", thumb: "assets/projects/rup/15_t.jpg", caption: { tr: "Sahada vinç ve ekip", en: "Crane and crew on site" } },
+        { type: "image", src: "assets/projects/rup/16.jpg", thumb: "assets/projects/rup/16_t.jpg", caption: { tr: "Şantiye, geniş açı", en: "The site, wide angle" } },
+        { type: "image", src: "assets/projects/rup/17.jpg", thumb: "assets/projects/rup/17_t.jpg", caption: { tr: "Kar altında çelik montajı", en: "Steel erection in the snow" } }
+      ],
       name: { tr: "Tüpraş Fuel Oil Dönüşüm Projesi (RUP)", en: "Tüpraş Residuum Upgrading Project (RUP)" },
       place: { tr: "İzmit, Kocaeli, Türkiye", en: "İzmit, Kocaeli, Türkiye" },
       client: "Tüpraş", epc: "Técnicas Reunidas · Taşeron / Subcontractor: Tekfen İnşaat",
