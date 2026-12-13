@@ -328,6 +328,18 @@ const SITE = {
         { lat: 57.146372, lon: -2.099322, visit: true, fair: true, date: "2025-09",   // 57°08'46.94"N 2°05'57.56"W
           label: { tr: "Offshore Europe, Aberdeen", en: "Offshore Europe, Aberdeen" } }
       ],
+      // Fotoğraflar: Site_Medya/01_mod-offshore; gemi adı ve IMO numarası bulanıklaştırıldı
+      media: [
+        { type: "image", src: "assets/projects/mod/01.jpg", thumb: "assets/projects/mod/01_t.jpg", caption: { tr: "Sondaj gemisi rıhtımda, gün batımı", en: "The drillship at the quay, sunset" } },
+        { type: "image", src: "assets/projects/mod/02.jpg", thumb: "assets/projects/mod/02_t.jpg", caption: { tr: "Sondaj gemisi, gece", en: "The drillship at night" } },
+        { type: "image", src: "assets/projects/mod/03.jpg", thumb: "assets/projects/mod/03_t.jpg", caption: { tr: "Güvertede boru ve riser istif alanı", en: "Pipe and riser handling area on deck" } },
+        { type: "image", src: "assets/projects/mod/04.jpg", thumb: "assets/projects/mod/04_t.jpg", caption: { tr: "Thruster dairesi", en: "Thruster room" } },
+        { type: "image", src: "assets/projects/mod/05.jpg", thumb: "assets/projects/mod/05_t.jpg", caption: { tr: "BOP bakım alanında", en: "At the BOP maintenance area" } },
+        { type: "image", src: "assets/projects/mod/06.jpg", thumb: "assets/projects/mod/06_t.jpg", caption: { tr: "Riser flanşları, bakım öncesi", en: "Riser flanges before maintenance" } },
+        { type: "image", src: "assets/projects/mod/07.jpg", thumb: "assets/projects/mod/07_t.jpg", caption: { tr: "Ocak 2026: atölyede kaynak", en: "January 2026: welding in the workshop" } },
+        { type: "image", src: "assets/projects/mod/08.jpg", thumb: "assets/projects/mod/08_t.jpg", caption: { tr: "Mart 2026: riser joint taşıma", en: "March 2026: moving a riser joint" } },
+        { type: "image", src: "assets/projects/mod/09.jpg", thumb: "assets/projects/mod/09_t.jpg", caption: { tr: "Ağustos 2026: riser flanşında muayene", en: "August 2026: inspecting a riser flange" } }
+      ],
       name: { tr: "Sondaj Gemisi Bakım ve Riser Projeleri", en: "Drillship Maintenance and Riser Projects" },
       place: { tr: "Filyos, Çaycuma, Zonguldak, Türkiye", en: "Filyos, Çaycuma, Zonguldak, Türkiye" },
       employer: "Mod Offshore",
@@ -356,6 +368,22 @@ const SITE = {
       start: "2024-06", end: "2024-12",
       loc: { lat: 38.798956, lon: 26.932206, approx: false,   // 38°47'56.24"N 26°55'55.94"E (STAR ile aynı saha)
              label: { tr: "STAR Rafinerisi, Aliağa", en: "STAR Refinery, Aliağa" } },
+      // Fotoğraflar: Site_Medya/02_star-2024-turnaround (tarih sırasıyla)
+      media: [
+        { type: "image", src: "assets/projects/star-ta/01.jpg", thumb: "assets/projects/star-ta/01_t.jpg", caption: { tr: "Mayıs 2024: ekipman kaldırma", en: "May 2024: equipment lift" } },
+        { type: "image", src: "assets/projects/star-ta/02.jpg", thumb: "assets/projects/star-ta/02_t.jpg", caption: { tr: "Haziran 2024: pompa ve tahrik ünitesi", en: "June 2024: pump and driver" } },
+        { type: "image", src: "assets/projects/star-ta/03.jpg", thumb: "assets/projects/star-ta/03_t.jpg", caption: { tr: "Haziran 2024: fraksiyonatör reflü pompası", en: "June 2024: fractionator reflux pump" } },
+        { type: "image", src: "assets/projects/star-ta/04.jpg", thumb: "assets/projects/star-ta/04_t.jpg", caption: { tr: "Ekim 2024: boru ve vana bağlantıları", en: "October 2024: piping and valve connections" } },
+        { type: "image", src: "assets/projects/star-ta/05.jpg", thumb: "assets/projects/star-ta/05_t.jpg", caption: { tr: "Ekim 2024: coker ünitesi", en: "October 2024: the coker unit" } },
+        { type: "image", src: "assets/projects/star-ta/06.jpg", thumb: "assets/projects/star-ta/06_t.jpg", caption: { tr: "Ekim 2024: hat değişimi", en: "October 2024: line replacement" } },
+        { type: "image", src: "assets/projects/star-ta/07.jpg", thumb: "assets/projects/star-ta/07_t.jpg", caption: { tr: "Ekim 2024: ünite yukarıdan", en: "October 2024: the unit from above" } },
+        { type: "image", src: "assets/projects/star-ta/08.jpg", thumb: "assets/projects/star-ta/08_t.jpg", caption: { tr: "Ekim 2024: vana bakımı", en: "October 2024: valve maintenance" } },
+        { type: "image", src: "assets/projects/star-ta/09.jpg", thumb: "assets/projects/star-ta/09_t.jpg", caption: { tr: "Ekim 2024: yeni hatlar ve ekipman", en: "October 2024: new lines and equipment" } },
+        { type: "image", src: "assets/projects/star-ta/10.jpg", thumb: "assets/projects/star-ta/10_t.jpg", caption: { tr: "Ekim 2024: eşanjörler ve borular", en: "October 2024: exchangers and piping" } },
+        { type: "image", src: "assets/projects/star-ta/11.jpg", thumb: "assets/projects/star-ta/11_t.jpg", caption: { tr: "Ekim 2024: ünitede kaldırma", en: "October 2024: lifting in the unit" } },
+        { type: "image", src: "assets/projects/star-ta/12.jpg", thumb: "assets/projects/star-ta/12_t.jpg", caption: { tr: "Coker ünitesi, gündüz", en: "The coker unit by day" } },
+        { type: "image", src: "assets/projects/star-ta/13.jpg", thumb: "assets/projects/star-ta/13_t.jpg", caption: { tr: "Coker ünitesi, gece", en: "The coker unit at night" } }
+      ],
       name: { tr: "STAR Rafinerisi – Coker Ünitesi Planlı Duruşu", en: "STAR Refinery – Coker Unit Turnaround" },
       place: { tr: "Aliağa, İzmir, Türkiye", en: "Aliağa, İzmir, Türkiye" },
       client: "SOCAR – STAR Rafineri", epc: "Técnicas Reunidas",
@@ -378,6 +406,20 @@ const SITE = {
       start: "2024-01", end: "2024-05",                 // "2024'ün ilk yarısı"; STAR duruşu Haziran'da başladı
       loc: { lat: 40.759594, lon: 29.762, approx: false,   // 40°45'34.54"N 29°45'43.20"E
              label: { tr: "Tüpraş İzmit Rafinerisi", en: "Tüpraş İzmit Refinery" } },
+      // Fotoğraflar: Site_Medya/03_tupras-2024-turnaround (tarih sırasıyla)
+      media: [
+        { type: "image", src: "assets/projects/rup-ta/01.jpg", thumb: "assets/projects/rup-ta/01_t.jpg", caption: { tr: "Ocak 2014, inşaat dönemi: brülörler", en: "January 2014, during construction: burners" } },
+        { type: "image", src: "assets/projects/rup-ta/02.jpg", thumb: "assets/projects/rup-ta/02_t.jpg", caption: { tr: "Ocak 2014: brülörler, fırının içinden", en: "January 2014: burners from inside the firebox" } },
+        { type: "image", src: "assets/projects/rup-ta/03.jpg", thumb: "assets/projects/rup-ta/03_t.jpg", caption: { tr: "Ocak 2014: refrakter ve brülör yuvaları", en: "January 2014: refractory and burner openings" } },
+        { type: "image", src: "assets/projects/rup-ta/04.jpg", thumb: "assets/projects/rup-ta/04_t.jpg", caption: { tr: "Ocak 2024: duruş öncesi fırın içi", en: "January 2024: inside the furnace before the turnaround" } },
+        { type: "image", src: "assets/projects/rup-ta/05.jpg", thumb: "assets/projects/rup-ta/05_t.jpg", caption: { tr: "Şubat 2024: fırın altında boru hatları", en: "February 2024: piping under the furnace" } },
+        { type: "image", src: "assets/projects/rup-ta/06.jpg", thumb: "assets/projects/rup-ta/06_t.jpg", caption: { tr: "Şubat 2024: fırın altında brülör hattı", en: "February 2024: burner row under the furnace" } },
+        { type: "image", src: "assets/projects/rup-ta/07.jpg", thumb: "assets/projects/rup-ta/07_t.jpg", caption: { tr: "Şubat 2024: brülörler ve bağlantıları", en: "February 2024: burners and their connections" } },
+        { type: "image", src: "assets/projects/rup-ta/08.jpg", thumb: "assets/projects/rup-ta/08_t.jpg", caption: { tr: "Şubat 2024: gözetleme deliğinden alev", en: "February 2024: the flame through a peephole" } },
+        { type: "image", src: "assets/projects/rup-ta/09.jpg", thumb: "assets/projects/rup-ta/09_t.jpg", caption: { tr: "Mart 2024: brülör hattı ve platform", en: "March 2024: burner row and platform" } },
+        { type: "image", src: "assets/projects/rup-ta/10.jpg", thumb: "assets/projects/rup-ta/10_t.jpg", caption: { tr: "Mart 2024: platformda ekipman", en: "March 2024: equipment on the platform" } },
+        { type: "image", src: "assets/projects/rup-ta/11.jpg", thumb: "assets/projects/rup-ta/11_t.jpg", caption: { tr: "Mart 2024: baca ve fırın yapısı", en: "March 2024: stack and furnace structure" } }
+      ],
       name: { tr: "Tüpraş İzmit – RUP Reformer Fırını Planlı Duruşu", en: "Tüpraş İzmit – RUP Reformer Turnaround" },
       place: { tr: "İzmit, Kocaeli, Türkiye", en: "İzmit, Kocaeli, Türkiye" },
       client: "Tüpraş", epc: "Técnicas Reunidas",
@@ -577,6 +619,10 @@ const SITE = {
       start: "2015-09", end: "2017-09",                 // yıl-ay (CV v14.8.1)
       loc: { lat: 38.798956, lon: 26.932206, approx: false,   // 38°47'56.24"N 26°55'55.94"E
              label: { tr: "STAR Rafinerisi, Aliağa", en: "STAR Refinery, Aliağa" } },
+      // Video: YouTube, liste dışı (kullanıcının kanalı)
+      media: [
+        { type: "youtube", id: "hOnY5tBQ0X0", caption: { tr: "Gecikmeli coker ünitesi (Delayed Coker Unit)", en: "Delayed Coker Unit" } }
+      ],
       name: { tr: "STAR Rafinerisi", en: "STAR Refinery" },
       place: { tr: "Aliağa, İzmir, Türkiye", en: "Aliağa, İzmir, Türkiye" },
       client: "SOCAR – STAR Rafineri", pmc: { tr: "Amec Foster Wheeler (bugün Wood)", en: "Amec Foster Wheeler (now Wood)" }, epc: "Técnicas Reunidas – Saipem – GS E&C – Itochu (TSGI)",
