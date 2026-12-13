@@ -539,7 +539,7 @@ const SITE = {
       start: "2012-06", end: "2014-02",                 // yıl-ay (CV v14.8.1)
       loc: { lat: 40.759594, lon: 29.762, approx: false,   // 40°45'34.54"N 29°45'43.20"E
              label: { tr: "Tüpraş İzmit Rafinerisi", en: "Tüpraş İzmit Refinery" } },
-      // Fotoğraflar: Site_Medya/10_tupras-rup (PDF çizimler bilerek yok)
+      // Fotoğraflar: Site_Medya/10_tupras-rup; 18-19: PDF çizimlerden kırpılmış görünümler (antet, numara, isim yok; kullanıcı onayı 2026-12-13)
       media: [
         { type: "image", src: "assets/projects/rup/01.jpg", thumb: "assets/projects/rup/01_t.jpg", caption: { tr: "Şantiyenin yukarıdan görünümü", en: "The site from above" } },
         { type: "image", src: "assets/projects/rup/02.jpg", thumb: "assets/projects/rup/02_t.jpg", caption: { tr: "Şantiye ve İzmit Körfezi", en: "The site and the Gulf of İzmit" } },
@@ -557,7 +557,9 @@ const SITE = {
         { type: "image", src: "assets/projects/rup/14.jpg", thumb: "assets/projects/rup/14_t.jpg", caption: { tr: "Üniteler ve boru hattı", en: "Units and piping" } },
         { type: "image", src: "assets/projects/rup/15.jpg", thumb: "assets/projects/rup/15_t.jpg", caption: { tr: "Sahada vinç ve ekip", en: "Crane and crew on site" } },
         { type: "image", src: "assets/projects/rup/16.jpg", thumb: "assets/projects/rup/16_t.jpg", caption: { tr: "Şantiye, geniş açı", en: "The site, wide angle" } },
-        { type: "image", src: "assets/projects/rup/17.jpg", thumb: "assets/projects/rup/17_t.jpg", caption: { tr: "Kar altında çelik montajı", en: "Steel erection in the snow" } }
+        { type: "image", src: "assets/projects/rup/17.jpg", thumb: "assets/projects/rup/17_t.jpg", caption: { tr: "Kar altında çelik montajı", en: "Steel erection in the snow" } },
+        { type: "image", src: "assets/projects/rup/18.jpg", thumb: "assets/projects/rup/18_t.jpg", caption: { tr: "SRU ünitesi ana pipe rack, 3D model (temsili çizim)", en: "SRU unit main pipe rack, 3D model (representative drawing)" } },
+        { type: "image", src: "assets/projects/rup/19.jpg", thumb: "assets/projects/rup/19_t.jpg", caption: { tr: "Portal vinç erişim platformları, montaj çizimi (temsili)", en: "Gantry crane access platforms, assembly drawing (representative)" } }
       ],
       name: { tr: "Tüpraş Fuel Oil Dönüşüm Projesi (RUP)", en: "Tüpraş Residuum Upgrading Project (RUP)" },
       place: { tr: "İzmit, Kocaeli, Türkiye", en: "İzmit, Kocaeli, Türkiye" },
