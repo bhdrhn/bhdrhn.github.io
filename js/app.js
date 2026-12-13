@@ -91,7 +91,14 @@
   const accent = () => getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
   const tiles = (kind) => L.layerGroup(TILE[kind][0].map((u, i) => L.tileLayer(u, { attribution: i ? '' : TILE[kind][1], maxNativeZoom: TILE[kind][2], maxZoom: 19 })));
 
-  let fitAll = () => {}, bigMap, bigBase, bigKind = 'map', bigLayer, pMap, pBase, pLocs = [], pKind = 'street';
+  let fitAll = () => {}, bigMap, bigBase, bigKind = 'map', bigAuto = true, bigLayer, pMap, pBase, pLocs = [], pKind = 'sat';
+  // Ana harita: sahaya yakınlaşınca uydu, uzaklaşınca sade harita. Kullanıcı düğmeyle seçerse onun seçimi kalır.
+  function setBigKind(k) {
+    if (!bigMap || k === bigKind) return;
+    bigKind = k; bigBase = setBase(bigMap, bigBase, k === 'sat' ? 'sat' : theme());
+    $$('[data-bbase]').forEach((b) => b.classList.toggle('on', b.dataset.bbase === k));
+  }
+  const SAT_ZOOM = 7;
   function setBase(map, old, kind) { if (old) map.removeLayer(old); return tiles(kind).addTo(map); }
 
   /* ---------- map section ---------- */
@@ -140,7 +147,7 @@
       const tipEl = mk.getTooltip().getElement();
       if (tipEl) { tipEl.style.pointerEvents = 'auto'; tipEl.style.cursor = 'pointer'; L.DomEvent.on(tipEl, 'click', (e) => { L.DomEvent.stop(e); go(); }); }
     });
-    if (!bigMap._declutter) { bigMap._declutter = true; bigMap.on('zoomend moveend', declutter); }
+    if (!bigMap._declutter) { bigMap._declutter = true; bigMap.on('zoomend moveend', declutter); bigMap.on('zoomend', () => { if (bigAuto) setBigKind(bigMap.getZoom() >= SAT_ZOOM ? 'sat' : 'map'); }); }
     setTimeout(declutter, 0);
   }
   // Çakışan etiketleri gizle: uzun süreli sahalar önce yerleşir, çakışan kısa olanlar gizlenir (yakınlaşınca görünür).
@@ -317,7 +324,7 @@
       pLocs = pl;
       if (pl.length === 1) pMap.setView([pl[0].lat, pl[0].lon], pl[0].zoom || (pl[0].approx ? 12 : 14));
       else pMap.fitBounds(pl.map((l) => [l.lat, l.lon]), { padding: [40, 40] });
-      pKind = 'street'; pBase = setBase(pMap, null, 'street'); pMapTheme();
+      pKind = 'sat'; pBase = setBase(pMap, null, 'sat'); pMapTheme();
       pl.forEach((l) => {
         const mk = L.circleMarker([l.lat, l.lon], { radius: 9, color: accent(), weight: 3, fillColor: accent(), fillOpacity: .35 }).addTo(pMap);
         if (pl.length > 1) mk.bindTooltip(esc(locLabel(l)), { permanent: true, direction: 'right', offset: [10, 0], className: 'map-tip' });
@@ -1027,7 +1034,7 @@
     if (gt && pMap) { const l = pLocs[+gt.dataset.goto]; pMap.setView([l.lat, l.lon], l.zoom || 14); return; }
     // Ana harita: sade harita (temaya göre açık/koyu gri) ↔ uydu
     const bg = e.target.closest('[data-bbase]');
-    if (bg && bigMap) { bigKind = bg.dataset.bbase; bigBase = setBase(bigMap, bigBase, bigKind === 'sat' ? 'sat' : theme()); $$('[data-bbase]').forEach((b) => b.classList.toggle('on', b === bg)); return; }
+    if (bg && bigMap) { bigAuto = false; setBigKind(bg.dataset.bbase); return; }
     const bb = e.target.closest('[data-base]');
     if (bb && pMap) { pKind = bb.dataset.base; pBase = setBase(pMap, pBase, pKind); pMapTheme(); markBase(); return; }
     const op = e.target.closest('[data-open]');
