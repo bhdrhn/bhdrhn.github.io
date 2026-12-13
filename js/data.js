@@ -544,12 +544,12 @@ const SITE = {
         { type: "image", src: "assets/projects/rup/01.jpg", thumb: "assets/projects/rup/01_t.jpg", caption: { tr: "Şantiyenin yukarıdan görünümü", en: "The site from above" } },
         { type: "image", src: "assets/projects/rup/02.jpg", thumb: "assets/projects/rup/02_t.jpg", caption: { tr: "Şantiye ve İzmit Körfezi", en: "The site and the Gulf of İzmit" } },
         { type: "image", src: "assets/projects/rup/03.jpg", thumb: "assets/projects/rup/03_t.jpg", caption: { tr: "Baca montajı, iskele ile", en: "Stack erection with scaffolding" } },
-        { type: "image", src: "assets/projects/rup/04.jpg", thumb: "assets/projects/rup/04_t.jpg", caption: { tr: "Ağır kaldırma vinçleri ve heater yapısı", en: "Heavy-lift cranes and the heater structure" } },
+        { type: "image", src: "assets/projects/rup/04.jpg", thumb: "assets/projects/rup/04_t.jpg", caption: { tr: "Coker ünitesinde portal vinç montajı ve ağır kaldırma vinçleri", en: "Coker unit gantry crane erection and heavy-lift cranes" } },
         { type: "image", src: "assets/projects/rup/05.jpg", thumb: "assets/projects/rup/05_t.jpg", caption: { tr: "Pipe rack ve çelik yapılar", en: "Pipe racks and steel structures" } },
         { type: "image", src: "assets/projects/rup/06.jpg", thumb: "assets/projects/rup/06_t.jpg", caption: { tr: "Pipe rack ve ekipman alanı", en: "Pipe racks and the equipment area" } },
         { type: "image", src: "assets/projects/rup/07.jpg", thumb: "assets/projects/rup/07_t.jpg", caption: { tr: "Ünitelerin yukarıdan görünümü", en: "The units from above" } },
         { type: "image", src: "assets/projects/rup/08.jpg", thumb: "assets/projects/rup/08_t.jpg", caption: { tr: "Çelik yapılar ve kaldırma vinçleri", en: "Steel structures and lifting cranes" } },
-        { type: "image", src: "assets/projects/rup/09.jpg", thumb: "assets/projects/rup/09_t.jpg", caption: { tr: "Heater'da portal vinç (monoray) montajı", en: "Gantry crane (monorail) erection at the heater" } },
+        { type: "image", src: "assets/projects/rup/09.jpg", thumb: "assets/projects/rup/09_t.jpg", caption: { tr: "Coker ünitesinin portal vinç montajı", en: "Gantry crane erection at the coker unit" } },
         { type: "image", src: "assets/projects/rup/10.jpg", thumb: "assets/projects/rup/10_t.jpg", caption: { tr: "Heater çelik yapısı ve platformlar", en: "Heater steelwork and platforms" } },
         { type: "image", src: "assets/projects/rup/11.jpg", thumb: "assets/projects/rup/11_t.jpg", caption: { tr: "Tamamlanan üniteler", en: "Completed units" } },
         { type: "image", src: "assets/projects/rup/12.jpg", thumb: "assets/projects/rup/12_t.jpg", caption: { tr: "Tüpraş İzmit, gece", en: "Tüpraş İzmit at night" } },
@@ -559,7 +559,7 @@ const SITE = {
         { type: "image", src: "assets/projects/rup/16.jpg", thumb: "assets/projects/rup/16_t.jpg", caption: { tr: "Şantiye, geniş açı", en: "The site, wide angle" } },
         { type: "image", src: "assets/projects/rup/17.jpg", thumb: "assets/projects/rup/17_t.jpg", caption: { tr: "Kar altında çelik montajı", en: "Steel erection in the snow" } },
         { type: "image", src: "assets/projects/rup/18.jpg", thumb: "assets/projects/rup/18_t.jpg", caption: { tr: "SRU ünitesi ana pipe rack, 3D model (temsili çizim)", en: "SRU unit main pipe rack, 3D model (representative drawing)" } },
-        { type: "image", src: "assets/projects/rup/19.jpg", thumb: "assets/projects/rup/19_t.jpg", caption: { tr: "Portal vinç erişim platformları, montaj çizimi (temsili)", en: "Gantry crane access platforms, assembly drawing (representative)" } }
+        { type: "image", src: "assets/projects/rup/19.jpg", thumb: "assets/projects/rup/19_t.jpg", caption: { tr: "Coker ünitesi portal vinci, erişim platformları montaj çizimi (temsili)", en: "Coker unit gantry crane, access platforms assembly drawing (representative)" } }
       ],
       name: { tr: "Tüpraş Fuel Oil Dönüşüm Projesi (RUP)", en: "Tüpraş Residuum Upgrading Project (RUP)" },
       place: { tr: "İzmit, Kocaeli, Türkiye", en: "İzmit, Kocaeli, Türkiye" },
