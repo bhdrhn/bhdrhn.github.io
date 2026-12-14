@@ -141,7 +141,7 @@ const SITE = {
     { value: "auto-years", suffix: "+", label: { tr: "yıl saha deneyimi", en: "years on site" } },
     { value: 9, label: { tr: "ülke", en: "countries" } },
     { value: 5, label: { tr: "rafineri projesi", en: "refinery projects" } },
-    { value: 27, suffix: "+", label: { tr: "fired heater montajı", en: "fired heaters erected" } }
+    { value: 41, suffix: "+", label: { tr: "teslim edilen fired heater", en: "fired heaters delivered" } }   // Duqm 11 + Al-Zour 19 + Kochi 3 + Tüpraş RUP 5 + Tüpraş 2024 reformer 1 + STAR 2024 DCU 2
   ],
 
   /* ---------- Şu an (güncel iş) ---------- */
